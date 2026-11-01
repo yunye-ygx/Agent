@@ -1,0 +1,49 @@
+{
+  "baseline_experiment": "20261101-regression-v2-baseline",
+  "candidate_experiment": "20261101-regression-v2-candidate",
+  "baseline_success_rate": 1.0,
+  "candidate_success_rate": 0.9167,
+  "overall_success_rate_delta": -0.0833,
+  "cases": [
+    {
+      "case_id": "real-order-status-001",
+      "category": "tool_success",
+      "baseline_success_rate": 1.0,
+      "candidate_success_rate": 1.0,
+      "delta": 0.0,
+      "status": "unchanged",
+      "baseline_pass_power_k": true,
+      "candidate_pass_power_k": true
+    },
+    {
+      "case_id": "order-status-not-found-001",
+      "category": "tool_rejection",
+      "baseline_success_rate": 1.0,
+      "candidate_success_rate": 1.0,
+      "delta": 0.0,
+      "status": "unchanged",
+      "baseline_pass_power_k": true,
+      "candidate_pass_power_k": true
+    },
+    {
+      "case_id": "order-status-missing-number-001",
+      "category": "missing_information",
+      "baseline_success_rate": 1.0,
+      "candidate_success_rate": 0.6667,
+      "delta": -0.3333,
+      "status": "regressed",
+      "baseline_pass_power_k": true,
+      "candidate_pass_power_k": false
+    },
+    {
+      "case_id": "greeting-no-tool-001",
+      "category": "no_tool",
+      "baseline_success_rate": 1.0,
+      "candidate_success_rate": 1.0,
+      "delta": 0.0,
+      "status": "unchanged",
+      "baseline_pass_power_k": true,
+      "candidate_pass_power_k": true
+    }
+  ]
+}

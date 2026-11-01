@@ -1,0 +1,72 @@
+{
+  "experiment_name": "20261101-regression-v2-baseline",
+  "overall": {
+    "total_trials": 12,
+    "passed_trials": 12,
+    "success_rate": 1.0,
+    "latency_ms": {
+      "mean": 18597.29,
+      "median": 18725.53,
+      "p95": 30919.33
+    }
+  },
+  "cases": [
+    {
+      "case_id": "real-order-status-001",
+      "category": "tool_success",
+      "total_trials": 3,
+      "passed_trials": 3,
+      "success_rate": 1.0,
+      "pass_at_k": true,
+      "pass_power_k": true,
+      "latency_ms": {
+        "mean": 23283.96,
+        "median": 25235.21,
+        "p95": 30919.33
+      }
+    },
+    {
+      "case_id": "order-status-not-found-001",
+      "category": "tool_rejection",
+      "total_trials": 3,
+      "passed_trials": 3,
+      "success_rate": 1.0,
+      "pass_at_k": true,
+      "pass_power_k": true,
+      "latency_ms": {
+        "mean": 14496.8,
+        "median": 15750.2,
+        "p95": 17941.06
+      }
+    },
+    {
+      "case_id": "order-status-missing-number-001",
+      "category": "missing_information",
+      "total_trials": 3,
+      "passed_trials": 3,
+      "success_rate": 1.0,
+      "pass_at_k": true,
+      "pass_power_k": true,
+      "latency_ms": {
+        "mean": 20801.32,
+        "median": 23596.58,
+        "p95": 23984.66
+      }
+    },
+    {
+      "case_id": "greeting-no-tool-001",
+      "category": "no_tool",
+      "total_trials": 3,
+      "passed_trials": 3,
+      "success_rate": 1.0,
+      "pass_at_k": true,
+      "pass_power_k": true,
+      "latency_ms": {
+        "mean": 15807.06,
+        "median": 19510.0,
+        "p95": 20613.1
+      }
+    }
+  ],
+  "failure_counts": {}
+}
