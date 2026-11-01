@@ -10,7 +10,12 @@ from app.core.config import settings
 from app.db import mysql_repository as repository
 from app.db.mysql_models import TaskKind, TaskStatus
 from app.db.mysql_session import AsyncSessionFactory
-from app.rag.document_parser import RemoteMinerUParser, file_type_for, parse_task_document
+from app.rag.document_parser import (
+    LOCAL_DOCUMENT_PARSERS,
+    RemoteMinerUParser,
+    file_type_for,
+    parse_task_document,
+)
 from app.rag.embedding import OpenAICompatibleEmbeddingClient
 from app.rag.fingerprint import build_parse_fingerprint, build_task_chunk_id
 from app.rag.mineru_parser import MinerUParser
@@ -142,8 +147,18 @@ class TaskProcessor:
         if hashlib.sha256(content).hexdigest() != run.file_version:
             raise ValueError("原文件内容与批次固定版本不一致")
         parser_config = snapshot.get("parser", {})
+        file_type = snapshot.get("file_type") or file_type_for(doc.filename)
+        local_parser_type = LOCAL_DOCUMENT_PARSERS.get(file_type)
+        if local_parser_type is not None and parser_config:
+            expected = (local_parser_type.name, local_parser_type.version)
+            actual = (parser_config.get("name"), parser_config.get("version"))
+            if actual != expected:
+                raise ValueError(
+                    f"当前 Worker 不支持快照中的解析器：期望 {expected[0]}/{expected[1]}，"
+                    f"实际 {actual[0]}/{actual[1]}"
+                )
         parser = self.parser
-        if parser is None:
+        if file_type == "pdf" and parser is None:
             parser_args = {
                 "timeout_seconds": parser_config.get(
                     "timeout_seconds", settings.mineru_timeout_seconds
@@ -160,7 +175,7 @@ class TaskProcessor:
         parsed = await parse_task_document(
             filename=doc.filename,
             content=content,
-            file_type=snapshot.get("file_type") or file_type_for(doc.filename),
+            file_type=file_type,
             range_start=task.core_page_start,
             range_end=task.core_page_end,
             parser=parser,

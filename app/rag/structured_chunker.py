@@ -471,6 +471,8 @@ class StructuredChunker:
                         "table_row_range": [table_slice.row_start, table_slice.row_end],
                         "table_chunk_index": index,
                         "table_chunk_count": len(slices),
+                        "table_row_overflow": len(self.encoding.encode(table_slice.text))
+                        > capacity,
                     },
                 )
             )

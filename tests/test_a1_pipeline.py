@@ -214,3 +214,25 @@ async def test_markdown_task_uses_markdown_parser() -> None:
 
     assert [block.block_type for block in parsed.blocks] == ["heading", "paragraph"]
     assert parsed.blocks[0].line_start == 1
+
+
+@pytest.mark.asyncio
+async def test_worker_rejects_mismatched_markdown_parser_snapshot(db) -> None:
+    import hashlib
+
+    doc, run, task = await seed(db)
+    content = b"# Guide\n\nBody"
+    doc.filename = "guide.md"
+    doc.file_hash = run.file_version = hashlib.sha256(content).hexdigest()
+    run.config_snapshot = {
+        "file_type": "md",
+        "parser": {"name": "legacy-markdown", "version": "legacy-v1"},
+        "chunker": {"version": "structured-v2", "size": 100, "overlap": 0},
+        "embedding": {"model": "test", "dimension": 2},
+    }
+    await db.commit()
+
+    result = await processor(db, content=content).process(task.id, dispatch_seq=1)
+
+    assert result.status == "WAITING_PUBLISH"
+    assert "解析器" in task.last_error_message

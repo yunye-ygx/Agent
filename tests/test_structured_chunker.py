@@ -93,6 +93,7 @@ def test_large_table_keeps_rows_together_and_repeats_header() -> None:
     assert all(item.block_types == ["table"] for item in result)
     assert all(item.metadata["table_header_repeated"] for item in result)
     assert all(item.text.splitlines()[:2] == ["| 名称 | 说明 |", "| --- | --- |"] for item in result)
+    assert all(item.metadata["table_row_overflow"] for item in result)
 
 
 def test_image_keeps_relative_text_and_records_nearby_candidates() -> None:
