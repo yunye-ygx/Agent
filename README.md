@@ -131,7 +131,16 @@ Maintenance 核对完整产物与搜索可见性 → 原子发布 active_run_id
 
 `current_run_id` 保留最近一次解析批次，`active_run_id` 指向完整发布且供检索使用的批次。新批次构建、失败或取消期间继续检索旧有效批次。为兼容旧表，物理列 `building_generation_id` 对应 current_run_id，`current_generation_id` 对应 active_run_id。接口保留旧展示字段，并增加明确的两个 run 字段。
 
-PDF Task 使用 0 基半开页范围，Worker 先提取子 PDF，解析后将页码映射回原文件。TXT/MD 用 `[0,0)` 表示整文档，一个 Task 可以生成多个 chunk。异步切块仍使用 `StructuredChunker`。
+PDF Task 使用 0 基半开页范围，Worker 先提取子 PDF，解析后将页码映射回原文件。TXT/MD 用 `[0,0)` 表示整文档，一个 Task 可以生成多个 chunk。三种格式先由各自解析器归一化，再共用 `StructuredChunker`：
+
+```text
+PDF → MinerU → canonical blocks
+MD  → markdown-it-py（启用 table 规则）→ canonical blocks
+TXT → 保守的纯文本结构解析器 → canonical blocks
+canonical blocks → StructuredChunker v2 → embedding → Elasticsearch
+```
+
+标准 Block 类型包括 `heading`、`paragraph`、`list_item`、`table`、`code`、`quote` 和 `image`。Markdown 保存源行号并识别标题、嵌套列表、表格、代码、引用和图片；TXT 只推断高置信度标题与列表，其他内容保留为段落。`structured-v2` 的 overlap 只在同一章节的文本或列表 chunk 之间生效，不跨表格、代码、图片等硬边界。解析器身份和切块策略版本都进入配置快照与解析指纹，因此已有 `structured-v1` 文档必须触发重新解析，不能通过 COPY 复用得到 v2 结果。
 
 完整成功任务可作为新 COPY Task 的源；新 Task 先等待调度，复制全部文本、向量和来源信息，改写独立的 run_id/task_id/_id 后才提交成功。ES 不再共享 generation_ids，TaskChunkRef 仅保留用于旧数据迁移。COPY 与 PARSE 使用相同的有限尝试、退避及租约恢复机制；`task_max_retry=3` 表示最多 4 次执行机会。
 

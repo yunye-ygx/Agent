@@ -38,6 +38,36 @@ async def text_task(db, *, content=b"hello world"):
     return doc, run, task, processor(db, content=content)
 
 
+async def markdown_task(db, *, content=b"# Guide\n\nBody text."):
+    doc, run, task = await seed(db)
+    doc.filename = "guide.md"
+    run.config_snapshot = {
+        "file_type": "md",
+        "parser": {"name": "markdown-it-py", "version": "markdown-v1"},
+        "chunker": {"version": "structured-v2", "size": 100, "overlap": 0},
+        "embedding": {"model": "test", "dimension": 2},
+    }
+    import hashlib
+
+    doc.file_hash = run.file_version = hashlib.sha256(content).hexdigest()
+    await db.commit()
+    return doc, run, task, processor(db, content=content)
+
+
+@pytest.mark.asyncio
+async def test_markdown_worker_stores_structured_chunks_with_line_provenance(db):
+    _doc, _run, task, p = await markdown_task(db)
+
+    result = await p.process(task.id, dispatch_seq=1)
+
+    assert result.status == "SUCCESS"
+    row = next(iter(p.chunk_store.rows.values()))
+    assert row["content"] == "Guide\nBody text."
+    assert row["metadata"]["source_format"] == "md"
+    assert row["metadata"]["line_start"] == 1
+    assert row["metadata"]["line_end"] == 3
+
+
 @pytest.mark.asyncio
 async def test_pdf_creation_uses_half_open_ranges_and_persists_all_outbox_tasks(db):
     doc, run, _task = await seed(db, pages=25)

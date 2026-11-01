@@ -35,6 +35,8 @@ def chunk_source_payloads(
             page_number=item.get("page_number"),
             text=item["text"],
             metadata=item.get("metadata", {}),
+            line_start=item.get("line_start"),
+            line_end=item.get("line_end"),
         )
         for item in blocks
     ]
@@ -43,11 +45,21 @@ def chunk_source_payloads(
         raise ValueError("Embedding 数量必须与 Chunk 数量一致")
     result: list[tuple[str, dict[str, Any]]] = []
     for chunk, vector in zip(resolved_chunks, embedding, strict=True):
+        source_blocks = [
+            block for block in normalized if block.block_index in chunk.block_indexes
+        ]
         page_numbers = [
             block.page_number
-            for block in normalized
-            if block.block_index in chunk.block_indexes and block.page_number is not None
+            for block in source_blocks
+            if block.page_number is not None
         ]
+        line_starts = [block.line_start for block in source_blocks if block.line_start is not None]
+        line_ends = [block.line_end for block in source_blocks if block.line_end is not None]
+        source_formats = _unique_in_order(
+            str(block.metadata["source_format"])
+            for block in source_blocks
+            if block.metadata.get("source_format")
+        )
         page_start = min(page_numbers) if page_numbers else None
         page_end = max(page_numbers) if page_numbers else None
         chunk_key = str(chunk.chunk_index)
@@ -68,6 +80,9 @@ def chunk_source_payloads(
                 **chunk.metadata,
                 "block_types": chunk.block_types,
                 "block_indexes": chunk.block_indexes,
+                **({"line_start": min(line_starts)} if line_starts else {}),
+                **({"line_end": max(line_ends)} if line_ends else {}),
+                **({"source_format": source_formats[0]} if len(source_formats) == 1 else {}),
             },
         )
         result.append((chunk_id, source))
@@ -78,3 +93,11 @@ def _token_chunks(blocks: list[PdfBlock]) -> list[TokenChunk]:
     from app.rag.token_chunker import TokenChunker
 
     return TokenChunker().split(blocks)
+
+
+def _unique_in_order(values: Iterable[str]) -> list[str]:
+    result: list[str] = []
+    for value in values:
+        if value not in result:
+            result.append(value)
+    return result

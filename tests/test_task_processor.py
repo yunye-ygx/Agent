@@ -78,6 +78,35 @@ def test_chunk_payloads_accept_prebuilt_chunks_without_resplitting() -> None:
     assert payloads[0][1]["metadata"]["strategy"] == "structured"
 
 
+def test_chunk_payloads_store_line_range_for_text_documents() -> None:
+    blocks = [
+        {
+            "block_id": "block-0000",
+            "block_index": 0,
+            "block_type": "paragraph",
+            "page_number": None,
+            "line_start": 3,
+            "line_end": 5,
+            "text": "Body",
+            "metadata": {"source_format": "md"},
+        }
+    ]
+
+    payloads = chunk_source_payloads(
+        blocks,
+        document_id="doc",
+        task_id="task",
+        generation_id="run",
+        parse_fingerprint="fp",
+        embedding=[[1.0, 2.0]],
+    )
+
+    metadata = payloads[0][1]["metadata"]
+    assert metadata["line_start"] == 3
+    assert metadata["line_end"] == 5
+    assert metadata["source_format"] == "md"
+
+
 def test_task_processor_defers_chunker_creation_until_run_snapshot_is_loaded() -> None:
     processor = TaskProcessor()
 
