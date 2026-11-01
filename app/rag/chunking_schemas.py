@@ -3,22 +3,24 @@ from typing import Any
 
 
 @dataclass(frozen=True)
-class PdfBlock:
+class DocumentBlock:
     block_id: str
     block_index: int
     block_type: str
     page_number: int | None
     text: str
     metadata: dict[str, Any] = field(default_factory=dict)
+    line_start: int | None = None
+    line_end: int | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
 @dataclass(frozen=True)
-class ParsedPdf:
+class ParsedDocument:
     filename: str
-    blocks: list[PdfBlock]
+    blocks: list[DocumentBlock]
     parsed_text: str
     warnings: list[str] = field(default_factory=list)
     raw_outputs: list[dict[str, Any]] = field(default_factory=list)
@@ -26,6 +28,12 @@ class ParsedPdf:
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+# Compatibility aliases keep the existing PDF pipeline and imports stable while
+# the rest of the codebase migrates to format-neutral names.
+PdfBlock = DocumentBlock
+ParsedPdf = ParsedDocument
 
 
 @dataclass(frozen=True)
