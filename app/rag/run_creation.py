@@ -12,7 +12,9 @@ from app.db.mysql_models import (
 )
 from app.rag.document_parser import file_type_for
 from app.rag.fingerprint import build_parse_fingerprint
+from app.rag.markdown_parser import MarkdownDocumentParser
 from app.rag.structured_chunker import StructuredChunker
+from app.rag.text_parser import PlainTextDocumentParser
 
 
 def build_config_snapshot(document):
@@ -21,10 +23,9 @@ def build_config_snapshot(document):
         parser_version = version("mineru")
     except PackageNotFoundError:
         parser_version = "unavailable"
-    return {
-        "file_type": file_type,
-        "parser": {
-            "name": "mineru" if file_type == "pdf" else "utf8-text",
+    if file_type == "pdf":
+        parser = {
+            "name": "mineru",
             "version": settings.mineru_api_version if settings.mineru_base_url else parser_version,
             "mode": "remote" if settings.mineru_base_url else "local",
             "base_url": settings.mineru_base_url,
@@ -33,7 +34,14 @@ def build_config_snapshot(document):
             "backend": settings.mineru_backend,
             "method": settings.mineru_method,
             "timeout_seconds": settings.mineru_timeout_seconds,
-        },
+        }
+    elif file_type == "md":
+        parser = {"name": MarkdownDocumentParser.name, "version": MarkdownDocumentParser.version}
+    else:
+        parser = {"name": PlainTextDocumentParser.name, "version": PlainTextDocumentParser.version}
+    return {
+        "file_type": file_type,
+        "parser": parser,
         "chunker": {
             "version": StructuredChunker.strategy_version,
             "size": settings.chunking_default_size,

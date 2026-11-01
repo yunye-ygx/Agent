@@ -47,13 +47,16 @@ def normalize_content_list_with_trace(
         raw_items.append((index, dict(item)))
         raw_type = str(item.get("type") or item.get("block_type") or "unknown").lower()
         block_type = {
-            "text": "text",
-            "title": "title",
+            "text": "paragraph",
+            "title": "heading",
+            "heading": "heading",
             "table": "table",
             "image": "image",
             "figure": "image",
             "equation": "equation",
-            "list": "list",
+            "list": "list_item",
+            "code": "code",
+            "quote": "quote",
             "header": "header",
             "footer": "footer",
         }.get(raw_type, "unknown")
@@ -61,7 +64,7 @@ def normalize_content_list_with_trace(
         if page_number is None and item.get("page_idx") is not None:
             page_number = int(item["page_idx"]) + 1
         text = _extract_text(item, block_type)
-        metadata = dict(item)
+        metadata = {**item, "source_format": "pdf", "raw_block_type": raw_type}
         if block_type == "image":
             metadata = _normalize_image_metadata(metadata, text)
         elif block_type == "table":
@@ -249,7 +252,8 @@ def _annotate_image_relations(blocks: list[PdfBlock]) -> list[PdfBlock]:
     text_candidates = [
         block
         for block in blocks
-        if block.block_type in {"text", "title", "unknown", "header", "footer"}
+        if block.block_type
+        in {"paragraph", "heading", "list_item", "text", "title", "unknown", "header", "footer"}
         and block.text.strip()
     ]
 

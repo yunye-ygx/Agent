@@ -8,8 +8,15 @@ import httpx
 from pypdf import PdfReader, PdfWriter
 
 from app.core.config import settings
-from app.rag.chunking_schemas import ParsedPdf, PdfBlock
+from app.rag.chunking_schemas import ParsedPdf
+from app.rag.markdown_parser import MarkdownDocumentParser
 from app.rag.mineru_parser import MinerUExecutionError, normalize_content_list
+from app.rag.text_parser import PlainTextDocumentParser
+
+LOCAL_DOCUMENT_PARSERS = {
+    "md": MarkdownDocumentParser,
+    "txt": PlainTextDocumentParser,
+}
 
 
 def file_type_for(filename):
@@ -34,14 +41,9 @@ def slice_pdf(content, start, end):
 async def parse_task_document(*, filename, content, file_type, range_start, range_end, parser=None):
     if len(content) > settings.chunking_max_file_bytes:
         raise ValueError("文件超过单任务资源上限")
-    if file_type in {"txt", "md"}:
-        text = content.decode("utf-8-sig")
-        blocks = [
-            PdfBlock(f"text-{i}", i, "text", None, paragraph, {})
-            for i, paragraph in enumerate(text.split("\n\n"))
-            if paragraph.strip()
-        ]
-        return ParsedPdf(filename, blocks, text)
+    local_parser_type = LOCAL_DOCUMENT_PARSERS.get(file_type)
+    if local_parser_type is not None:
+        return await asyncio.to_thread(local_parser_type().parse, filename, content)
     if file_type != "pdf" or parser is None:
         raise ValueError("缺少 PDF 解析适配器")
     data = await asyncio.to_thread(slice_pdf, content, range_start, range_end)

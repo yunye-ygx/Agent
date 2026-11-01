@@ -19,13 +19,27 @@ def test_normalize_content_list_maps_common_mineru_blocks() -> None:
 
     blocks = normalize_content_list(payload)
 
-    assert [block.block_type for block in blocks] == ["title", "text", "table", "image"]
+    assert [block.block_type for block in blocks] == [
+        "heading",
+        "paragraph",
+        "table",
+        "image",
+    ]
     assert blocks[0].block_id == "block-0000"
     assert blocks[0].page_number == 1
     assert blocks[2].text.startswith("| Type | Notice |")
     assert blocks[3].text == ""
     assert blocks[3].metadata["img_path"] == "images/figure-1.png"
     assert blocks[3].metadata["img_caption"] == ["Approval flow"]
+
+
+def test_normalize_content_list_maps_lists_to_canonical_type() -> None:
+    blocks = normalize_content_list(
+        [{"type": "list", "text": "1. Step", "page_idx": 0}]
+    )
+
+    assert blocks[0].block_type == "list_item"
+    assert blocks[0].metadata["source_format"] == "pdf"
 
 
 def test_normalize_image_block_keeps_ocr_and_classifies_image_kind() -> None:

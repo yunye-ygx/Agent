@@ -127,5 +127,68 @@ def test_only_pure_image_without_text_does_not_create_empty_chunk() -> None:
         )
 
 
+def test_canonical_heading_and_paragraph_share_section_context() -> None:
+    result = StructuredChunker(chunk_size=100, overlap=0).split(
+        [
+            block(0, "heading", "Guide", level=1),
+            block(1, "paragraph", "Body text."),
+        ]
+    )
+
+    assert result[0].text == "Guide\nBody text."
+    assert result[0].metadata["section_path"] == ["Guide"]
+
+
+def test_code_and_quote_are_hard_structural_regions() -> None:
+    result = StructuredChunker(chunk_size=100, overlap=0).split(
+        [
+            block(0, "heading", "Guide", level=1),
+            block(1, "code", "print('ok')", language="python"),
+            block(2, "quote", "Keep power connected."),
+        ]
+    )
+
+    assert [chunk.metadata["chunk_region"] for chunk in result] == ["code", "quote"]
+    assert result[0].metadata["language"] == "python"
+    assert result[0].text.startswith("Guide\n")
+
+
+def test_text_overlap_reuses_tail_within_same_section() -> None:
+    result = StructuredChunker(chunk_size=14, overlap=4).split(
+        [
+            block(0, "heading", "指南", level=1),
+            block(1, "paragraph", "第一句说明。第二句说明。第三句说明。第四句说明。"),
+        ]
+    )
+
+    assert len(result) > 1
+    assert result[1].metadata["overlap_token_count"] > 0
+    assert result[1].metadata["overlap_from_chunk_index"] == 0
+    assert result[0].metadata["section_path"] == result[1].metadata["section_path"]
+
+
+def test_token_fallback_reserves_room_for_configured_overlap() -> None:
+    result = StructuredChunker(chunk_size=12, overlap=4).split(
+        [block(0, "paragraph", "甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥")]
+    )
+
+    assert len(result) > 1
+    assert all(chunk.token_count <= 12 for chunk in result)
+    assert all(chunk.metadata["overlap_token_count"] > 0 for chunk in result[1:])
+
+
+def test_overlap_does_not_cross_hard_table_boundary() -> None:
+    result = StructuredChunker(chunk_size=12, overlap=4).split(
+        [
+            block(0, "paragraph", "表格之前的说明。"),
+            block(1, "table", "| A | B |\n| --- | --- |\n| x | y |"),
+        ]
+    )
+
+    table = next(chunk for chunk in result if chunk.metadata["chunk_region"] == "table")
+    assert "表格之前" not in table.text
+    assert table.metadata["overlap_token_count"] == 0
+
+
 def test_structured_strategy_has_a_distinct_fingerprint_version() -> None:
-    assert StructuredChunker.strategy_version == "structured-v1"
+    assert StructuredChunker.strategy_version == "structured-v2"

@@ -29,7 +29,7 @@ class StructuredChunker:
     """Chunk normalized MinerU blocks while preserving document structure."""
 
     encoding_name = "cl100k_base"
-    strategy_version = "structured-v1"
+    strategy_version = "structured-v2"
     _numbered_pattern = re.compile(r"^\s*((?:\d+\.)*\d+)(?:[.)、]|\s+)(.*)$")
     _bullet_pattern = re.compile(r"^\s*([-*+•●◦▪])\s+(.*)$")
     _sentence_pattern = re.compile(r"(?<=[。！？!?；;])\s+|(?<=[。！？!?；;])")
@@ -83,7 +83,7 @@ class StructuredChunker:
             if block.block_index in consumed_relative:
                 continue
 
-            if item.kind == "title":
+            if item.kind == "heading":
                 flush_text("title_boundary")
                 flush_list("title_boundary")
                 level = item.level or 1
@@ -106,11 +106,24 @@ class StructuredChunker:
                 chunks.extend(self._image_chunks(block, section_path(), by_index))
                 continue
 
-            if item.kind == "list":
+            if item.kind == "list_item":
                 flush_text("list_boundary") if text_blocks else None
                 path = self._list_path(list_stack, item)
                 list_items.append(_ListItem(item, path))
                 list_stack = [*list_stack[: max((item.level or 1) - 1, 0)], _ListItem(item, path)]
+                continue
+
+            if item.kind in {"code", "quote"}:
+                flush_text(f"{item.kind}_boundary")
+                flush_list(f"{item.kind}_boundary")
+                chunks.extend(
+                    self._standalone_chunks(
+                        block,
+                        section_path(),
+                        [heading for _, heading in heading_stack],
+                        item.kind,
+                    )
+                )
                 continue
 
             if list_items:
@@ -124,32 +137,42 @@ class StructuredChunker:
             chunks.append(self._title_only_chunk(heading_stack[-1][1], section_path()))
         if not chunks:
             raise DocumentValidationError("可切块的文本不能为空")
-        return [self._renumber(chunk, index) for index, chunk in enumerate(chunks)]
+        renumbered = [self._renumber(chunk, index) for index, chunk in enumerate(chunks)]
+        return self._apply_overlap(renumbered)
 
     def _analyze(self, block: PdfBlock) -> _AnalyzedBlock:
         raw_type = str(block.metadata.get("type") or block.metadata.get("block_type") or "").lower()
-        if block.block_type == "table" or raw_type == "table":
+        kind = {"title": "heading", "text": "paragraph", "list": "list_item"}.get(
+            block.block_type, block.block_type
+        )
+        if kind == "table" or raw_type == "table":
             return _AnalyzedBlock(block, "table")
-        if block.block_type == "image" or raw_type in {"image", "figure"}:
+        if kind == "image" or raw_type in {"image", "figure"}:
             return _AnalyzedBlock(block, "image")
-        if block.block_type == "title" or raw_type in {"title", "doc_title", "heading"}:
-            return _AnalyzedBlock(block, "title", self._heading_level(block))
-        if block.block_type == "list" or block.metadata.get("is_list") is True:
-            return _AnalyzedBlock(block, "list", self._list_level(block), self._list_marker(block))
+        if kind == "heading" or raw_type in {"title", "doc_title", "heading"}:
+            return _AnalyzedBlock(block, "heading", self._heading_level(block))
+        if kind == "list_item" or block.metadata.get("is_list") is True:
+            return _AnalyzedBlock(
+                block, "list_item", self._list_level(block), self._list_marker(block)
+            )
+        if kind in {"code", "quote"}:
+            return _AnalyzedBlock(block, kind)
         if (
             (self._bullet_pattern.match(block.text) or self._numbered_pattern.match(block.text))
             and block.metadata.get("text_level") is None
         ):
-            return _AnalyzedBlock(block, "list", self._list_level(block), self._list_marker(block))
+            return _AnalyzedBlock(
+                block, "list_item", self._list_level(block), self._list_marker(block)
+            )
         if block.metadata.get("text_level") is not None:
-            return _AnalyzedBlock(block, "title", self._heading_level(block))
-        return _AnalyzedBlock(block, "text")
+            return _AnalyzedBlock(block, "heading", self._heading_level(block))
+        return _AnalyzedBlock(block, "paragraph")
 
     def _heading_level(self, block: PdfBlock) -> int:
         match = self._numbered_pattern.match(block.text)
         if match:
             return len(match.group(1).rstrip(".").split("."))
-        raw_level = block.metadata.get("text_level")
+        raw_level = block.metadata.get("level", block.metadata.get("text_level"))
         try:
             if raw_level is not None and int(raw_level) > 0:
                 return int(raw_level)
@@ -174,6 +197,8 @@ class StructuredChunker:
         return 1
 
     def _list_marker(self, block: PdfBlock) -> str | None:
+        if block.metadata.get("marker") is not None:
+            return str(block.metadata["marker"])
         match = self._numbered_pattern.match(block.text)
         if match:
             return match.group(1)
@@ -194,6 +219,9 @@ class StructuredChunker:
     ) -> list[TokenChunk]:
         prefix = self._context_prefix(section_path)
         capacity = max(self.chunk_size - len(self.encoding.encode(prefix)), 1)
+        full_text = "\n\n".join(block.text.strip() for block in blocks if block.text.strip())
+        if self.overlap and len(self.encoding.encode(full_text)) > capacity:
+            capacity = max(capacity - self.overlap, 1)
         chunks: list[TokenChunk] = []
         pending: list[tuple[str, PdfBlock]] = []
 
@@ -236,6 +264,53 @@ class StructuredChunker:
                 )
         flush_pending(boundary_reason)
         return chunks
+
+    def _standalone_chunks(
+        self,
+        block: PdfBlock,
+        section_path: list[str],
+        heading_blocks: list[PdfBlock],
+        region: str,
+    ) -> list[TokenChunk]:
+        prefix = self._context_prefix(section_path)
+        capacity = max(self.chunk_size - len(self.encoding.encode(prefix)), 1)
+        fragments = (
+            self._code_fragments(block.text, capacity)
+            if region == "code"
+            else self._recursive_fragments(block.text, capacity, "quote")
+        )
+        result: list[TokenChunk] = []
+        for fragment, split_level in fragments:
+            content = f"{prefix}{fragment}" if prefix else fragment
+            metadata = {
+                "strategy": "structured",
+                "chunk_region": region,
+                "section_path": section_path,
+                "split_level": split_level,
+                "boundary_reason": f"{region}_boundary",
+            }
+            if region == "code":
+                metadata["language"] = str(block.metadata.get("language") or "")
+            result.append(self._chunk(content, [*heading_blocks, block], metadata))
+        return result
+
+    def _code_fragments(self, text: str, capacity: int) -> list[tuple[str, str]]:
+        if len(self.encoding.encode(text)) <= capacity:
+            return [(text, "code")]
+        result: list[tuple[str, str]] = []
+        current: list[str] = []
+        for line in text.splitlines():
+            candidate = "\n".join([*current, line])
+            if current and len(self.encoding.encode(candidate)) > capacity:
+                result.append(("\n".join(current), "code_line"))
+                current = []
+            if len(self.encoding.encode(line)) > capacity:
+                result.extend(self._token_fragments(line, capacity))
+            else:
+                current.append(line)
+        if current:
+            result.append(("\n".join(current), "code_line"))
+        return result
 
     def _make_text_chunks(
         self,
@@ -318,6 +393,9 @@ class StructuredChunker:
     ) -> list[TokenChunk]:
         prefix = self._context_prefix(section_path)
         capacity = max(self.chunk_size - len(self.encoding.encode(prefix)), 1)
+        full_text = "\n".join(item.analyzed.block.text.strip() for item in items)
+        if self.overlap and len(self.encoding.encode(full_text)) > capacity:
+            capacity = max(capacity - self.overlap, 1)
         chunks: list[TokenChunk] = []
         current: list[_ListItem] = []
 
@@ -479,6 +557,81 @@ class StructuredChunker:
 
     def _context_prefix(self, section_path: list[str]) -> str:
         return "\n".join(section_path) + "\n" if section_path else ""
+
+    def _apply_overlap(self, chunks: list[TokenChunk]) -> list[TokenChunk]:
+        result: list[TokenChunk] = []
+        for index, chunk in enumerate(chunks):
+            metadata = {**chunk.metadata, "overlap_token_count": 0}
+            text = chunk.text
+            block_types = list(chunk.block_types)
+            block_indexes = list(chunk.block_indexes)
+            region = str(metadata.get("chunk_region") or "")
+            if index and self.overlap and region in {"text", "list"}:
+                previous = chunks[index - 1]
+                same_region = previous.metadata.get("chunk_region") == region
+                same_section = previous.metadata.get("section_path") == metadata.get("section_path")
+                available = min(self.overlap, max(self.chunk_size - chunk.token_count, 0))
+                if same_region and same_section and available:
+                    prefix = self._context_prefix(list(metadata.get("section_path") or []))
+                    previous_body = self._without_prefix(previous.text, prefix)
+                    current_body = self._without_prefix(chunk.text, prefix)
+                    overlap_text = self._overlap_tail(previous_body, available, region)
+                    separator = "\n" if region == "list" else "\n\n"
+                    while overlap_text:
+                        candidate = f"{prefix}{overlap_text}{separator}{current_body}"
+                        if len(self.encoding.encode(candidate)) <= self.chunk_size:
+                            text = candidate
+                            overlap_count = len(self.encoding.encode(overlap_text))
+                            metadata.update(
+                                overlap_token_count=overlap_count,
+                                overlap_from_chunk_index=previous.chunk_index,
+                                overlap_source_block_indexes=previous.block_indexes,
+                            )
+                            block_types = self._unique([*previous.block_types, *block_types])
+                            block_indexes = self._unique([*previous.block_indexes, *block_indexes])
+                            break
+                        available -= 1
+                        overlap_text = self._overlap_tail(previous_body, available, region)
+
+            tokens = self.encoding.encode(text)
+            result.append(
+                TokenChunk(
+                    chunk_index=chunk.chunk_index,
+                    text=text,
+                    token_count=len(tokens),
+                    start_token=0,
+                    end_token=len(tokens),
+                    start_char=0,
+                    end_char=len(text),
+                    block_types=block_types,
+                    block_indexes=block_indexes,
+                    metadata=metadata,
+                )
+            )
+        return result
+
+    def _overlap_tail(self, text: str, budget: int, region: str) -> str:
+        if budget <= 0 or not text.strip():
+            return ""
+        separator = "\n" if region == "list" else " "
+        if region == "list":
+            units = [line.strip() for line in text.splitlines() if line.strip()]
+        else:
+            units = [part.strip() for part in self._sentence_pattern.split(text) if part.strip()]
+        selected: list[str] = []
+        for unit in reversed(units):
+            candidate = separator.join([unit, *selected])
+            if len(self.encoding.encode(candidate)) > budget:
+                break
+            selected.insert(0, unit)
+        if selected:
+            return separator.join(selected)
+        tokens = self.encoding.encode(text)
+        return self.encoding.decode(tokens[-budget:]).strip()
+
+    @staticmethod
+    def _without_prefix(text: str, prefix: str) -> str:
+        return text[len(prefix) :] if prefix and text.startswith(prefix) else text
 
     @staticmethod
     def _path_text(prefix: str) -> list[str]:

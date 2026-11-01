@@ -10,6 +10,26 @@ from test_a1_pipeline import SessionFactory
 from app.api.routes import documents_v2, retrieval
 from app.db import mysql_repository as repo
 from app.db.mysql_models import Document, Generation, KnowledgeBase, Task
+from app.rag.run_creation import build_config_snapshot
+
+
+def test_config_snapshot_selects_parser_for_each_supported_format() -> None:
+    from types import SimpleNamespace
+
+    markdown = build_config_snapshot(SimpleNamespace(filename="guide.md", page_count=0))
+    text = build_config_snapshot(SimpleNamespace(filename="guide.txt", page_count=0))
+    pdf = build_config_snapshot(SimpleNamespace(filename="guide.pdf", page_count=3))
+
+    assert (markdown["parser"]["name"], markdown["parser"]["version"]) == (
+        "markdown-it-py",
+        "markdown-v1",
+    )
+    assert (text["parser"]["name"], text["parser"]["version"]) == (
+        "plain-text",
+        "text-v1",
+    )
+    assert pdf["parser"]["name"] == "mineru"
+    assert markdown["chunker"]["version"] == "structured-v2"
 
 
 @pytest.mark.asyncio

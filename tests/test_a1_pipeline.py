@@ -198,3 +198,19 @@ async def test_pdf_task_sends_only_sub_pdf_and_maps_original_page_numbers():
         parser=Parser(),
     )
     assert captured == [2] and parsed.blocks[0].page_number == 3
+
+
+@pytest.mark.asyncio
+async def test_markdown_task_uses_markdown_parser() -> None:
+    from app.rag.document_parser import parse_task_document
+
+    parsed = await parse_task_document(
+        filename="guide.md",
+        content=b"# Guide\n\nBody",
+        file_type="md",
+        range_start=0,
+        range_end=0,
+    )
+
+    assert [block.block_type for block in parsed.blocks] == ["heading", "paragraph"]
+    assert parsed.blocks[0].line_start == 1
