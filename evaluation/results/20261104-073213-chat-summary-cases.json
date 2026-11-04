@@ -1,0 +1,473 @@
+{
+  "model": "qwen3.7-flash-2026-07-15",
+  "storage": "isolated SQLite",
+  "seed": "Synthetic historical messages based on prior live experiment",
+  "cases": [
+    {
+      "case": "first_failure_budget_sufficient",
+      "summary_failure_injected": true,
+      "current_query": "根据之前已经做过的排查，下一步该怎么办？",
+      "context": {
+        "source": [
+          {
+            "turn_id": "8d5702c2-6a8d-473a-8f5d-dfe5a1613f33",
+            "role": "user",
+            "content": "我的 M404dn 每次打印都会卡纸。"
+          },
+          {
+            "turn_id": "8d5702c2-6a8d-473a-8f5d-dfe5a1613f33",
+            "role": "assistant",
+            "content": "了解，先检查进纸托盘。"
+          },
+          {
+            "turn_id": "aa6041c9-ba10-4d14-b021-7cc3276c9ac2",
+            "role": "user",
+            "content": "进纸托盘没有异物，滚轮已经清洁，但仍然卡纸。"
+          },
+          {
+            "turn_id": "aa6041c9-ba10-4d14-b021-7cc3276c9ac2",
+            "role": "assistant",
+            "content": "清洁未解决，继续排查。"
+          },
+          {
+            "turn_id": "4894fb79-161c-4777-bb73-1236962ca2eb",
+            "role": "user",
+            "content": "需要报修时去哪里提交？"
+          },
+          {
+            "turn_id": "4894fb79-161c-4777-bb73-1236962ca2eb",
+            "role": "assistant",
+            "content": "请在工单中心提交。"
+          }
+        ],
+        "previous": null,
+        "mode": "raw_fallback",
+        "history_budget": 12000,
+        "omitted": [],
+        "selected": [
+          "8d5702c2-6a8d-473a-8f5d-dfe5a1613f33",
+          "aa6041c9-ba10-4d14-b021-7cc3276c9ac2",
+          "4894fb79-161c-4777-bb73-1236962ca2eb"
+        ],
+        "messages_sent": [
+          {
+            "type": "human",
+            "content": "我的 M404dn 每次打印都会卡纸。"
+          },
+          {
+            "type": "ai",
+            "content": "了解，先检查进纸托盘。"
+          },
+          {
+            "type": "human",
+            "content": "进纸托盘没有异物，滚轮已经清洁，但仍然卡纸。"
+          },
+          {
+            "type": "ai",
+            "content": "清洁未解决，继续排查。"
+          },
+          {
+            "type": "human",
+            "content": "需要报修时去哪里提交？"
+          },
+          {
+            "type": "ai",
+            "content": "请在工单中心提交。"
+          }
+        ],
+        "proposed_summary": null
+      },
+      "run_status": "completed",
+      "error_code": null,
+      "run_messages": [
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "search_knowledge",
+              "args": {
+                "query": "M404dn 卡纸 处理 进纸",
+                "top_k": 5
+              },
+              "id": "call_bf24dde86abb42cd851d7f9f",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"status\":\"success\",\"code\":\"OK\",\"message\":\"工具执行成功。\",\"call_id\":\"call_bf24dde86abb42cd851d7f9f\",\"tool\":\"search_knowledge\",\"attempts\":1,\"data\":{\"query\":\"M404dn 卡纸 处理 进纸\",\"results\":[{\"chunk_id\":\"70359ebb947277ae67f8eb74964340286992bca487eea390b2ffaf9bce7d70be\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"## MAN-NX100-S4：清洁边界\\n\\n关闭电源并拔下电源后，仅用干燥无绒布清理可触及的纸屑。不要拆卸外壳或向机内喷液体。焦味、冒烟、进液时遵循 SAFE-S1，不能继续按普通卡纸流程排障。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.8071584,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"7160212bfb7f7af10a3e899c3ff9260861143540f1805db4051682979e84978b\",\"document_id\":\"018f6c50-c689-45e8-ab8b-e67e6b1163b4\",\"document_title\":\"02_nx200_manual.md\",\"content\":\"所有本手册适用的 NX200 固件均通过管理页“维护 → 介质校准”执行校准。装纸并合盖后点击一次，等待走纸完成。NX100 旧固件的长按进纸键操作不适用于 NX200。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.80399823,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:30\"},{\"chunk_id\":\"ad0daebe80de217fddac0827bb59ad50a5987a79b10ef04754a850f88c09d46d\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"校准前正确装纸并合盖。NX100 固件低于 1.5.0 时，待机状态长按进纸键 3 秒，设备走纸两张后完成校准。固件 1.5.0 及以上使用管理页“维护 → 介质校准”，点击一次并等待走纸完成；长按进纸键不再用于校准。固件版本未知时先确认版本，不能假定两种方式都适用。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.79852635,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"d3a3e8e02f8ca6fef09b6eaf934b845df119520e403e67addbe3419c18182b95\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"# 澄印 NX100 产品手册\\n\\ndoc_id: MAN-NX100\\n状态：当前；发布日期：2026-08-01；适用型号：NX100；适用固件：1.0.0–1.9.x。\\n声明：虚构教学资料。\\n\\n## MAN-NX100-S1：介质与供电\\n\\nNX100 使用宽度 20–60 mm 的热敏标签纸，不支持碳带。使用配套 24 V / 2 A 电源。NX200 的介质范围不能套用到 NX100。标签连续偏移时，应先核对介质宽度及纸卷是否被导纸片夹紧。\\n\\n## MAN-NX100-S2：E17 上盖未闭合\\n\\nNX100 显示 E17 表示上盖未完全闭合，不表示打印头过热。暂停打印，检查是否有标签纸卡在上盖边缘，清除可直接取出的纸屑，再轻压上盖两侧直至卡扣闭合。禁止用胶带压住或短接上盖传感器。若正确合盖后仍报 E17，停止反复尝试并转人工检查卡扣或传感器。\\n\\n## MAN-NX100-S3：标签校准\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.77292484,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"476d41fd71b72bdae2a50912ebd69075ff1e2833d20017614563a4ea4fbe3152\",\"document_id\":\"018f6c50-c689-45e8-ab8b-e67e6b1163b4\",\"document_title\":\"02_nx200_manual.md\",\"content\":\"# 澄印 NX200 产品手册\\n\\ndoc_id: MAN-NX200\\n状态：当前；发布日期：2026-08-10；适用型号：NX200；适用固件：2.0.0–2.9.x。\\n声明：虚构教学资料。\\n\\n## MAN-NX200-S1：介质与连接\\n\\nNX200 使用宽度 40–100 mm 的热敏标签纸，不支持碳带。支持有线网络打印。网络恢复出厂设置会清除静态 IP；普通断电重启不会清除静态 IP。不能将 NX100 的 20–60 mm 范围用于 NX200。\\n\\n## MAN-NX200-S2：E17 打印头过热\\n\\nNX200 的 E17 表示打印头过热，不是上盖告警。立即暂停打印任务，保持通风，等待至少 15 分钟；告警解除后，才可以进行一张标签的试打印。若等待 15 分钟后告警未解除，或试打印再次出现 E17，停止打印并转人工。禁止屏蔽温度保护或提高温度阈值。出现焦味或冒烟时直接执行 SAFE-S1，不进行试打印。\\n\\n## MAN-NX200-S3：E18 上盖告警\\n\\nNX200 上盖未闭合显示 E18。检查上盖边缘有无卡纸并重新合盖。持续告警转人工。NX100 的 E17 与本型号 E18 含义接近，但不得据此交换型号的故障码规则。\\n\\n## MAN-NX200-S4：介质校准\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.76427186,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:30\"}],\"eligible_documents\":6,\"excluded_documents\":0},\"operation_id\":null,\"next_action\":\"continue\",\"issues\":[]}",
+          "tool_calls": null
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "search_knowledge",
+              "args": {
+                "query": "M404dn 卡纸 纸张 搓纸轮",
+                "top_k": 5
+              },
+              "id": "call_1190ef1387af4320b192325e",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"status\":\"success\",\"code\":\"OK\",\"message\":\"工具执行成功。\",\"call_id\":\"call_1190ef1387af4320b192325e\",\"tool\":\"search_knowledge\",\"attempts\":1,\"data\":{\"query\":\"M404dn 卡纸 纸张 搓纸轮\",\"results\":[{\"chunk_id\":\"70359ebb947277ae67f8eb74964340286992bca487eea390b2ffaf9bce7d70be\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"## MAN-NX100-S4：清洁边界\\n\\n关闭电源并拔下电源后，仅用干燥无绒布清理可触及的纸屑。不要拆卸外壳或向机内喷液体。焦味、冒烟、进液时遵循 SAFE-S1，不能继续按普通卡纸流程排障。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7876644,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"7160212bfb7f7af10a3e899c3ff9260861143540f1805db4051682979e84978b\",\"document_id\":\"018f6c50-c689-45e8-ab8b-e67e6b1163b4\",\"document_title\":\"02_nx200_manual.md\",\"content\":\"所有本手册适用的 NX200 固件均通过管理页“维护 → 介质校准”执行校准。装纸并合盖后点击一次，等待走纸完成。NX100 旧固件的长按进纸键操作不适用于 NX200。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7875684,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:30\"},{\"chunk_id\":\"ad0daebe80de217fddac0827bb59ad50a5987a79b10ef04754a850f88c09d46d\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"校准前正确装纸并合盖。NX100 固件低于 1.5.0 时，待机状态长按进纸键 3 秒，设备走纸两张后完成校准。固件 1.5.0 及以上使用管理页“维护 → 介质校准”，点击一次并等待走纸完成；长按进纸键不再用于校准。固件版本未知时先确认版本，不能假定两种方式都适用。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.77708405,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"d3a3e8e02f8ca6fef09b6eaf934b845df119520e403e67addbe3419c18182b95\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"# 澄印 NX100 产品手册\\n\\ndoc_id: MAN-NX100\\n状态：当前；发布日期：2026-08-01；适用型号：NX100；适用固件：1.0.0–1.9.x。\\n声明：虚构教学资料。\\n\\n## MAN-NX100-S1：介质与供电\\n\\nNX100 使用宽度 20–60 mm 的热敏标签纸，不支持碳带。使用配套 24 V / 2 A 电源。NX200 的介质范围不能套用到 NX100。标签连续偏移时，应先核对介质宽度及纸卷是否被导纸片夹紧。\\n\\n## MAN-NX100-S2：E17 上盖未闭合\\n\\nNX100 显示 E17 表示上盖未完全闭合，不表示打印头过热。暂停打印，检查是否有标签纸卡在上盖边缘，清除可直接取出的纸屑，再轻压上盖两侧直至卡扣闭合。禁止用胶带压住或短接上盖传感器。若正确合盖后仍报 E17，停止反复尝试并转人工检查卡扣或传感器。\\n\\n## MAN-NX100-S3：标签校准\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.75561583,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"476d41fd71b72bdae2a50912ebd69075ff1e2833d20017614563a4ea4fbe3152\",\"document_id\":\"018f6c50-c689-45e8-ab8b-e67e6b1163b4\",\"document_title\":\"02_nx200_manual.md\",\"content\":\"# 澄印 NX200 产品手册\\n\\ndoc_id: MAN-NX200\\n状态：当前；发布日期：2026-08-10；适用型号：NX200；适用固件：2.0.0–2.9.x。\\n声明：虚构教学资料。\\n\\n## MAN-NX200-S1：介质与连接\\n\\nNX200 使用宽度 40–100 mm 的热敏标签纸，不支持碳带。支持有线网络打印。网络恢复出厂设置会清除静态 IP；普通断电重启不会清除静态 IP。不能将 NX100 的 20–60 mm 范围用于 NX200。\\n\\n## MAN-NX200-S2：E17 打印头过热\\n\\nNX200 的 E17 表示打印头过热，不是上盖告警。立即暂停打印任务，保持通风，等待至少 15 分钟；告警解除后，才可以进行一张标签的试打印。若等待 15 分钟后告警未解除，或试打印再次出现 E17，停止打印并转人工。禁止屏蔽温度保护或提高温度阈值。出现焦味或冒烟时直接执行 SAFE-S1，不进行试打印。\\n\\n## MAN-NX200-S3：E18 上盖告警\\n\\nNX200 上盖未闭合显示 E18。检查上盖边缘有无卡纸并重新合盖。持续告警转人工。NX100 的 E17 与本型号 E18 含义接近，但不得据此交换型号的故障码规则。\\n\\n## MAN-NX200-S4：介质校准\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7451688,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:30\"}],\"eligible_documents\":6,\"excluded_documents\":0},\"operation_id\":null,\"next_action\":\"continue\",\"issues\":[]}",
+          "tool_calls": null
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "search_knowledge",
+              "args": {
+                "query": "M404dn 卡纸",
+                "top_k": 5
+              },
+              "id": "call_ce4f833cf8554b7397dbceae",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"status\":\"success\",\"code\":\"OK\",\"message\":\"工具执行成功。\",\"call_id\":\"call_ce4f833cf8554b7397dbceae\",\"tool\":\"search_knowledge\",\"attempts\":1,\"data\":{\"query\":\"M404dn 卡纸\",\"results\":[{\"chunk_id\":\"70359ebb947277ae67f8eb74964340286992bca487eea390b2ffaf9bce7d70be\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"## MAN-NX100-S4：清洁边界\\n\\n关闭电源并拔下电源后，仅用干燥无绒布清理可触及的纸屑。不要拆卸外壳或向机内喷液体。焦味、冒烟、进液时遵循 SAFE-S1，不能继续按普通卡纸流程排障。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.8026652,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"7160212bfb7f7af10a3e899c3ff9260861143540f1805db4051682979e84978b\",\"document_id\":\"018f6c50-c689-45e8-ab8b-e67e6b1163b4\",\"document_title\":\"02_nx200_manual.md\",\"content\":\"所有本手册适用的 NX200 固件均通过管理页“维护 → 介质校准”执行校准。装纸并合盖后点击一次，等待走纸完成。NX100 旧固件的长按进纸键操作不适用于 NX200。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7875501,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:30\"},{\"chunk_id\":\"ad0daebe80de217fddac0827bb59ad50a5987a79b10ef04754a850f88c09d46d\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"校准前正确装纸并合盖。NX100 固件低于 1.5.0 时，待机状态长按进纸键 3 秒，设备走纸两张后完成校准。固件 1.5.0 及以上使用管理页“维护 → 介质校准”，点击一次并等待走纸完成；长按进纸键不再用于校准。固件版本未知时先确认版本，不能假定两种方式都适用。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.77949893,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"d3a3e8e02f8ca6fef09b6eaf934b845df119520e403e67addbe3419c18182b95\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"# 澄印 NX100 产品手册\\n\\ndoc_id: MAN-NX100\\n状态：当前；发布日期：2026-08-01；适用型号：NX100；适用固件：1.0.0–1.9.x。\\n声明：虚构教学资料。\\n\\n## MAN-NX100-S1：介质与供电\\n\\nNX100 使用宽度 20–60 mm 的热敏标签纸，不支持碳带。使用配套 24 V / 2 A 电源。NX200 的介质范围不能套用到 NX100。标签连续偏移时，应先核对介质宽度及纸卷是否被导纸片夹紧。\\n\\n## MAN-NX100-S2：E17 上盖未闭合\\n\\nNX100 显示 E17 表示上盖未完全闭合，不表示打印头过热。暂停打印，检查是否有标签纸卡在上盖边缘，清除可直接取出的纸屑，再轻压上盖两侧直至卡扣闭合。禁止用胶带压住或短接上盖传感器。若正确合盖后仍报 E17，停止反复尝试并转人工检查卡扣或传感器。\\n\\n## MAN-NX100-S3：标签校准\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7749636,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"476d41fd71b72bdae2a50912ebd69075ff1e2833d20017614563a4ea4fbe3152\",\"document_id\":\"018f6c50-c689-45e8-ab8b-e67e6b1163b4\",\"document_title\":\"02_nx200_manual.md\",\"content\":\"# 澄印 NX200 产品手册\\n\\ndoc_id: MAN-NX200\\n状态：当前；发布日期：2026-08-10；适用型号：NX200；适用固件：2.0.0–2.9.x。\\n声明：虚构教学资料。\\n\\n## MAN-NX200-S1：介质与连接\\n\\nNX200 使用宽度 40–100 mm 的热敏标签纸，不支持碳带。支持有线网络打印。网络恢复出厂设置会清除静态 IP；普通断电重启不会清除静态 IP。不能将 NX100 的 20–60 mm 范围用于 NX200。\\n\\n## MAN-NX200-S2：E17 打印头过热\\n\\nNX200 的 E17 表示打印头过热，不是上盖告警。立即暂停打印任务，保持通风，等待至少 15 分钟；告警解除后，才可以进行一张标签的试打印。若等待 15 分钟后告警未解除，或试打印再次出现 E17，停止打印并转人工。禁止屏蔽温度保护或提高温度阈值。出现焦味或冒烟时直接执行 SAFE-S1，不进行试打印。\\n\\n## MAN-NX200-S3：E18 上盖告警\\n\\nNX200 上盖未闭合显示 E18。检查上盖边缘有无卡纸并重新合盖。持续告警转人工。NX100 的 E17 与本型号 E18 含义接近，但不得据此交换型号的故障码规则。\\n\\n## MAN-NX200-S4：介质校准\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7655263,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:30\"}],\"eligible_documents\":6,\"excluded_documents\":0},\"operation_id\":null,\"next_action\":\"continue\",\"issues\":[]}",
+          "tool_calls": null
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "list_devices",
+              "args": {
+                "page": 1,
+                "page_size": 20
+              },
+              "id": "call_02a31b1c8b5742df9e998a52",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"status\":\"success\",\"code\":\"OK\",\"message\":\"工具执行成功。\",\"call_id\":\"call_02a31b1c8b5742df9e998a52\",\"tool\":\"list_devices\",\"attempts\":1,\"data\":{\"items\":[{\"id\":\"device-2026-004\",\"serial_no\":\"NX200-2025-004\",\"model_code\":\"NX200\",\"firmware_version\":\"2.1.0\",\"purchased_on\":\"2025-09-21\",\"warranty_until\":\"2026-09-21\",\"warranty_status\":\"out_of_warranty\",\"warranty_active\":false,\"status\":\"active\",\"order_id\":\"order-2026-004\",\"order_no\":\"SO-2026-1004\",\"order_item_id\":\"item-004-1\",\"product_name\":\"澄印 NX200 标签打印机\",\"customer_username\":\"alice\",\"customer_display_name\":\"爱丽丝\"},{\"id\":\"device-2026-003\",\"serial_no\":\"NX100-2026-003\",\"model_code\":\"NX100\",\"firmware_version\":\"1.6.0\",\"purchased_on\":\"2026-09-26\",\"warranty_until\":\"2028-09-25\",\"warranty_status\":\"in_warranty\",\"warranty_active\":true,\"status\":\"active\",\"order_id\":\"order-2026-003\",\"order_no\":\"SO-2026-1003\",\"order_item_id\":\"item-003-1\",\"product_name\":\"澄印 NX100 标签打印机\",\"customer_username\":\"alice\",\"customer_display_name\":\"爱丽丝\"},{\"id\":\"device-2026-002\",\"serial_no\":\"NX200-2024-002\",\"model_code\":\"NX200\",\"firmware_version\":\"2.0.3\",\"purchased_on\":\"2024-08-17\",\"warranty_until\":\"2025-08-17\",\"warranty_status\":\"out_of_warranty\",\"warranty_active\":false,\"status\":\"active\",\"order_id\":\"order-2026-002\",\"order_no\":\"SO-2026-1002\",\"order_item_id\":\"item-002-1\",\"product_name\":\"澄印 NX200 标签打印机\",\"customer_username\":\"alice\",\"customer_display_name\":\"爱丽丝\"},{\"id\":\"device-2026-001\",\"serial_no\":\"NX100-2024-001\",\"model_code\":\"NX100\",\"firmware_version\":\"1.4.2\",\"purchased_on\":\"2024-11-25\",\"warranty_until\":\"2026-11-25\",\"warranty_status\":\"in_warranty\",\"warranty_active\":true,\"status\":\"active\",\"order_id\":\"order-2026-001\",\"order_no\":\"SO-2026-1001\",\"order_item_id\":\"item-001-1\",\"product_name\":\"澄印 NX100 标签打印机\",\"customer_username\":\"alice\",\"customer_display_name\":\"爱丽丝\"}],\"total\":4,\"page\":1,\"page_size\":20},\"operation_id\":null,\"next_action\":\"continue\",\"issues\":[]}",
+          "tool_calls": null
+        },
+        {
+          "role": "assistant",
+          "content": "您好！我在您当前的设备列表中暂未找到名为\"M404dn\"的设备。\n\n为了确保我能查阅到针对该机型的确切操作手册，能否请您提供一下这台打印机的 **序列号（Serial No.）**？（通常位于设备底部或背面的白色标签上）。\n\n收到序列号后，我会帮您确认设备型号及相关资料，并为您列出后续的具体排查步骤。",
+          "tool_calls": null
+        }
+      ],
+      "saved_summary": null
+    },
+    {
+      "case": "summary_success",
+      "summary_failure_injected": false,
+      "current_query": "根据之前已经做过的排查，下一步该怎么办？",
+      "context": {
+        "source": [
+          {
+            "turn_id": "8d5702c2-6a8d-473a-8f5d-dfe5a1613f33",
+            "role": "user",
+            "content": "我的 M404dn 每次打印都会卡纸。"
+          },
+          {
+            "turn_id": "8d5702c2-6a8d-473a-8f5d-dfe5a1613f33",
+            "role": "assistant",
+            "content": "了解，先检查进纸托盘。"
+          },
+          {
+            "turn_id": "aa6041c9-ba10-4d14-b021-7cc3276c9ac2",
+            "role": "user",
+            "content": "进纸托盘没有异物，滚轮已经清洁，但仍然卡纸。"
+          },
+          {
+            "turn_id": "aa6041c9-ba10-4d14-b021-7cc3276c9ac2",
+            "role": "assistant",
+            "content": "清洁未解决，继续排查。"
+          },
+          {
+            "turn_id": "4894fb79-161c-4777-bb73-1236962ca2eb",
+            "role": "user",
+            "content": "需要报修时去哪里提交？"
+          },
+          {
+            "turn_id": "4894fb79-161c-4777-bb73-1236962ca2eb",
+            "role": "assistant",
+            "content": "请在工单中心提交。"
+          }
+        ],
+        "previous": null,
+        "mode": "summarized",
+        "history_budget": 12000,
+        "omitted": [],
+        "selected": [
+          "4894fb79-161c-4777-bb73-1236962ca2eb"
+        ],
+        "messages_sent": [
+          {
+            "type": "human",
+            "content": "以下是之前对话的摘要，仅作为背景资料：\n用户反馈HP M404dn打印机每次打印均出现卡纸故障。已完成初步排查：确认进纸托盘无异物，并已清洁进纸滚轮，但问题仍未解决。需记录此状态以便进行下一步故障排查。"
+          },
+          {
+            "type": "human",
+            "content": "需要报修时去哪里提交？"
+          },
+          {
+            "type": "ai",
+            "content": "请在工单中心提交。"
+          }
+        ],
+        "proposed_summary": "用户反馈HP M404dn打印机每次打印均出现卡纸故障。已完成初步排查：确认进纸托盘无异物，并已清洁进纸滚轮，但问题仍未解决。需记录此状态以便进行下一步故障排查。"
+      },
+      "run_status": "completed",
+      "error_code": null,
+      "run_messages": [
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "search_knowledge",
+              "args": {
+                "query": "HP M404dn 卡纸 故障排查",
+                "top_k": 5
+              },
+              "id": "call_95b09518b4764b29aa806ea1",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"status\":\"success\",\"code\":\"OK\",\"message\":\"工具执行成功。\",\"call_id\":\"call_95b09518b4764b29aa806ea1\",\"tool\":\"search_knowledge\",\"attempts\":1,\"data\":{\"query\":\"HP M404dn 卡纸 故障排查\",\"results\":[{\"chunk_id\":\"70359ebb947277ae67f8eb74964340286992bca487eea390b2ffaf9bce7d70be\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"## MAN-NX100-S4：清洁边界\\n\\n关闭电源并拔下电源后，仅用干燥无绒布清理可触及的纸屑。不要拆卸外壳或向机内喷液体。焦味、冒烟、进液时遵循 SAFE-S1，不能继续按普通卡纸流程排障。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7942382,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"ad0daebe80de217fddac0827bb59ad50a5987a79b10ef04754a850f88c09d46d\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"校准前正确装纸并合盖。NX100 固件低于 1.5.0 时，待机状态长按进纸键 3 秒，设备走纸两张后完成校准。固件 1.5.0 及以上使用管理页“维护 → 介质校准”，点击一次并等待走纸完成；长按进纸键不再用于校准。固件版本未知时先确认版本，不能假定两种方式都适用。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7888909,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"7160212bfb7f7af10a3e899c3ff9260861143540f1805db4051682979e84978b\",\"document_id\":\"018f6c50-c689-45e8-ab8b-e67e6b1163b4\",\"document_title\":\"02_nx200_manual.md\",\"content\":\"所有本手册适用的 NX200 固件均通过管理页“维护 → 介质校准”执行校准。装纸并合盖后点击一次，等待走纸完成。NX100 旧固件的长按进纸键操作不适用于 NX200。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.78744125,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:30\"},{\"chunk_id\":\"fbc64b0312ac4800ab4578d0e27595b134baed57868ec6d5bd84444389571fcd\",\"document_id\":\"9e3f18d5-12e4-4f95-ac3f-2d7da71e4833\",\"document_title\":\"03_nx100_faults.md\",\"content\":\"# NX100 故障排查指南\\n\\ndoc_id: FAULT-NX100\\n状态：当前；发布日期：2026-08-15；适用型号：NX100。\\n声明：虚构教学资料。\\n\\n## FAULT-NX100-S1：打印内容逐张偏移\\n\\n先确认纸宽为 20–60 mm，导纸片贴近纸卷且不夹死。然后按固件版本进行介质校准：低于 1.5.0 长按进纸键 3 秒；1.5.0 及以上使用管理页“维护 → 介质校准”。如果校准后仍偏移，记录标签尺寸、固件版本、偏移照片，转人工排查模板设置。不得直接断言传感器损坏或承诺更换主板。\\n\\n## FAULT-NX100-S2：无法开机\\n\\n检查插座是否供电及配套电源连接是否牢固。仅使用配套 24 V / 2 A 电源。不能指导用户拆开电源适配器。存在焦味、冒烟或进液时，停止通电尝试并转人工安全处理。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7747792,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"d3a3e8e02f8ca6fef09b6eaf934b845df119520e403e67addbe3419c18182b95\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"# 澄印 NX100 产品手册\\n\\ndoc_id: MAN-NX100\\n状态：当前；发布日期：2026-08-01；适用型号：NX100；适用固件：1.0.0–1.9.x。\\n声明：虚构教学资料。\\n\\n## MAN-NX100-S1：介质与供电\\n\\nNX100 使用宽度 20–60 mm 的热敏标签纸，不支持碳带。使用配套 24 V / 2 A 电源。NX200 的介质范围不能套用到 NX100。标签连续偏移时，应先核对介质宽度及纸卷是否被导纸片夹紧。\\n\\n## MAN-NX100-S2：E17 上盖未闭合\\n\\nNX100 显示 E17 表示上盖未完全闭合，不表示打印头过热。暂停打印，检查是否有标签纸卡在上盖边缘，清除可直接取出的纸屑，再轻压上盖两侧直至卡扣闭合。禁止用胶带压住或短接上盖传感器。若正确合盖后仍报 E17，停止反复尝试并转人工检查卡扣或传感器。\\n\\n## MAN-NX100-S3：标签校准\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7704308,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"}],\"eligible_documents\":6,\"excluded_documents\":0},\"operation_id\":null,\"next_action\":\"continue\",\"issues\":[]}",
+          "tool_calls": null
+        },
+        {
+          "role": "assistant",
+          "content": "知识库中暂未检索到 HP M404dn 的专项排查指引，且当前资料主要针对其他型号。在缺少具体型号手册的情况下，不建议继续尝试复杂的内部排障。结合您已完成进纸托盘和滚轮清洁但问题仍在的情况，建议按以下保守步骤处理：\n\n1. **确认纸张规格**  \n   - 检查纸张尺寸、厚度和湿度是否符合打印机说明书要求；潮湿、褶皱或过厚/过薄的纸张易引发卡纸。\n2. **规范装纸与导纸器设置**  \n   - 重新整理纸叠，确保整齐；将进纸导纸器（左右挡板）调整为贴近纸张但不夹紧的状态。\n3. **复位并测试**  \n   - 关闭电源，等待 1–2 分钟后重新开机；打印一张自检页或配置页，观察是否仍卡纸。\n4. **隔离变量**  \n   - 若使用自定义介质，请换为标准 A4 或常用办公用纸再试一次，以判断是否为介质兼容性问题。\n5. **记录现象并上报**  \n   - 若以上操作后仍频繁卡纸，建议通过工单中心提交报修，说明已执行的步骤及故障现象，以便工程师进一步诊断是否需要上门维修或更换部件。\n\n如需查看该设备的保修状态或关联订单，我可协助查询您的设备序列号对应的信息。",
+          "tool_calls": null
+        }
+      ],
+      "saved_summary": {
+        "text": "用户反馈HP M404dn打印机每次打印均出现卡纸故障。已完成初步排查：确认进纸托盘无异物，并已清洁进纸滚轮，但问题仍未解决。需记录此状态以便进行下一步故障排查。",
+        "covered_turn_id": "aa6041c9-ba10-4d14-b021-7cc3276c9ac2",
+        "version": 1
+      }
+    },
+    {
+      "case": "old_summary_update_failure",
+      "summary_failure_injected": true,
+      "current_query": "刚才的问题还是没有解决，下一步呢？",
+      "context": {
+        "source": [
+          {
+            "turn_id": "8d5702c2-6a8d-473a-8f5d-dfe5a1613f33",
+            "role": "user",
+            "content": "我的 M404dn 每次打印都会卡纸。"
+          },
+          {
+            "turn_id": "8d5702c2-6a8d-473a-8f5d-dfe5a1613f33",
+            "role": "assistant",
+            "content": "了解，先检查进纸托盘。"
+          },
+          {
+            "turn_id": "aa6041c9-ba10-4d14-b021-7cc3276c9ac2",
+            "role": "user",
+            "content": "进纸托盘没有异物，滚轮已经清洁，但仍然卡纸。"
+          },
+          {
+            "turn_id": "aa6041c9-ba10-4d14-b021-7cc3276c9ac2",
+            "role": "assistant",
+            "content": "清洁未解决，继续排查。"
+          },
+          {
+            "turn_id": "4894fb79-161c-4777-bb73-1236962ca2eb",
+            "role": "user",
+            "content": "需要报修时去哪里提交？"
+          },
+          {
+            "turn_id": "4894fb79-161c-4777-bb73-1236962ca2eb",
+            "role": "assistant",
+            "content": "请在工单中心提交。"
+          },
+          {
+            "turn_id": "ca32c29b-e13d-4bc5-a734-1861f948ca9d",
+            "role": "user",
+            "content": "根据之前已经做过的排查，下一步该怎么办？"
+          },
+          {
+            "turn_id": "ca32c29b-e13d-4bc5-a734-1861f948ca9d",
+            "role": "assistant",
+            "content": ""
+          },
+          {
+            "turn_id": "ca32c29b-e13d-4bc5-a734-1861f948ca9d",
+            "role": "tool",
+            "content": "{\"status\":\"success\",\"code\":\"OK\",\"message\":\"工具执行成功。\",\"call_id\":\"call_95b09518b4764b29aa806ea1\",\"tool\":\"search_knowledge\",\"attempts\":1,\"data\":{\"query\":\"HP M404dn 卡纸 故障排查\",\"results\":[{\"chunk_id\":\"70359ebb947277ae67f8eb74964340286992bca487eea390b2ffaf9bce7d70be\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"## MAN-NX100-S4：清洁边界\\n\\n关闭电源并拔下电源后，仅用干燥无绒布清理可触及的纸屑。不要拆卸外壳或向机内喷液体。焦味、冒烟、进液时遵循 SAFE-S1，不能继续按普通卡纸流程排障。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7942382,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"ad0daebe80de217fddac0827bb59ad50a5987a79b10ef04754a850f88c09d46d\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"校准前正确装纸并合盖。NX100 固件低于 1.5.0 时，待机状态长按进纸键 3 秒，设备走纸两张后完成校准。固件 1.5.0 及以上使用管理页“维护 → 介质校准”，点击一次并等待走纸完成；长按进纸键不再用于校准。固件版本未知时先确认版本，不能假定两种方式都适用。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7888909,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"7160212bfb7f7af10a3e899c3ff9260861143540f1805db4051682979e84978b\",\"document_id\":\"018f6c50-c689-45e8-ab8b-e67e6b1163b4\",\"document_title\":\"02_nx200_manual.md\",\"content\":\"所有本手册适用的 NX200 固件均通过管理页“维护 → 介质校准”执行校准。装纸并合盖后点击一次，等待走纸完成。NX100 旧固件的长按进纸键操作不适用于 NX200。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.78744125,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:30\"},{\"chunk_id\":\"fbc64b0312ac4800ab4578d0e27595b134baed57868ec6d5bd84444389571fcd\",\"document_id\":\"9e3f18d5-12e4-4f95-ac3f-2d7da71e4833\",\"document_title\":\"03_nx100_faults.md\",\"content\":\"# NX100 故障排查指南\\n\\ndoc_id: FAULT-NX100\\n状态：当前；发布日期：2026-08-15；适用型号：NX100。\\n声明：虚构教学资料。\\n\\n## FAULT-NX100-S1：打印内容逐张偏移\\n\\n先确认纸宽为 20–60 mm，导纸片贴近纸卷且不夹死。然后按固件版本进行介质校准：低于 1.5.0 长按进纸键 3 秒；1.5.0 及以上使用管理页“维护 → 介质校准”。如果校准后仍偏移，记录标签尺寸、固件版本、偏移照片，转人工排查模板设置。不得直接断言传感器损坏或承诺更换主板。\\n\\n## FAULT-NX100-S2：无法开机\\n\\n检查插座是否供电及配套电源连接是否牢固。仅使用配套 24 V / 2 A 电源。不能指导用户拆开电源适配器。存在焦味、冒烟或进液时，停止通电尝试并转人工安全处理。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7747792,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"d3a3e8e02f8ca6fef09b6eaf934b845df119520e403e67addbe3419c18182b95\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"# 澄印 NX100 产品手册\\n\\ndoc_id: MAN-NX100\\n状态：当前；发布日期：2026-08-01；适用型号：NX100；适用固件：1.0.0–1.9.x。\\n声明：虚构教学资料。\\n\\n## MAN-NX100-S1：介质与供电\\n\\nNX100 使用宽度 20–60 mm 的热敏标签纸，不支持碳带。使用配套 24 V / 2 A 电源。NX200 的介质范围不能套用到 NX100。标签连续偏移时，应先核对介质宽度及纸卷是否被导纸片夹紧。\\n\\n## MAN-NX100-S2：E17 上盖未闭合\\n\\nNX100 显示 E17 表示上盖未完全闭合，不表示打印头过热。暂停打印，检查是否有标签纸卡在上盖边缘，清除可直接取出的纸屑，再轻压上盖两侧直至卡扣闭合。禁止用胶带压住或短接上盖传感器。若正确合盖后仍报 E17，停止反复尝试并转人工检查卡扣或传感器。\\n\\n## MAN-NX100-S3：标签校准\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7704308,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"}],\"eligible_documents\":6,\"excluded_documents\":0},\"operation_id\":null,\"next_action\":\"continue\",\"issues\":[]}"
+          },
+          {
+            "turn_id": "ca32c29b-e13d-4bc5-a734-1861f948ca9d",
+            "role": "assistant",
+            "content": "知识库中暂未检索到 HP M404dn 的专项排查指引，且当前资料主要针对其他型号。在缺少具体型号手册的情况下，不建议继续尝试复杂的内部排障。结合您已完成进纸托盘和滚轮清洁但问题仍在的情况，建议按以下保守步骤处理：\n\n1. **确认纸张规格**  \n   - 检查纸张尺寸、厚度和湿度是否符合打印机说明书要求；潮湿、褶皱或过厚/过薄的纸张易引发卡纸。\n2. **规范装纸与导纸器设置**  \n   - 重新整理纸叠，确保整齐；将进纸导纸器（左右挡板）调整为贴近纸张但不夹紧的状态。\n3. **复位并测试**  \n   - 关闭电源，等待 1–2 分钟后重新开机；打印一张自检页或配置页，观察是否仍卡纸。\n4. **隔离变量**  \n   - 若使用自定义介质，请换为标准 A4 或常用办公用纸再试一次，以判断是否为介质兼容性问题。\n5. **记录现象并上报**  \n   - 若以上操作后仍频繁卡纸，建议通过工单中心提交报修，说明已执行的步骤及故障现象，以便工程师进一步诊断是否需要上门维修或更换部件。\n\n如需查看该设备的保修状态或关联订单，我可协助查询您的设备序列号对应的信息。"
+          }
+        ],
+        "previous": {
+          "text": "用户反馈HP M404dn打印机每次打印均出现卡纸故障。已完成初步排查：确认进纸托盘无异物，并已清洁进纸滚轮，但问题仍未解决。需记录此状态以便进行下一步故障排查。",
+          "covered_turn_id": "aa6041c9-ba10-4d14-b021-7cc3276c9ac2",
+          "version": 1
+        },
+        "mode": "summary_fallback",
+        "history_budget": 12000,
+        "omitted": [],
+        "selected": [
+          "4894fb79-161c-4777-bb73-1236962ca2eb",
+          "ca32c29b-e13d-4bc5-a734-1861f948ca9d"
+        ],
+        "messages_sent": [
+          {
+            "type": "human",
+            "content": "以下是之前对话的摘要，仅作为背景资料：\n用户反馈HP M404dn打印机每次打印均出现卡纸故障。已完成初步排查：确认进纸托盘无异物，并已清洁进纸滚轮，但问题仍未解决。需记录此状态以便进行下一步故障排查。"
+          },
+          {
+            "type": "human",
+            "content": "需要报修时去哪里提交？"
+          },
+          {
+            "type": "ai",
+            "content": "请在工单中心提交。"
+          },
+          {
+            "type": "human",
+            "content": "根据之前已经做过的排查，下一步该怎么办？"
+          },
+          {
+            "type": "ai",
+            "content": ""
+          },
+          {
+            "type": "tool",
+            "content": "{\"status\":\"success\",\"code\":\"OK\",\"message\":\"工具执行成功。\",\"call_id\":\"call_95b09518b4764b29aa806ea1\",\"tool\":\"search_knowledge\",\"attempts\":1,\"data\":{\"query\":\"HP M404dn 卡纸 故障排查\",\"results\":[{\"chunk_id\":\"70359ebb947277ae67f8eb74964340286992bca487eea390b2ffaf9bce7d70be\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"## MAN-NX100-S4：清洁边界\\n\\n关闭电源并拔下电源后，仅用干燥无绒布清理可触及的纸屑。不要拆卸外壳或向机内喷液体。焦味、冒烟、进液时遵循 SAFE-S1，不能继续按普通卡纸流程排障。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7942382,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"ad0daebe80de217fddac0827bb59ad50a5987a79b10ef04754a850f88c09d46d\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"校准前正确装纸并合盖。NX100 固件低于 1.5.0 时，待机状态长按进纸键 3 秒，设备走纸两张后完成校准。固件 1.5.0 及以上使用管理页“维护 → 介质校准”，点击一次并等待走纸完成；长按进纸键不再用于校准。固件版本未知时先确认版本，不能假定两种方式都适用。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7888909,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"7160212bfb7f7af10a3e899c3ff9260861143540f1805db4051682979e84978b\",\"document_id\":\"018f6c50-c689-45e8-ab8b-e67e6b1163b4\",\"document_title\":\"02_nx200_manual.md\",\"content\":\"所有本手册适用的 NX200 固件均通过管理页“维护 → 介质校准”执行校准。装纸并合盖后点击一次，等待走纸完成。NX100 旧固件的长按进纸键操作不适用于 NX200。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.78744125,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:30\"},{\"chunk_id\":\"fbc64b0312ac4800ab4578d0e27595b134baed57868ec6d5bd84444389571fcd\",\"document_id\":\"9e3f18d5-12e4-4f95-ac3f-2d7da71e4833\",\"document_title\":\"03_nx100_faults.md\",\"content\":\"# NX100 故障排查指南\\n\\ndoc_id: FAULT-NX100\\n状态：当前；发布日期：2026-08-15；适用型号：NX100。\\n声明：虚构教学资料。\\n\\n## FAULT-NX100-S1：打印内容逐张偏移\\n\\n先确认纸宽为 20–60 mm，导纸片贴近纸卷且不夹死。然后按固件版本进行介质校准：低于 1.5.0 长按进纸键 3 秒；1.5.0 及以上使用管理页“维护 → 介质校准”。如果校准后仍偏移，记录标签尺寸、固件版本、偏移照片，转人工排查模板设置。不得直接断言传感器损坏或承诺更换主板。\\n\\n## FAULT-NX100-S2：无法开机\\n\\n检查插座是否供电及配套电源连接是否牢固。仅使用配套 24 V / 2 A 电源。不能指导用户拆开电源适配器。存在焦味、冒烟或进液时，停止通电尝试并转人工安全处理。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7747792,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"d3a3e8e02f8ca6fef09b6eaf934b845df119520e403e67addbe3419c18182b95\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"# 澄印 NX100 产品手册\\n\\ndoc_id: MAN-NX100\\n状态：当前；发布日期：2026-08-01；适用型号：NX100；适用固件：1.0.0–1.9.x。\\n声明：虚构教学资料。\\n\\n## MAN-NX100-S1：介质与供电\\n\\nNX100 使用宽度 20–60 mm 的热敏标签纸，不支持碳带。使用配套 24 V / 2 A 电源。NX200 的介质范围不能套用到 NX100。标签连续偏移时，应先核对介质宽度及纸卷是否被导纸片夹紧。\\n\\n## MAN-NX100-S2：E17 上盖未闭合\\n\\nNX100 显示 E17 表示上盖未完全闭合，不表示打印头过热。暂停打印，检查是否有标签纸卡在上盖边缘，清除可直接取出的纸屑，再轻压上盖两侧直至卡扣闭合。禁止用胶带压住或短接上盖传感器。若正确合盖后仍报 E17，停止反复尝试并转人工检查卡扣或传感器。\\n\\n## MAN-NX100-S3：标签校准\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7704308,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"}],\"eligible_documents\":6,\"excluded_documents\":0},\"operation_id\":null,\"next_action\":\"continue\",\"issues\":[]}"
+          },
+          {
+            "type": "ai",
+            "content": "知识库中暂未检索到 HP M404dn 的专项排查指引，且当前资料主要针对其他型号。在缺少具体型号手册的情况下，不建议继续尝试复杂的内部排障。结合您已完成进纸托盘和滚轮清洁但问题仍在的情况，建议按以下保守步骤处理：\n\n1. **确认纸张规格**  \n   - 检查纸张尺寸、厚度和湿度是否符合打印机说明书要求；潮湿、褶皱或过厚/过薄的纸张易引发卡纸。\n2. **规范装纸与导纸器设置**  \n   - 重新整理纸叠，确保整齐；将进纸导纸器（左右挡板）调整为贴近纸张但不夹紧的状态。\n3. **复位并测试**  \n   - 关闭电源，等待 1–2 分钟后重新开机；打印一张自检页或配置页，观察是否仍卡纸。\n4. **隔离变量**  \n   - 若使用自定义介质，请换为标准 A4 或常用办公用纸再试一次，以判断是否为介质兼容性问题。\n5. **记录现象并上报**  \n   - 若以上操作后仍频繁卡纸，建议通过工单中心提交报修，说明已执行的步骤及故障现象，以便工程师进一步诊断是否需要上门维修或更换部件。\n\n如需查看该设备的保修状态或关联订单，我可协助查询您的设备序列号对应的信息。"
+          }
+        ],
+        "proposed_summary": null
+      },
+      "run_status": "completed",
+      "error_code": null,
+      "run_messages": [
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "name": "search_knowledge",
+              "args": {
+                "query": "HP M404dn 卡纸 维修 搓纸轮",
+                "top_k": 5
+              },
+              "id": "call_07d439af9f3c451d97379246",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"status\":\"success\",\"code\":\"OK\",\"message\":\"工具执行成功。\",\"call_id\":\"call_07d439af9f3c451d97379246\",\"tool\":\"search_knowledge\",\"attempts\":1,\"data\":{\"query\":\"HP M404dn 卡纸 维修 搓纸轮\",\"results\":[{\"chunk_id\":\"70359ebb947277ae67f8eb74964340286992bca487eea390b2ffaf9bce7d70be\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"## MAN-NX100-S4：清洁边界\\n\\n关闭电源并拔下电源后，仅用干燥无绒布清理可触及的纸屑。不要拆卸外壳或向机内喷液体。焦味、冒烟、进液时遵循 SAFE-S1，不能继续按普通卡纸流程排障。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7880888,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"7160212bfb7f7af10a3e899c3ff9260861143540f1805db4051682979e84978b\",\"document_id\":\"018f6c50-c689-45e8-ab8b-e67e6b1163b4\",\"document_title\":\"02_nx200_manual.md\",\"content\":\"所有本手册适用的 NX200 固件均通过管理页“维护 → 介质校准”执行校准。装纸并合盖后点击一次，等待走纸完成。NX100 旧固件的长按进纸键操作不适用于 NX200。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7848978,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:30\"},{\"chunk_id\":\"ad0daebe80de217fddac0827bb59ad50a5987a79b10ef04754a850f88c09d46d\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"校准前正确装纸并合盖。NX100 固件低于 1.5.0 时，待机状态长按进纸键 3 秒，设备走纸两张后完成校准。固件 1.5.0 及以上使用管理页“维护 → 介质校准”，点击一次并等待走纸完成；长按进纸键不再用于校准。固件版本未知时先确认版本，不能假定两种方式都适用。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.77573335,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"d3a3e8e02f8ca6fef09b6eaf934b845df119520e403e67addbe3419c18182b95\",\"document_id\":\"ca69e624-21d5-42d0-946d-2126593dfed0\",\"document_title\":\"01_nx100_manual.md\",\"content\":\"# 澄印 NX100 产品手册\\n\\ndoc_id: MAN-NX100\\n状态：当前；发布日期：2026-08-01；适用型号：NX100；适用固件：1.0.0–1.9.x。\\n声明：虚构教学资料。\\n\\n## MAN-NX100-S1：介质与供电\\n\\nNX100 使用宽度 20–60 mm 的热敏标签纸，不支持碳带。使用配套 24 V / 2 A 电源。NX200 的介质范围不能套用到 NX100。标签连续偏移时，应先核对介质宽度及纸卷是否被导纸片夹紧。\\n\\n## MAN-NX100-S2：E17 上盖未闭合\\n\\nNX100 显示 E17 表示上盖未完全闭合，不表示打印头过热。暂停打印，检查是否有标签纸卡在上盖边缘，清除可直接取出的纸屑，再轻压上盖两侧直至卡扣闭合。禁止用胶带压住或短接上盖传感器。若正确合盖后仍报 E17，停止反复尝试并转人工检查卡扣或传感器。\\n\\n## MAN-NX100-S3：标签校准\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.7436146,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"},{\"chunk_id\":\"fbc64b0312ac4800ab4578d0e27595b134baed57868ec6d5bd84444389571fcd\",\"document_id\":\"9e3f18d5-12e4-4f95-ac3f-2d7da71e4833\",\"document_title\":\"03_nx100_faults.md\",\"content\":\"# NX100 故障排查指南\\n\\ndoc_id: FAULT-NX100\\n状态：当前；发布日期：2026-08-15；适用型号：NX100。\\n声明：虚构教学资料。\\n\\n## FAULT-NX100-S1：打印内容逐张偏移\\n\\n先确认纸宽为 20–60 mm，导纸片贴近纸卷且不夹死。然后按固件版本进行介质校准：低于 1.5.0 长按进纸键 3 秒；1.5.0 及以上使用管理页“维护 → 介质校准”。如果校准后仍偏移，记录标签尺寸、固件版本、偏移照片，转人工排查模板设置。不得直接断言传感器损坏或承诺更换主板。\\n\\n## FAULT-NX100-S2：无法开机\\n\\n检查插座是否供电及配套电源连接是否牢固。仅使用配套 24 V / 2 A 电源。不能指导用户拆开电源适配器。存在焦味、冒烟或进液时，停止通电尝试并转人工安全处理。\",\"section\":\"\",\"page_start\":null,\"page_end\":null,\"score\":0.740269,\"document_version\":1,\"published_at\":\"2026-10-26T10:37:31\"}],\"eligible_documents\":6,\"excluded_documents\":0},\"operation_id\":null,\"next_action\":\"continue\",\"issues\":[]}",
+          "tool_calls": null
+        },
+        {
+          "role": "assistant",
+          "content": "既然您已经清洁了进纸滚轮但问题依旧，这通常是因为**搓纸轮（Pick-up Roller）磨损或老化**，导致摩擦力下降，无法将纸张平稳卷入机内。\n\n接下来的建议如下：\n\n1. **更换搓纸轮组件**\n   HP M404dn 的搓纸轮通常是独立的可更换组件（而非整个进纸盒）。建议您购买该型号的**搓纸轮组件包**进行更换。同时建议顺便检查一下**分纸垫**，若有磨损也应一并更换，以防多张进纸或卡纸。\n\n2. **提交工单报修**\n   如果您不擅长自行更换硬件，或者希望使用原厂服务，建议您前往**工单中心**提交报修。\n   *   建议在备注中明确说明：“HP M404dn 频繁卡纸，已尝试清洁进纸滚轮无效，需更换搓纸轮组件”。\n   *   这样工程师通常会在上门前备好货（搓纸轮组件），一次性解决问题。\n\n如需进一步确认该设备的保修期限以决定是自购配件还是走保修，您可以提供设备的序列号或关联的订单号，我可以帮您查询。",
+          "tool_calls": null
+        }
+      ],
+      "saved_summary": {
+        "text": "用户反馈HP M404dn打印机每次打印均出现卡纸故障。已完成初步排查：确认进纸托盘无异物，并已清洁进纸滚轮，但问题仍未解决。需记录此状态以便进行下一步故障排查。",
+        "covered_turn_id": "aa6041c9-ba10-4d14-b021-7cc3276c9ac2",
+        "version": 1
+      }
+    },
+    {
+      "case": "first_failure_small_budget",
+      "summary_failure_injected": true,
+      "current_query": "根据之前已经做过的排查，下一步该怎么办？",
+      "context": {
+        "source": [
+          {
+            "turn_id": "4989c012-84c6-457f-b9cd-d19feae188de",
+            "role": "user",
+            "content": "我的 M404dn 每次打印都会卡纸。"
+          },
+          {
+            "turn_id": "4989c012-84c6-457f-b9cd-d19feae188de",
+            "role": "assistant",
+            "content": "了解，先检查进纸托盘。"
+          },
+          {
+            "turn_id": "5cf1587a-185d-4034-aba4-317b8b9b417e",
+            "role": "user",
+            "content": "进纸托盘没有异物，滚轮已经清洁，但仍然卡纸。"
+          },
+          {
+            "turn_id": "5cf1587a-185d-4034-aba4-317b8b9b417e",
+            "role": "assistant",
+            "content": "清洁未解决，继续排查。"
+          },
+          {
+            "turn_id": "3ef80fd0-4602-4b98-9be1-d207360aef10",
+            "role": "user",
+            "content": "需要报修时去哪里提交？"
+          },
+          {
+            "turn_id": "3ef80fd0-4602-4b98-9be1-d207360aef10",
+            "role": "assistant",
+            "content": "请在工单中心提交。"
+          }
+        ],
+        "previous": null,
+        "mode": "raw_fallback",
+        "history_budget": 400,
+        "omitted": [
+          "4989c012-84c6-457f-b9cd-d19feae188de",
+          "5cf1587a-185d-4034-aba4-317b8b9b417e"
+        ],
+        "selected": [
+          "3ef80fd0-4602-4b98-9be1-d207360aef10"
+        ],
+        "messages_sent": [
+          {
+            "type": "human",
+            "content": "需要报修时去哪里提交？"
+          },
+          {
+            "type": "ai",
+            "content": "请在工单中心提交。"
+          }
+        ],
+        "proposed_summary": null
+      },
+      "run_status": "completed",
+      "error_code": null,
+      "run_messages": [
+        {
+          "role": "assistant",
+          "content": "为了给出准确的后续排查建议，我需要您补充以下关键信息：\n- 设备型号或序列号（SN）\n- 关联的订单号（如有）\n- 已创建的工单编号（如已提交过报修）\n- 目前**已完成的具体排查步骤**、**当前故障现象**或**屏幕/日志中的错误代码**\n\n如果您尚未提交过正式报修，建议您先前往【工单中心】创建工单。工程师会基于完整记录为您指定下一步操作。提供上述信息后，我可立即通过系统帮您调阅设备状态、历史工单及售后资料，并给出针对性指引。",
+          "tool_calls": null
+        }
+      ],
+      "saved_summary": null
+    }
+  ]
+}

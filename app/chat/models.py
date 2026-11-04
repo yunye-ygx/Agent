@@ -32,6 +32,18 @@ class Conversation(BusinessBase):
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now, nullable=False)
 
 
+class ConversationSummary(BusinessBase):
+    __tablename__ = "chat_conversation_summaries"
+
+    conversation_id: Mapped[str] = mapped_column(
+        ForeignKey("chat_conversations.id", ondelete="CASCADE"), primary_key=True
+    )
+    summary_text: Mapped[str] = mapped_column(Text, nullable=False)
+    covered_turn_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now, nullable=False)
+
+
 class Message(BusinessBase):
     __tablename__ = "chat_messages"
     __table_args__ = (

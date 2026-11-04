@@ -58,6 +58,9 @@ class Settings(BaseSettings):
     chat_worker_concurrency: int = 1
     chat_run_background_services: bool = True
     chat_require_checkpoint: bool = True
+    chat_context_window_budget: int = 16000
+    chat_context_output_reserve: int = 4096
+    chat_summary_trigger_ratio: float = 0.75
 
     checkpoint_postgres_url: str = (
         "postgresql://checkpoint_user:checkpoint_password@localhost:15432/checkpoint_db"

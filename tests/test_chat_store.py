@@ -239,3 +239,21 @@ async def test_messages_show_only_the_selected_run_of_a_turn(business_db):
     turn = await business_db.get(Turn, first.turn_id)
     assert turn.latest_run_id == second.id
     assert (await business_db.get(Run, first.run_id)).status == "completed"
+
+
+@pytest.mark.asyncio
+async def test_history_rows_can_defer_character_budgeting(business_db):
+    from app.chat import store
+
+    conversation = await store.create_conversation(business_db, "alice")
+    turn = await store.begin_turn(business_db, "alice", conversation.id, "问题")
+    await store.append_message(business_db, conversation.id, turn, "assistant", "回答")
+    await store.finish_turn(business_db, conversation.id, turn, succeeded=True)
+
+    rows = await store.history_rows(
+        business_db,
+        conversation.id,
+        max_chars=None,
+    )
+
+    assert [row.content for row in rows] == ["问题", "回答"]

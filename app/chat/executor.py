@@ -7,6 +7,7 @@ every externally visible fact is projected into MySQL before it is emitted.
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import time
 import uuid
@@ -22,13 +23,14 @@ from app.business.principal import Principal
 from app.business.utils import utc_now
 from app.chat import events, lifecycle, store
 from app.chat.agent import (
+    SYSTEM_PROMPT,
     build_agent,
     model_from_configuration,
-    restore_messages,
     stream_agent,
     text_content,
 )
 from app.chat.checkpoints import open_postgres_checkpointer
+from app.chat.compression import compose_context, estimate_text, load_summary, persist_summary
 from app.chat.contracts import (
     CHECKPOINT_SCHEMA_VERSION,
     ExecutionLost,
@@ -43,6 +45,7 @@ from app.chat.tool_execution import DurableToolRecorder
 from app.core.config import settings
 from app.db.mysql_models import ModelConfiguration
 from app.db.mysql_session import AsyncSessionFactory
+from app.tools.catalog import TOOL_SPECS
 
 logger = logging.getLogger(__name__)
 
@@ -157,7 +160,7 @@ async def _load_context(session_factory, lease: RunLease) -> RunContext:
         if len(configs) != 1:
             raise Unavailable("请管理员设置一个默认聊天模型", code="CHAT_MODEL_MISSING")
         model = model_from_configuration(configs[0])
-        history = await store.history_rows(db, conversation.id)
+        history = await store.history_rows(db, conversation.id, max_turns=None, max_chars=None)
     return RunContext(
         run=run,
         turn=turn,
@@ -597,8 +600,68 @@ async def _execute(
         )
         input_messages = None
     else:
+        async with LeaseHeartbeat(
+            session_factory,
+            lease=lease,
+            interval_seconds=settings.chat_heartbeat_interval_seconds,
+            lease_seconds=settings.chat_lease_seconds,
+        ) as heartbeat:
+            tool_schemas = [
+                {"name": spec.name, "description": spec.description,
+                 "parameters": spec.arguments_model.model_json_schema()}
+                for spec in TOOL_SPECS
+                if spec.effect == "read" and spec.permission in ctx.principal.permissions
+            ]
+            fixed_cost = (
+                estimate_text(SYSTEM_PROMPT)
+                + estimate_text(json.dumps(tool_schemas, ensure_ascii=False))
+                + estimate_text(ctx.user_message.content)
+                + settings.chat_context_output_reserve
+                + 512
+            )
+            budget = settings.chat_context_window_budget - fixed_cost
+            if budget <= 0:
+                raise Unavailable("当前消息超过可用上下文预算", code="CHAT_CONTEXT_TOO_LARGE")
+            try:
+                async with session_factory() as db:
+                    previous = await load_summary(db, ctx.conversation.id)
+            except Exception:
+                logger.warning("chat summary read unavailable; using raw history", exc_info=True)
+                previous = None
+            result = await compose_context(
+                ctx.history_rows, ctx.model, previous=previous, budget=budget,
+                trigger_budget=int(budget * settings.chat_summary_trigger_ratio),
+            )
+            heartbeat.check()
+            if result.updated_summary is not None:
+                try:
+                    async with session_factory() as db:
+                        await persist_summary(
+                            db, ctx.conversation.id, lease, result.updated_summary,
+                            expected_version=previous.version if previous else 0,
+                        )
+                except ExecutionLost:
+                    raise
+                except Exception:
+                    logger.warning("chat summary write unavailable; continuing", exc_info=True)
+                    # Do not continue if the worker was fenced while storage failed.
+                    async with session_factory() as db:
+                        await lifecycle.assert_run_ownership(
+                            db, lease.run_id, worker_id=lease.worker_id,
+                            lease_generation=lease.lease_generation,
+                        )
+                    result = await compose_context(
+                        ctx.history_rows, None, previous=previous, budget=budget,
+                        trigger_budget=int(budget * settings.chat_summary_trigger_ratio),
+                        allow_summary=False,
+                    )
+            if result.omitted_turn_ids:
+                logger.warning("chat context omitted old turns", extra={
+                    "run_id": lease.run_id, "count": len(result.omitted_turn_ids),
+                    "mode": result.mode,
+                })
         input_messages = [
-            *restore_messages(ctx.history_rows),
+            *result.messages,
             HumanMessage(content=ctx.user_message.content),
         ]
 

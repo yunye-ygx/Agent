@@ -9,6 +9,7 @@ from sqlalchemy import inspect, text
 from app.chat.models import (
     ChatOutboxEvent,
     Conversation,
+    ConversationSummary,
     Message,
     Run,
     RunEvent,
@@ -21,7 +22,9 @@ from app.db.mysql_session import engine
 ROOT = Path(__file__).resolve().parents[2]
 INITIAL_MIGRATION = ROOT / "migrations/20261027_chat.sql"
 DURABLE_MIGRATION = ROOT / "migrations/20261029_durable_chat.sql"
-MODELS = (Conversation, Message, Turn, Run, ToolExecution, RunEvent, ChatOutboxEvent)
+SUMMARY_MIGRATION = ROOT / "migrations/20261104_chat_conversation_summaries.sql"
+MODELS = (Conversation, ConversationSummary, Message, Turn, Run, ToolExecution, RunEvent,
+          ChatOutboxEvent)
 
 
 def _has_unique(inspector, table: str, columns: list[str]) -> bool:
@@ -70,6 +73,7 @@ def validate_chat_schema(connection):
 
     foreign_key_requirements = (
         ("chat_conversations", ["user_id"], "business_users"),
+        ("chat_conversation_summaries", ["conversation_id"], "chat_conversations"),
         ("chat_messages", ["conversation_id"], "chat_conversations"),
         ("chat_messages", ["run_id"], "chat_runs"),
         ("chat_turns", ["conversation_id"], "chat_conversations"),
@@ -114,6 +118,8 @@ async def run(apply: bool = False, confirmed: bool = False) -> int:
                     migrations.append(INITIAL_MIGRATION)
                 if "chat_turns" not in tables:
                     migrations.append(DURABLE_MIGRATION)
+                if "chat_conversation_summaries" not in tables:
+                    migrations.append(SUMMARY_MIGRATION)
                 for migration in migrations:
                     for statement in load_statements(migration):
                         await connection.execute(text(statement))

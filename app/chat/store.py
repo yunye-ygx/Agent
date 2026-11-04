@@ -529,7 +529,12 @@ async def history_rows(db, conversation_id: str, *, max_turns=20, max_chars=6000
 
     import json
 
-    while rows and sum(len(r.content) + len(json.dumps(r.tool_calls)) for r in rows) > max_chars:
+    while (
+        max_chars is not None
+        and rows
+        and sum(len(r.content) + len(json.dumps(r.tool_calls)) for r in rows)
+        > max_chars
+    ):
         oldest = rows[0].turn_id
         rows = [row for row in rows if row.turn_id != oldest]
     return rows

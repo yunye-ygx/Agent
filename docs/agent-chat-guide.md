@@ -169,6 +169,13 @@ run.requires_attention`。
 
 ## 6. 当前边界
 
+- 短期上下文以预算而不是轮数触发压缩。摘要及其覆盖的 Turn 存入
+  `chat_conversation_summaries`；原始消息保持不变。摘要失败时使用旧摘要并尽量补回
+  未覆盖的近期完整 Turn；没有旧摘要时尽量保留原文。超预算会丢弃较早轮次并记录日志。
+  摘要表需要 `migrations/20261104_chat_conversation_summaries.sql`，不会自动迁移。
+  同一 Run 的 checkpoint 恢复不会重新总结。预算按 UTF-8 字节估算，并预留输出空间，
+  不是模型 tokenizer 的精确用量，也无法限制之后工具返回带来的上下文增长。
+  摘要可能遗漏或新增推测，本版没有历史检索或自动事实校验。
 - 聊天仍只开放只读工具；写工具需要 `operation_id`、业务幂等键和
   `reconcile` 流程，未在本版开放。
 - 副作用结果未知时进入 `requires_attention`，不自动盲重试。
