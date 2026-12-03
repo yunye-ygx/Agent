@@ -1,0 +1,6 @@
+{
+  "configuration_sha256": "f76f1a29330d825dad0085b72ff2a0bc6ce89abcb15f2c642c1be4b01f07223b",
+  "source": "evaluation\\results\\enterprise_v1\\live-smoke",
+  "protocol_only": true,
+  "business_success_not_claimed": true
+}

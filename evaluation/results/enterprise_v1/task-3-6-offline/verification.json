@@ -1,0 +1,174 @@
+{
+  "verified_at": "2026-11-06T08:03:43.623711+00:00",
+  "commands": [
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "pytest",
+        "evaluation/tests/enterprise_v1",
+        "-q",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "--tb=short"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "........................................................................ [ 77%]\n.....................                                                    [100%]\n93 passed in 9.95s\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "pytest",
+        "evaluation/tests",
+        "-q",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "--tb=short"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "........................................................................ [ 48%]\n........................................................................ [ 96%]\n......                                                                   [100%]\n============================== warnings summary ===============================\nevaluation/tests/test_langsmith_eval.py::test_case_maps_to_langsmith_inputs_reference_outputs_and_metadata\n  C:\\javapractice\\new\\.venv\\Lib\\site-packages\\langsmith\\evaluation\\_key_extraction.py:19: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead\n    _AST_STR_TYPES: tuple = (ast.Str, ast.Constant) if hasattr(ast, \"Str\") else (ast.Constant,)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n150 passed, 1 warning in 9.81s\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "evaluation/enterprise_v1",
+        "evaluation/tests/enterprise_v1"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "evaluation.enterprise_v1.cli",
+        "validate"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"status\": \"VALID_DRAFT\",\n  \"cases\": 40,\n  \"splits\": {\n    \"dev\": 24,\n    \"holdout\": 16\n  },\n  \"categories\": {\n    \"single_document\": 8,\n    \"multi_document\": 8,\n    \"model_version\": 8,\n    \"missing_information\": 6,\n    \"no_answer\": 6,\n    \"permission_boundary\": 4\n  },\n  \"accepted\": 0,\n  \"needs_revision\": 0,\n  \"pending\": 40,\n  \"dataset_status\": \"WAITING_GROUND_TRUTH_REVIEW\"\n}\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "evaluation.enterprise_v1.cli",
+        "--help"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "usage: cli.py [-h] [--cases CASES] [--meta META] [--manifest MANIFEST]\n              [--reviews REVIEWS] [--freeze-file FREEZE_FILE]\n              {validate,review-ground-truth,freeze,run} ...\n\n澄印企业 Agent/RAG v1：离线校验与人工门禁\n\npositional arguments:\n  {validate,review-ground-truth,freeze,run}\n    validate            纯离线校验数量、来源、划分、证据和人工状态\n    review-ground-truth\n                        导出人工确认包，不填写人工值\n    freeze              仅 40/40 实际人工 accepted 后允许冻结\n    run                 离线预算；live 运行器待后续 Task 实现\n\noptions:\n  -h, --help            show this help message and exit\n  --cases CASES\n  --meta META\n  --manifest MANIFEST\n  --reviews REVIEWS\n  --freeze-file FREEZE_FILE\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "evaluation.enterprise_v1.cli",
+        "run",
+        "--split",
+        "dev",
+        "--strategy",
+        "control_5",
+        "--trials",
+        "3",
+        "--out",
+        "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\task-3-6-offline\\dry-run",
+        "--dry-run"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"status\": \"DRY_RUN_ONLY\",\n  \"cases\": 24,\n  \"split\": \"dev\",\n  \"strategy\": \"control_5\",\n  \"trials_per_case\": 3,\n  \"planned_agent_trials\": 72,\n  \"formal_campaign_trials\": 264,\n  \"main_trials\": 240,\n  \"legacy_trials\": 24,\n  \"additional_calls\": {\n    \"live_smoke_trials\": 3,\n    \"control_anchor_trials\": 6,\n    \"calibration_judge_requests_per_version\": 60,\n    \"judge_format_repairs_max_per_request\": 1\n  },\n  \"max_target_model_requests_before_budget\": 576,\n  \"budget\": {\n    \"max_agent_trials\": 300,\n    \"max_judge_requests\": 400,\n    \"max_model_requests\": 1500,\n    \"max_wall_minutes\": 120,\n    \"concurrency\": 1,\n    \"max_model_rounds_per_trial\": 8,\n    \"max_tool_calls_per_trial\": 12\n  },\n  \"live_requests\": 0,\n  \"cost\": null,\n  \"cost_status\": \"unknown: no price/usage loaded\",\n  \"live_runner_status\": \"IMPLEMENTED_OFFLINE_TESTED_WAITING_GROUND_TRUTH\",\n  \"dataset_hash\": \"e2bbd63be4f9d8b35d8faeccb3d0e9a2ffddab824cff2804ff52f0609dd24169\",\n  \"accepted\": 0,\n  \"needs_revision\": 0,\n  \"pending\": 40,\n  \"dataset_status\": \"WAITING_GROUND_TRUTH_REVIEW\"\n}\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "evaluation.enterprise_v1.cli",
+        "run",
+        "--resume",
+        "--out",
+        "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\task-3-6-offline\\blocked-live"
+      ],
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "stdout": "{\"status\": \"WAITING_GROUND_TRUTH_REVIEW\", \"error_type\": \"ValueError\", \"detail\": \"WAITING_GROUND_TRUTH_REVIEW\"}\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "evaluation.enterprise_v1.cli",
+        "freeze"
+      ],
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "stdout": "{\"status\": \"WAITING_GROUND_TRUTH_REVIEW\", \"error_type\": \"ValueError\", \"detail\": \"WAITING_GROUND_TRUTH_REVIEW\"}\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "pytest",
+        "evaluation/tests/enterprise_v1/test_retrieval.py::test_readable_business_case_grader_walkthrough",
+        "-s",
+        "-q",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"fixture_kind\": \"synthetic_unit_test\", \"case_id\": \"CYEV1-MULTI-001\", \"not_real_retrieval\": true, \"grade\": {\"hit_at_5\": 1, \"evidence_group_recall_at_5\": 0.5, \"all_evidence_at_5\": 0, \"reciprocal_rank\": 1.0, \"matched_groups\": [0], \"missing_groups\": [1], \"access_violation\": false, \"needs_evidence_review\": false, \"review_reasons\": [], \"overall_status\": \"fail\", \"coverage_scope\": \"normal_answer\"}}\n.\n1 passed in 0.03s\n",
+      "stderr": "",
+      "matched_expected": true
+    }
+  ],
+  "all_expected": true
+}

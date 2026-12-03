@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "USER_CONFIRMED_PENDING_ARCHIVE_METADATA",
+  "scope": "The current 40-case Ground Truth packet referenced immediately before the user confirmation",
+  "user_statement": "我确认没问题",
+  "case_count": 40,
+  "cases_sha256": "e2bbd63be4f9d8b35d8faeccb3d0e9a2ffddab824cff2804ff52f0609dd24169",
+  "meta_sha256": "bd8a75441c15143ce18bf216bf870da6e89bc1e7a4a4fbb1d57c9581a91ba5b9",
+  "manifest_sha256": "06d5a881a3e1c27180834f2c7cc587cbc00132de6b40802bbc4a87c11712ca99",
+  "review_packet_sha256": "49f781197ebe66b810f7af574e7507655542ba6dc93aaac974c02a7869d3202b",
+  "recorded_at": "2026-11-07T07:35:42+00:00",
+  "recorded_at_kind": "assistant receipt-record time, not an asserted per-case review timestamp",
+  "reviewer_id": null,
+  "reviewed_at": null,
+  "per_case_review_details_received": false,
+  "note": "The actual human confirmation is preserved verbatim. No model-generated human labels or per-case review details have been substituted."
+}

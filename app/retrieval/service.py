@@ -2,14 +2,18 @@
 
 import asyncio
 import logging
+import re
 import time
 import uuid
 from copy import deepcopy
+from pathlib import Path
 
 from app.retrieval.rerank import RerankError
 from app.retrieval.schemas import ExperimentRequest
 from app.retrieval.scoring import (
+    DOCUMENT_TITLE_SHARE,
     SCORING_VERSION,
+    SECTION_TITLE_SHARE,
     TOKENIZER_VERSION,
     cosine,
     finish_scores,
@@ -20,6 +24,21 @@ from app.retrieval.scoring import (
 TTL_SECONDS = 1800
 logger = logging.getLogger(__name__)
 _FALLBACK_LOCKS = [asyncio.Lock() for _ in range(32)]
+
+
+def _current_section_title(section_path, document_title):
+    if isinstance(section_path, list):
+        parts = section_path
+    else:
+        parts = re.split(r"\s+/\s+|[\r\n]+", str(section_path or ""))
+    parts = [part.strip() for part in parts if part.strip()]
+    if not parts:
+        return ""
+    if len(parts) == 1 and parts[0].casefold() in {
+        document_title.casefold(), Path(document_title).stem.casefold()
+    }:
+        return ""
+    return parts[-1]
 
 
 class ExperimentService:
@@ -41,6 +60,11 @@ class ExperimentService:
             "query_tokens": [],
             "tokenizer_version": TOKENIZER_VERSION,
             "scoring_version": SCORING_VERSION,
+            "title_profile": {
+                "document_share": DOCUMENT_TITLE_SHARE,
+                "section_share": SECTION_TITLE_SHARE,
+                "missing_field_policy": "use_available_title",
+            },
             "recall_profile": {
                 "keyword_boost": 0.05,
                 "vector_boost": 0.95,
@@ -92,8 +116,9 @@ class ExperimentService:
                 if scope["doc_runs"].get(item["doc_id"]) != item["run_id"]:
                     raise ValueError("候选文档与版本不匹配")
                 section = item.get("metadata", {}).get("section_path", "")
+                document_title = scope["titles"][item["doc_id"]]
                 title = " / ".join(section) if isinstance(section, list) else str(section or "")
-                title = title or scope["titles"][item["doc_id"]]
+                title = title or document_title
                 row = {
                     key: item.get(key)
                     for key in (
@@ -110,15 +135,18 @@ class ExperimentService:
                     )
                 }
                 row["title"] = title
+                row["document_title"] = document_title
+                row["section_title"] = _current_section_title(section, document_title)
                 rows.append(row)
             for row in rows:
                 row.update(
                     **token_scores(
                         tokens,
-                        row["title"],
+                        row["section_title"],
                         row["content"],
                         request.title_weight,
                         request.content_weight,
+                        document_title=row["document_title"],
                     ),
                 )
                 similarities.append(cosine(vector, row["embedding"]))

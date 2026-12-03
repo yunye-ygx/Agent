@@ -1,0 +1,283 @@
+{
+  "created_at": "2026-11-04T17:38:03+08:00",
+  "corpus_id": "chengyin-enterprise-v2",
+  "source_kind": "offline_parser_chunk_audit",
+  "spec_path": "docs/knowledge/chengyin-enterprise-v2/corpus-spec.json",
+  "encoding": "cl100k_base",
+  "document_count": 9,
+  "documents": [
+    {
+      "document_id": "CY-GOV-001",
+      "filename": "CY-GOV-001_数据安全设备报废与知识治理_v1.3.txt",
+      "format": "txt",
+      "parser": "plain-text",
+      "content_sha256": "7c5d3b665dc7146aa458c5d91601e10f105b9eb9d7a4961a24d66f0db24048e7",
+      "block_count": 48
+    },
+    {
+      "document_id": "CY-LOG-001",
+      "filename": "CY-LOG-001_配送安装培训与验收规范_v1.6.md",
+      "format": "md",
+      "parser": "markdown-it-py",
+      "content_sha256": "fbbaae3e12f261d5adc23e00b536589723898ea4354741cf5828869ed1e93a9c",
+      "block_count": 65
+    },
+    {
+      "document_id": "CY-OPS-001",
+      "filename": "CY-OPS-001_故障诊断维修升级与备件SOP_v3.1.md",
+      "format": "md",
+      "parser": "markdown-it-py",
+      "content_sha256": "0c773a36c4083a76f5286d3dce8da4ceea8d4925d6a8b89d3c803fa9e6e63ce7",
+      "block_count": 58
+    },
+    {
+      "document_id": "CY-ORD-001",
+      "filename": "CY-ORD-001_订单支付发票与退款规则_v2.0.md",
+      "format": "md",
+      "parser": "markdown-it-py",
+      "content_sha256": "ee33058d81c0bcf3b0c2440ca24e5ffebef88ddf1bc3949f6cf0a88cbcfa3a5a",
+      "block_count": 57
+    },
+    {
+      "document_id": "CY-REL-001",
+      "filename": "CY-REL-001_固件版本与已知问题公告_v2.5.md",
+      "format": "md",
+      "parser": "markdown-it-py",
+      "content_sha256": "e1d13348c2d815cf8f2d957164e7e3bad93a90275c855bf9bb8b140f475a165e",
+      "block_count": 54
+    },
+    {
+      "document_id": "CY-RET-001",
+      "filename": "CY-RET-001_退换货DOA与运输损坏规则_v1.8.md",
+      "format": "md",
+      "parser": "markdown-it-py",
+      "content_sha256": "c61e158a1948c90147efe73dd460552d7b95444de20ccdef72d2ed35e5afd53f",
+      "block_count": 62
+    },
+    {
+      "document_id": "CY-SAL-001",
+      "filename": "CY-SAL-001_报价促销与渠道规则_v1.4.md",
+      "format": "md",
+      "parser": "markdown-it-py",
+      "content_sha256": "5b8d34427c70ba180e9615e3df76d945ba879ac3ba313cee1a3e9233fc6e3c25",
+      "block_count": 41
+    },
+    {
+      "document_id": "CY-SLA-001",
+      "filename": "CY-SLA-001_客服与上门服务等级_v1.5.txt",
+      "format": "txt",
+      "parser": "plain-text",
+      "content_sha256": "c6600270ee4ed63a30c9aedca3d9a8475bc325690d685d8cf3ae443b3216b65d",
+      "block_count": 34
+    },
+    {
+      "document_id": "CY-SUP-001",
+      "filename": "CY-SUP-001_耗材与配件兼容矩阵_v2.2.md",
+      "format": "md",
+      "parser": "markdown-it-py",
+      "content_sha256": "1310269214dad893e6a5bafee4f61fe263735461acad4e8d3485b864bd09b809",
+      "block_count": 48
+    }
+  ],
+  "configurations": [
+    {
+      "chunk_size": 500,
+      "overlap": 80,
+      "document_count": 9,
+      "chunk_count": 150,
+      "min_tokens": 38,
+      "mean_tokens": 220.51,
+      "max_tokens": 474,
+      "empty_chunks": 0,
+      "over_limit_chunks": 0,
+      "source_sha256": "a30b6233942101b3475c8d5052bc7a93ef34dd15e98eb0f6cade698ffc3b4a80",
+      "chunk_sha256": "d09fec529786738c1075ed672652b1d8b1f378c32c46aef35382bf140a8ba90d",
+      "documents": [
+        {
+          "document_id": "CY-GOV-001",
+          "chunk_count": 11,
+          "min_tokens": 108,
+          "mean_tokens": 213.0,
+          "max_tokens": 360,
+          "empty_chunks": 0,
+          "over_limit_chunks": 0
+        },
+        {
+          "document_id": "CY-LOG-001",
+          "chunk_count": 20,
+          "min_tokens": 51,
+          "mean_tokens": 221.85,
+          "max_tokens": 405,
+          "empty_chunks": 0,
+          "over_limit_chunks": 0
+        },
+        {
+          "document_id": "CY-OPS-001",
+          "chunk_count": 19,
+          "min_tokens": 51,
+          "mean_tokens": 221.79,
+          "max_tokens": 443,
+          "empty_chunks": 0,
+          "over_limit_chunks": 0
+        },
+        {
+          "document_id": "CY-ORD-001",
+          "chunk_count": 16,
+          "min_tokens": 45,
+          "mean_tokens": 203.88,
+          "max_tokens": 416,
+          "empty_chunks": 0,
+          "over_limit_chunks": 0
+        },
+        {
+          "document_id": "CY-REL-001",
+          "chunk_count": 18,
+          "min_tokens": 38,
+          "mean_tokens": 193.5,
+          "max_tokens": 415,
+          "empty_chunks": 0,
+          "over_limit_chunks": 0
+        },
+        {
+          "document_id": "CY-RET-001",
+          "chunk_count": 23,
+          "min_tokens": 51,
+          "mean_tokens": 237.91,
+          "max_tokens": 474,
+          "empty_chunks": 0,
+          "over_limit_chunks": 0
+        },
+        {
+          "document_id": "CY-SAL-001",
+          "chunk_count": 14,
+          "min_tokens": 47,
+          "mean_tokens": 198.71,
+          "max_tokens": 360,
+          "empty_chunks": 0,
+          "over_limit_chunks": 0
+        },
+        {
+          "document_id": "CY-SLA-001",
+          "chunk_count": 9,
+          "min_tokens": 167,
+          "mean_tokens": 238.56,
+          "max_tokens": 294,
+          "empty_chunks": 0,
+          "over_limit_chunks": 0
+        },
+        {
+          "document_id": "CY-SUP-001",
+          "chunk_count": 20,
+          "min_tokens": 64,
+          "mean_tokens": 246.8,
+          "max_tokens": 451,
+          "empty_chunks": 0,
+          "over_limit_chunks": 0
+        }
+      ]
+    },
+    {
+      "chunk_size": 300,
+      "overlap": 50,
+      "document_count": 9,
+      "chunk_count": 211,
+      "min_tokens": 38,
+      "mean_tokens": 176.17,
+      "max_tokens": 299,
+      "empty_chunks": 0,
+      "over_limit_chunks": 0,
+      "source_sha256": "a30b6233942101b3475c8d5052bc7a93ef34dd15e98eb0f6cade698ffc3b4a80",
+      "chunk_sha256": "5bfa55efe45ecad61bc9c4cdd6f5b71a9984345bffd60ac1b8c5f36323d43674",
+      "documents": [
+        {
+          "document_id": "CY-GOV-001",
+          "chunk_count": 13,
+          "min_tokens": 97,
+          "mean_tokens": 186.38,
+          "max_tokens": 272,
+          "empty_chunks": 0,
+          "over_limit_chunks": 0
+        },
+        {
+          "document_id": "CY-LOG-001",
+          "chunk_count": 29,
+          "min_tokens": 51,
+          "mean_tokens": 173.79,
+          "max_tokens": 276,
+          "empty_chunks": 0,
+          "over_limit_chunks": 0
+        },
+        {
+          "document_id": "CY-OPS-001",
+          "chunk_count": 28,
+          "min_tokens": 51,
+          "mean_tokens": 172.18,
+          "max_tokens": 274,
+          "empty_chunks": 0,
+          "over_limit_chunks": 0
+        },
+        {
+          "document_id": "CY-ORD-001",
+          "chunk_count": 24,
+          "min_tokens": 45,
+          "mean_tokens": 156.79,
+          "max_tokens": 291,
+          "empty_chunks": 0,
+          "over_limit_chunks": 0
+        },
+        {
+          "document_id": "CY-REL-001",
+          "chunk_count": 24,
+          "min_tokens": 38,
+          "mean_tokens": 160.96,
+          "max_tokens": 290,
+          "empty_chunks": 0,
+          "over_limit_chunks": 0
+        },
+        {
+          "document_id": "CY-RET-001",
+          "chunk_count": 30,
+          "min_tokens": 51,
+          "mean_tokens": 196.03,
+          "max_tokens": 297,
+          "empty_chunks": 0,
+          "over_limit_chunks": 0
+        },
+        {
+          "document_id": "CY-SAL-001",
+          "chunk_count": 22,
+          "min_tokens": 47,
+          "mean_tokens": 151.5,
+          "max_tokens": 232,
+          "empty_chunks": 0,
+          "over_limit_chunks": 0
+        },
+        {
+          "document_id": "CY-SLA-001",
+          "chunk_count": 9,
+          "min_tokens": 167,
+          "mean_tokens": 238.56,
+          "max_tokens": 294,
+          "empty_chunks": 0,
+          "over_limit_chunks": 0
+        },
+        {
+          "document_id": "CY-SUP-001",
+          "chunk_count": 32,
+          "min_tokens": 64,
+          "mean_tokens": 184.38,
+          "max_tokens": 299,
+          "empty_chunks": 0,
+          "over_limit_chunks": 0
+        }
+      ]
+    }
+  ],
+  "fingerprints_differ": true,
+  "trace": {
+    "embedding": false,
+    "mysql": false,
+    "elasticsearch": false,
+    "minio": false
+  }
+}

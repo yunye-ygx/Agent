@@ -1,0 +1,12 @@
+{
+  "status": "READ_ONLY_PREFLIGHT_OK",
+  "fix": "evaluation adapter follows independent Chat/Rerank groups; no production configuration changed",
+  "principal_user_id": "user-alice-001",
+  "principal_role": "customer",
+  "documents": 22,
+  "customer_searchable_documents": 16,
+  "internal_customer_searchable_documents": 0,
+  "model": "qwen3.7-flash-2026-07-15",
+  "model_requests": 0,
+  "embedding_requests": 0
+}

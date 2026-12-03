@@ -1,7 +1,5 @@
 import json
-import subprocess
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
 
@@ -171,13 +169,13 @@ def test_parser_reads_content_list_from_mineru_output(
 ) -> None:
     payload = json.loads(FIXTURE.read_text(encoding="utf-8"))
 
-    def fake_run(args, **kwargs):
-        output_dir = Path(args[args.index("-o") + 1])
+    def fake_run(command, *, environment=None, timeout_seconds=120.0):
+        output_dir = Path(command[command.index("-o") + 1])
         output_path = output_dir / "manual_content_list.json"
         output_path.write_text(json.dumps(payload), encoding="utf-8")
-        return SimpleNamespace(returncode=0, stdout="", stderr="")
+        return 0, "", ""
 
-    monkeypatch.setattr("app.rag.mineru_parser.subprocess.run", fake_run)
+    monkeypatch.setattr("app.rag.mineru_parser._run_with_tree_kill", fake_run)
     parser = MinerUParser(command="mineru", temp_root=tmp_path)
 
     result = parser.parse_pdf("manual.pdf", b"%PDF-1.7")
@@ -190,16 +188,16 @@ def test_parser_reads_content_list_from_mineru_output(
 def test_parser_maps_timeout_and_nonzero_exit(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    def raise_timeout(*args, **kwargs):
-        raise subprocess.TimeoutExpired(cmd="mineru", timeout=1)
+    def raise_timeout(command, *, environment=None, timeout_seconds=120.0):
+        raise MinerUExecutionError("MinerU 解析超时（测试）")
 
-    monkeypatch.setattr("app.rag.mineru_parser.subprocess.run", raise_timeout)
+    monkeypatch.setattr("app.rag.mineru_parser._run_with_tree_kill", raise_timeout)
     with pytest.raises(MinerUExecutionError, match="超时"):
         MinerUParser(temp_root=tmp_path).parse_pdf("manual.pdf", b"%PDF-1.7")
 
     monkeypatch.setattr(
-        "app.rag.mineru_parser.subprocess.run",
-        lambda *args, **kwargs: SimpleNamespace(returncode=1, stdout="", stderr="bad input"),
+        "app.rag.mineru_parser._run_with_tree_kill",
+        lambda command, *, environment=None, timeout_seconds=120.0: (1, "", "bad input"),
     )
     with pytest.raises(MinerUExecutionError, match="bad input"):
         MinerUParser(temp_root=tmp_path).parse_pdf("manual.pdf", b"%PDF-1.7")
@@ -209,8 +207,8 @@ def test_parser_rejects_missing_content_list(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(
-        "app.rag.mineru_parser.subprocess.run",
-        lambda *args, **kwargs: SimpleNamespace(returncode=0, stdout="", stderr=""),
+        "app.rag.mineru_parser._run_with_tree_kill",
+        lambda command, *, environment=None, timeout_seconds=120.0: (0, "", ""),
     )
 
     with pytest.raises(MinerUExecutionError, match="content-list"):

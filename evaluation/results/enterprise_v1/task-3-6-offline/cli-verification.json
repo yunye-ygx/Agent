@@ -1,0 +1,40 @@
+[
+  {
+    "command": [
+      "-m",
+      "pytest",
+      "evaluation/tests/enterprise_v1/test_cli.py",
+      "-q",
+      "-o",
+      "addopts=",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "exit_code": 0,
+    "stdout": ".........                                                                [100%]\n9 passed in 3.71s\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "-m",
+      "evaluation.enterprise_v1.cli",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "usage: cli.py [-h] [--cases CASES] [--meta META] [--manifest MANIFEST]\n              [--reviews REVIEWS] [--freeze-file FREEZE_FILE]\n              {validate,review-ground-truth,freeze,run} ...\n\n澄印企业 Agent/RAG v1：离线校验与人工门禁\n\npositional arguments:\n  {validate,review-ground-truth,freeze,run}\n    validate            纯离线校验数量、来源、划分、证据和人工状态\n    review-ground-truth\n                        导出人工确认包，不填写人工值\n    freeze              仅 40/40 实际人工 accepted 后允许冻结\n    run                 dev Baseline、恢复与离线预算；真实运行需 Ground Truth 冻结\n\noptions:\n  -h, --help            show this help message and exit\n  --cases CASES\n  --meta META\n  --manifest MANIFEST\n  --reviews REVIEWS\n  --freeze-file FREEZE_FILE\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "-m",
+      "ruff",
+      "check",
+      "--no-cache",
+      "evaluation/enterprise_v1",
+      "evaluation/tests/enterprise_v1"
+    ],
+    "exit_code": 0,
+    "stdout": "All checks passed!\n",
+    "stderr": ""
+  }
+]

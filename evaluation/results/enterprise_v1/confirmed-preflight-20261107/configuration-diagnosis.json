@@ -1,0 +1,14 @@
+{
+  "status": "CONFIGURATION_DIAGNOSIS",
+  "default_chat_model_count": 2,
+  "required_default_count": 1,
+  "customer_identity": {
+    "id": "user-alice-001",
+    "role": "customer",
+    "status": "active"
+  },
+  "model_requests": 0,
+  "embedding_requests": 0,
+  "writes_to_database": 0,
+  "blocked_on": "DEFAULT_CHAT_MODEL_MISSING_OR_AMBIGUOUS"
+}

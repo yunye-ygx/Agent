@@ -1,0 +1,24 @@
+{
+  "case_id": "CYEV1-MULTI-001",
+  "view": "saved-report-only",
+  "strategy": "control_5",
+  "actual_report_entry": {
+    "pass_vector": [
+      null,
+      null,
+      null
+    ],
+    "pass_count": 0,
+    "graded_count": 0,
+    "trial_count": 0,
+    "complete": false,
+    "all_3_pass": null,
+    "any_3_pass": null,
+    "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+  },
+  "agent_executed": false,
+  "retrieval_executed": false,
+  "judge_executed": false,
+  "ground_truth_accepted": 0,
+  "reason": "No saved target trial exists; user confirmation gate remains closed."
+}

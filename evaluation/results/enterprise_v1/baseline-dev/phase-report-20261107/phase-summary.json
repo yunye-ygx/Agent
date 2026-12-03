@@ -1,0 +1,146 @@
+{
+  "status": [
+    "BASELINE_DEV_ATTEMPTED",
+    "WAITING_HUMAN_LABELS",
+    "JUDGE_NOT_CALIBRATED",
+    "OPTIMIZATION_NOT_EVALUATED"
+  ],
+  "ground_truth": {
+    "status": "FROZEN",
+    "accepted": 40,
+    "review_mode": "whole_packet_confirmation"
+  },
+  "baseline": {
+    "event_id": "f4059d73-19f0-4492-846d-879a76ac1578",
+    "status": "WAITING_JUDGE_CALIBRATION",
+    "exit_code": 2,
+    "planned": 72,
+    "attempted": 72,
+    "executed": 70,
+    "not_run": 0,
+    "business_pass": 0,
+    "unresolved_attempts": 0,
+    "execution_error": 2,
+    "hard_fail": 14,
+    "grading_error": 33,
+    "semantic_ungraded": 23,
+    "snapshot_comparison": {
+      "valid": true,
+      "changed_fields": [],
+      "status": "SNAPSHOT_STABLE"
+    },
+    "error": null,
+    "cancelled": false,
+    "campaign_usage": {
+      "agent": 75,
+      "model": 153,
+      "judge": 0,
+      "embedding": 91
+    },
+    "stage_usage": {
+      "agent": 72,
+      "model": 145,
+      "judge": 0,
+      "embedding": 64
+    },
+    "stage": "baseline_dev",
+    "synthetic": false,
+    "recovery_warnings": []
+  },
+  "formal": {
+    "planned": 264,
+    "attempted": 72,
+    "executed": 70,
+    "passed": 0,
+    "failed_hard_gate": 14,
+    "grading_error_including_semantic_pending": 56,
+    "execution_error": 2,
+    "not_run": 192
+  },
+  "main": {
+    "planned": 240,
+    "attempted": 72,
+    "executed": 70,
+    "graded": 14,
+    "pass": 0,
+    "fail": 14,
+    "execution_error": 2,
+    "grading_error": 56,
+    "not_run": 168,
+    "business_pass_rate": 0.0,
+    "conservative_completion": 0.0,
+    "execution_error_rate": 0.027777777777777776,
+    "grading_coverage": 0.2
+  },
+  "legacy": {
+    "planned": 24,
+    "attempted": 0,
+    "executed": 0,
+    "graded": 0,
+    "pass": 0,
+    "fail": 0,
+    "execution_error": 0,
+    "grading_error": 0,
+    "not_run": 24,
+    "business_pass_rate": null,
+    "conservative_completion": 0.0,
+    "execution_error_rate": null,
+    "grading_coverage": null
+  },
+  "fixed_query": {
+    "executed": 24,
+    "grades": {
+      "grading_error": 16,
+      "pass": 1,
+      "not_applicable": 7
+    }
+  },
+  "extra_smoke_trials": 3,
+  "model_request_attempts": 153,
+  "usage_known_requests": 151,
+  "input_tokens_known": 371133,
+  "output_tokens_known": 98106,
+  "embedding_service_entry_reservations": 91,
+  "embedding_http_request_count": null,
+  "embedding_usage": null,
+  "cost": null,
+  "cost_status": "unknown: no price table, two failed chat requests have no usage, embedding usage unavailable",
+  "judge_requests": 0,
+  "langsmith_requests": 0,
+  "human_selection": {
+    "answers": 20,
+    "distinct_cases": 20,
+    "groups": {
+      "calibration": 12,
+      "validation": 8
+    },
+    "actual_labels": 0
+  },
+  "campaign_session_closed": true,
+  "campaign_active_seconds_recorded": 1352.0045516490936,
+  "prices_requested_from_user": false,
+  "retry_performed": false,
+  "production_configuration_changed_by_agent": false,
+  "tests": {
+    "passed": 203,
+    "failed": 0,
+    "enterprise_passed": 146,
+    "ruff": "passed",
+    "evidence": "../..//confirmed-preflight-20261107/verification-final.json"
+  },
+  "raw_evidence_hashes": {
+    "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\baseline-dev\\trials.jsonl": "447dafda15de5e44f1a2f565b6a4aeb22123440aa7768eb4322294b5be9fdd08",
+    "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\baseline-dev\\code-grades.jsonl": "b8e9af1827989c113ed34b399c52854e468c7b89fc9befc4ed314df17188d03f",
+    "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\baseline-dev\\snapshot.json": "54ecd6f267410c0be839415bae5dd02619435f95fc0253ca172267f0a80bb381",
+    "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\baseline-dev\\experiment.json": "eeb123ea8f62e122dbb4ab75eaba3bda31d877b63d7e0b8e99f57565edc60688",
+    "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\baseline-dev\\summary.jsonl": "9ce8461385bf518b1d1ef5ec32fd63bcba5e59660970161f2c9aa041fa5010b7",
+    "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\baseline-dev\\human-review\\calibration_selection.json": "3eb38b4380c2c046986165cc3e7d01386964f81ca25a69cf06b2a6b972d7cf00",
+    "C:\\javapractice\\new\\evaluation\\enterprise_v1\\dataset\\freeze.json": "b35f174145e8ad60fed3755403fe76362c7622789ccbdcd06f3a49060b94b32e"
+  },
+  "known_limitations": [
+    "56 formal Trial grades remain unknown or pending; reported 0/14 on currently graded hard failures is not the accuracy of all 70 answers",
+    "Candidate, anchors, holdout and original regression are offline-tested only, not actually executed",
+    "Human answer labels are blank; GT approval does not approve answers",
+    "Initial preflight miscount was an evaluation adapter bug; original Chat/Rerank default configuration remained untouched"
+  ]
+}

@@ -2,16 +2,25 @@ import json
 import math
 import os
 import shutil
+import signal
 import site
 import subprocess
 import sys
 import sysconfig
 import tempfile
+from contextlib import suppress
 from dataclasses import replace
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 
 from app.rag.chunking_schemas import ParsedPdf, PdfBlock
+
+# MinerU (3.x) starts a local HTTP service per call, so a fixed 120s timeout is
+# smaller than the cold start alone. Scale the budget with the page count.
+_MIN_TIMEOUT_SECONDS = 180.0
+_PER_PAGE_TIMEOUT_SECONDS = 60.0
+_MAX_TIMEOUT_SECONDS = 1800.0
 
 
 class MinerUError(RuntimeError):
@@ -144,24 +153,24 @@ class MinerUParser:
                 backend=self.backend,
                 method=self.method,
             )
+            timeout_seconds = _effective_timeout(
+                self.timeout_seconds, _pdf_page_count(content)
+            )
             try:
-                completed = subprocess.run(
+                returncode, stdout_text, stderr_text = _run_with_tree_kill(
                     command,
-                    capture_output=True,
-                    env=environment,
-                    text=True,
-                    timeout=self.timeout_seconds,
-                    check=False,
+                    environment=environment,
+                    timeout_seconds=timeout_seconds,
                 )
             except FileNotFoundError as exc:
                 raise MinerUUnavailableError("MinerU 命令不可用，请确认已安装并配置 PATH") from exc
-            except subprocess.TimeoutExpired as exc:
-                raise MinerUExecutionError("MinerU 解析超时") from exc
+            except MinerUExecutionError:
+                raise
             except OSError as exc:
                 raise MinerUExecutionError(f"无法启动 MinerU：{exc}") from exc
 
-            if completed.returncode != 0:
-                detail = (completed.stderr or completed.stdout or "未知错误").strip()
+            if returncode != 0:
+                detail = (stderr_text or stdout_text or "未知错误").strip()
                 raise MinerUExecutionError(f"MinerU 执行失败：{detail[:500]}")
             result_path = _find_content_list(output_dir)
             if result_path is None:
@@ -337,6 +346,89 @@ def _bbox_gap_distance(
 def _find_content_list(output_dir: Path) -> Path | None:
     matches = sorted(output_dir.rglob("*content_list*.json"))
     return matches[0] if matches else None
+
+
+def _pdf_page_count(content: bytes) -> int:
+    """Best-effort page count so the timeout budget can scale with the workload."""
+    try:
+        from pypdf import PdfReader
+
+        return len(PdfReader(BytesIO(content)).pages)
+    except Exception:
+        return 0
+
+
+def _effective_timeout(configured: float, page_count: int) -> float:
+    if page_count <= 0:
+        return configured
+    scaled = _MIN_TIMEOUT_SECONDS + _PER_PAGE_TIMEOUT_SECONDS * page_count
+    return min(max(configured, scaled), _MAX_TIMEOUT_SECONDS)
+
+
+def _kill_process_tree(process: subprocess.Popen) -> None:
+    """Kill the child and every descendant it started (MinerU spawns a server)."""
+    pid = process.pid
+    with suppress(Exception):
+        if os.name == "nt":
+            subprocess.run(
+                ["taskkill", "/F", "/T", "/PID", str(pid)],
+                capture_output=True,
+                check=False,
+                timeout=20,
+            )
+        else:
+            with suppress(ProcessLookupError):
+                os.killpg(os.getpgid(pid), signal.SIGKILL)
+    with suppress(Exception):
+        process.kill()
+    with suppress(Exception):
+        process.wait(timeout=10)
+
+
+def _read_captured(handle) -> str:
+    try:
+        handle.seek(0)
+        return handle.read().decode("utf-8", "replace")
+    except Exception:
+        return ""
+
+
+def _run_with_tree_kill(
+    command: list[str],
+    *,
+    environment: dict[str, str] | None = None,
+    timeout_seconds: float = 120.0,
+) -> tuple[int, str, str]:
+    """Run a command with file-based output capture and whole-tree termination.
+
+    ``subprocess.run(capture_output=True)`` is unsafe here: MinerU's CLI spawns a
+    local HTTP service, and that grandchild inherits the captured pipes. Killing
+    only the direct child leaves the write end open, so the follow-up
+    ``communicate()`` blocks forever and the timeout never surfaces. Capturing to
+    temporary files removes the pipe entirely, and the tree kill stops leaks.
+    """
+    with tempfile.TemporaryFile(mode="w+b") as stdout_file, tempfile.TemporaryFile(
+        mode="w+b"
+    ) as stderr_file:
+        popen_kwargs: dict[str, Any] = {
+            "stdout": stdout_file,
+            "stderr": stderr_file,
+            "stdin": subprocess.DEVNULL,
+            "env": environment,
+        }
+        if os.name != "nt":
+            popen_kwargs["start_new_session"] = True
+        process = subprocess.Popen(command, **popen_kwargs)
+        try:
+            returncode = process.wait(timeout=timeout_seconds)
+        except subprocess.TimeoutExpired:
+            _kill_process_tree(process)
+            tail = (_read_captured(stderr_file) or _read_captured(stdout_file)).strip()
+            detail = f"：{tail[-300:]}" if tail else ""
+            raise MinerUExecutionError(
+                f"MinerU 解析超时（{timeout_seconds:.0f} 秒，已终止整棵进程树）{detail}"
+            ) from None
+        return returncode, _read_captured(stdout_file), _read_captured(stderr_file)
 
 
 def _read_raw_outputs(output_dir: Path) -> list[dict[str, Any]]:

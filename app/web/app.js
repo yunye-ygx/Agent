@@ -203,6 +203,7 @@ function syncCustomModelInputs() {
   const manualEmbedding = $('model-embedding-model').value === '__custom__';
   const hasEmbedding = !isRerank && Boolean($('model-embedding-model').value);
   $('model-chat-label').textContent = isRerank ? 'Rerank 模型' : 'Chat 模型';
+  $('model-set-default-label').textContent = isRerank ? '设为默认 Rerank 模型' : '设为默认聊天模型';
   $('model-chat-custom-field').classList.toggle('hidden', !manualChat);
   $('model-chat-custom').required = manualChat;
   $('model-embedding-fields').classList.toggle('hidden', isRerank);
@@ -223,6 +224,7 @@ function applyProviderPreset(resetFields = true) {
   if (resetFields) {
     $('model-base-url').value = provider.base_url || '';
     $('model-chat-custom').value = '';
+    if (provider.provider_key === 'rerank') $('model-chat-custom').value = 'BAAI/bge-reranker-v2-m3';
     $('model-embedding-custom').value = '';
     $('model-embedding-dimension').value = '';
     $('model-chat-search').value = '';
@@ -267,12 +269,12 @@ function markModelChoicesStale() {
   $('model-refresh-models').disabled = false;
   setModelDiscoveryStatus('连接信息已更改，请重新获取千问模型目录。', 'pending');
 }
-function openModelDialog(config = null) {
+function openModelDialog(config = null, initialProvider = 'qwen') {
   state.editingModel = config;
   $('model-dialog-title').textContent = config ? '编辑模型配置' : '新增模型配置';
   $('model-config-id').value = config?.id || '';
   $('model-provider').innerHTML = state.modelCatalog.map((item) => `<option value="${escapeHtml(item.provider_key)}">${escapeHtml(item.display_name)}</option>`).join('');
-  $('model-provider').value = config?.provider_key || 'qwen';
+  $('model-provider').value = config?.provider_key || initialProvider;
   $('model-display-name').value = config?.display_name || '';
   $('model-base-url').value = config?.base_url || '';
   $('model-api-key').value = '';
@@ -313,6 +315,7 @@ document.querySelectorAll('.nav-item').forEach((button) => button.addEventListen
 }));
 $('new-kb-button').addEventListener('click', () => $('new-kb-dialog').showModal()); $('refresh-kb').addEventListener('click', () => loadKnowledgeBases().catch((error) => toast(error.message))); $('refresh-models').addEventListener('click', () => loadModelSettings()); $('new-model-button').addEventListener('click', () => openModelDialog()); $('model-config-form').addEventListener('submit', saveModelConfiguration);
 $('model-provider').addEventListener('change', () => { applyProviderPreset(true); if ($('model-provider').value === 'qwen') loadDiscoveredModels(); });
+$('new-rerank-button').addEventListener('click', () => openModelDialog(null, 'rerank'));
 $('model-base-url').addEventListener('input', markModelChoicesStale);
 $('model-api-key').addEventListener('input', markModelChoicesStale);
 $('model-refresh-models').addEventListener('click', loadDiscoveredModels);

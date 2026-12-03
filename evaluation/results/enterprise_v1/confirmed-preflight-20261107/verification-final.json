@@ -1,0 +1,82 @@
+{
+  "status": "VERIFIED",
+  "pytest": {
+    "command": ".\\.venv\\Scripts\\python.exe -X utf8 -m pytest evaluation/tests -q -p no:cacheprovider --junitxml=evaluation/results/enterprise_v1/confirmed-preflight-20261107/tests-final-check.xml",
+    "exit_code": 0,
+    "tests": 203,
+    "failures": 0,
+    "enterprise_tests": 146,
+    "warnings": [
+      "Existing LangSmith ast.Str DeprecationWarning; isolated async subset also emitted pytest_asyncio event-loop cleanup warning"
+    ],
+    "junit_sha256": "654cadda87fa7deee164a06335533b77c400b6cb13fe531c993098e69520d855"
+  },
+  "ruff": {
+    "command": ".\\.venv\\Scripts\\python.exe -X utf8 -m ruff check --no-cache evaluation/enterprise_v1 evaluation/tests/enterprise_v1",
+    "exit_code": 0,
+    "result": "All checks passed"
+  },
+  "earlier_failures_preserved": [
+    {
+      "step": "synthetic SQLite loader fixture",
+      "reason": "aiosqlite unavailable; used existing standard sqlite3 with async test adapter, no dependency installed"
+    },
+    {
+      "step": "TDD purpose-aware loader",
+      "reason": "missing loader assertion failed before implementation"
+    },
+    {
+      "step": "TDD later stage commands",
+      "failed_tests": 5,
+      "reason": "commands/schedule/anchor helper missing before implementation"
+    },
+    {
+      "step": "TDD grouped resource report",
+      "failed_tests": 1,
+      "reason": "performance_groups missing before implementation"
+    },
+    {
+      "step": "ruff",
+      "reason": "unused import, repeated dictionary key and dict literal style corrected"
+    },
+    {
+      "step": "ruff format with default cache",
+      "reason": "existing cache access denied; reran --no-cache without permission/environment changes"
+    },
+    {
+      "step": "Judge dry-run budget TDD",
+      "failed_tests": 1,
+      "reason": "96-trial holdout initially omitted one format repair per Judge; now upper bound192, regression24; corrected plans preserved separately"
+    }
+  ],
+  "runtime_records": {
+    "initial_preflight": "PREFLIGHT_BLOCKED retained; narrow diagnosis initially counted Chat+Rerank defaults together",
+    "corrected_preflight": "READ_ONLY_PREFLIGHT_OK, defaults unchanged",
+    "fixed_query": {
+      "summary_exit_code": 2,
+      "records": 24
+    },
+    "live_smoke": {
+      "summary_exit_code": 2,
+      "executed": 3
+    },
+    "judge_strategy_gate": {
+      "exit_code": 3,
+      "status": "WAITING_JUDGE_FREEZE"
+    }
+  },
+  "unknowns": [
+    "Embedding provider HTTP retry/request count, usage and cost",
+    "Model prices and actual currency cost",
+    "Formal 264 Trial outcomes",
+    "Human answer labels, Judge calibration and Candidate effectiveness"
+  ],
+  "previous_verification": "verification.json",
+  "final_evidence_integrity": "Real retrieval, smoke and Dataset freeze hashes unchanged after report generation",
+  "code_sha256": {
+    "C:\\javapractice\\new\\evaluation\\enterprise_v1\\agent.py": "1ea452977defb39d298e64a12c92b40ee296c989d87bccf66e51a66643036247",
+    "C:\\javapractice\\new\\evaluation\\enterprise_v1\\snapshot.py": "26f153a77e7b7dadddf33823118392e92721970289b5bbbeccee2acd985cdb8a",
+    "C:\\javapractice\\new\\evaluation\\enterprise_v1\\cli.py": "3f6f99a086b9e5da3f901728dd533011d37e19b6eeb0b0a19e04c157cca7b6ea",
+    "C:\\javapractice\\new\\evaluation\\enterprise_v1\\reporting.py": "c73acef98976ecb601d2681ca4038ac67059812db741e958d686ce8a953fba4a"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "created_at": "2026-11-04T16:46:00+08:00",
+  "task": "Task 4 Step 1 - PDF artifact marker",
+  "expected_command": "node container_tools/mark_artifact_operation_started.mjs --operation-kind create --expected-output-count 5 --output-format pdf",
+  "result": "PREREQUISITE_UNAVAILABLE",
+  "searched": [
+    {
+      "scope": "C:\\javapractice\\new (whole repository, recursive)",
+      "command": "Get-ChildItem -Path . -Recurse -Filter mark_artifact_operation_started.mjs",
+      "matches": []
+    },
+    {
+      "scope": "C:\\ (recursive, depth 8)",
+      "command": "Get-ChildItem C:\\ -Recurse -Filter mark_artifact_operation_started.mjs -Depth 8",
+      "matches": []
+    },
+    {
+      "scope": "DeepSeek Harness install (resources, app.asar.unpacked, runtime)",
+      "command": "Get-ChildItem ... -Recurse -Directory -Filter container_tools",
+      "matches": [],
+      "note": "app.asar.unpacked/dsh/node_modules/@deepseek-ai/libreoffice-kit-win32-x64/sources/scripts contains verify-artifacts.mjs only; no artifact-operation marker script."
+    }
+  ],
+  "node_available": "C:\\nodejs\\node.exe",
+  "decision": "The marker script is not bundled with this environment or repository. The step is recorded here as PREREQUISITE_UNAVAILABLE instead of being silently skipped. PDF generation proceeds because the marker is harness bookkeeping, not a design-section-14 acceptance criterion. No substitute marker file was fabricated.",
+  "poppler": {
+    "pdfinfo": "not on PATH",
+    "pdftoppm": "not on PATH",
+    "substitution": "Page count via pypdf; page rasterisation for visual inspection via PyMuPDF (fitz 1.27.2.3, installed) instead of pdftoppm."
+  }
+}

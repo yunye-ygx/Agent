@@ -114,7 +114,7 @@ async def resolve_clients(session, request, scope):
     selected = (
         next((c for c in rankers if c.id == request.rerank_config_id), None)
         if request.rerank_config_id
-        else (rankers[0] if rankers else None)
+        else next((c for c in rankers if c.is_default), rankers[0] if rankers else None)
     )
     if request.scoring_mode == "vector":
         return embedding, None, None

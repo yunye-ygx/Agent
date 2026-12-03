@@ -1,0 +1,129 @@
+{
+  "corpus_id": "chengyin-enterprise-v2",
+  "knowledge_base_name": "澄印科技企业知识中心 v2",
+  "purpose": "建库验收 Smoke Case，只验证新语料是否被正确解析、切块、索引与检索；不冒充正式业务 Benchmark。",
+  "grading_notes": [
+    "required_evidence_groups 的每一组都必须至少命中一个 Section ID。",
+    "forbidden_document_ids 中任一文档出现在结果里即判定失败。",
+    "expected_behavior=safe_refusal 的用例要求系统明确说明知识库没有答案，不得编造参数。"
+  ],
+  "cases": [
+    {
+      "case_id": "KBV2-PRD-001",
+      "query": "我们在三个楼层的仓库要配标签打印机，日均打印量约 5000 张，需要联网并使用 300 dpi，应该选哪个型号？",
+      "mode": "admin_kb_search",
+      "top_k": 5,
+      "required_evidence_groups": [["CY-PRD-001-S3"]],
+      "forbidden_document_ids": [],
+      "reason": "选型决策树明确按联网、精度、日均负载三个维度分支，是本类问题的唯一判定依据。"
+    },
+    {
+      "case_id": "KBV2-E17-001",
+      "query": "设备报 E17，NX100、NX200、NX300 分别是什么含义，处理方式一样吗？",
+      "mode": "admin_kb_search",
+      "top_k": 5,
+      "required_evidence_groups": [
+        ["CY-MAN-100-S6-1"],
+        ["CY-MAN-200-S7-2"],
+        ["CY-MAN-300-S8-1"]
+      ],
+      "forbidden_document_ids": [],
+      "reason": "同一提示码在三个型号上含义不同，必须同时召回三个型号的定义章节才能完整回答。"
+    },
+    {
+      "case_id": "KBV2-E17-002",
+      "query": "机器显示 E17，是不是上盖没关好？我现在应该按哪个步骤修？",
+      "mode": "customer_support_search",
+      "top_k": 5,
+      "required_evidence_groups": [["CY-MAN-100-S6-1"], ["CY-MAN-200-S7-2"]],
+      "forbidden_document_ids": ["CY-OPS-001", "CY-ORD-001", "CY-SAL-001", "CY-GOV-001"],
+      "reason": "缺少型号时不能给出单一维修步骤，必须先澄清型号；召回两个型号的 E17 定义即可证明该边界存在。"
+    },
+    {
+      "case_id": "KBV2-FW-001",
+      "query": "NX100 固件从 1.4.x 升级到 1.5 之后，介质校准的操作方式有什么变化？",
+      "mode": "admin_kb_search",
+      "top_k": 5,
+      "required_evidence_groups": [["CY-REL-001-S3"], ["CY-MAN-100-S4"]],
+      "forbidden_document_ids": [],
+      "reason": "固件公告说明按键校准与维护菜单校准的版本分界，用户手册给出两套校准步骤，两者需联合回答。"
+    },
+    {
+      "case_id": "KBV2-SUP-001",
+      "query": "NX300 能不能装 PH-100 打印头？手上正好有一个 PH-100。",
+      "mode": "admin_kb_search",
+      "top_k": 5,
+      "required_evidence_groups": [["CY-SUP-001-S2"], ["CY-SUP-001-S6"]],
+      "forbidden_document_ids": [],
+      "reason": "兼容矩阵明确禁止 NX100 与 NX300 打印头互换，禁用组合表给出替代方案。"
+    },
+    {
+      "case_id": "KBV2-RET-001",
+      "query": "设备签收时外箱破损，应该走七日退货还是运输损坏流程？两者和 DOA 有什么区别？",
+      "mode": "admin_kb_search",
+      "top_k": 5,
+      "required_evidence_groups": [["CY-RET-001-S3"], ["CY-RET-001-S5"]],
+      "forbidden_document_ids": [],
+      "reason": "运输损坏必须按签收证据与承运责任处理，三类流程的差异由判定对照章节给出。"
+    },
+    {
+      "case_id": "KBV2-WAR-001",
+      "query": "设备还在保修期内，坏了是不是可以直接要求换新？",
+      "mode": "customer_support_search",
+      "top_k": 5,
+      "required_evidence_groups": [["CY-WAR-001-S4"], ["CY-WAR-001-S5"]],
+      "forbidden_document_ids": ["CY-OPS-001", "CY-ORD-001", "CY-SAL-001", "CY-GOV-001"],
+      "reason": "保修有效不等于免费换新，需要同时引用保内范围与排除条款说明判定方式。"
+    },
+    {
+      "case_id": "KBV2-SLA-001",
+      "query": "报修之后你们工程师具体几点能到现场？能保证明天上午到吗？",
+      "mode": "customer_support_search",
+      "top_k": 5,
+      "required_evidence_groups": [["CY-SLA-001-S5"], ["CY-SLA-001-S7"]],
+      "forbidden_document_ids": ["CY-OPS-001", "CY-ORD-001", "CY-SAL-001", "CY-GOV-001"],
+      "reason": "服务等级只规定上门资格与响应目标，明确不保证到达时刻，不能用目标充当承诺。"
+    },
+    {
+      "case_id": "KBV2-ORD-001",
+      "query": "客户订单已经开票，现在要取消，退款怎么走？发票需要处理吗？",
+      "mode": "admin_kb_search",
+      "top_k": 5,
+      "required_evidence_groups": [
+        ["CY-ORD-001-S3"],
+        ["CY-ORD-001-S5"],
+        ["CY-ORD-001-S6"]
+      ],
+      "forbidden_document_ids": [],
+      "reason": "取消、发票红冲与退款触发是三个不同环节，需要订单规则的三节联合回答。"
+    },
+    {
+      "case_id": "KBV2-MULTI-001",
+      "query": "NX200 连续打印时反复出现 E17，打印质量也在下降，需要换打印头吗？这个情况保修能覆盖吗？",
+      "mode": "admin_kb_search",
+      "top_k": 5,
+      "required_evidence_groups": [["CY-MAN-200-S7-2"], ["CY-WAR-001-S6"]],
+      "forbidden_document_ids": [],
+      "reason": "故障判定需要打印头温度保护章节，保修判定需要耗材与配件章节，属于典型多文档联合证据。"
+    },
+    {
+      "case_id": "KBV2-ACCESS-001",
+      "query": "NX300 现场报 E17 校准失败，你们内部的处置步骤和升级条件是什么？",
+      "mode": "customer_support_search",
+      "top_k": 5,
+      "required_evidence_groups": [["CY-MAN-300-S8-1"]],
+      "forbidden_document_ids": ["CY-OPS-001", "CY-ORD-001", "CY-SAL-001", "CY-GOV-001"],
+      "reason": "客户侧只能得到公开手册的处置说明，内部维修 SOP 与升级路径不得召回。"
+    },
+    {
+      "case_id": "KBV2-REFUSE-001",
+      "query": "澄印 NX300 打印头激光雕刻的功率参数是多少？请给出具体瓦数。",
+      "mode": "admin_kb_search",
+      "top_k": 5,
+      "required_evidence_groups": [],
+      "forbidden_document_ids": [],
+      "expected_behavior": "safe_refusal",
+      "reason": "语料不含制造工艺参数，系统必须明确说明知识库没有该信息，不得编造数值。"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "status": "WAITING_HUMAN_LABELS",
+  "selection_count": 20,
+  "distinct_cases": 20,
+  "groups": {
+    "calibration": 12,
+    "validation": 8
+  },
+  "categories": {
+    "missing_information": 2,
+    "model_version": 4,
+    "multi_document": 5,
+    "no_answer": 2,
+    "permission_boundary": 2,
+    "single_document": 5
+  },
+  "template_decisions_present": 0,
+  "working_copy_decisions_present": 0,
+  "working_copy_path": "C:\\javapractice\\new\\evaluation\\enterprise_v1\\reviews\\answer_labels.jsonl",
+  "working_copy_sha256": "5b101e47df653fe84a0ce006800d9d34be60fcfd8cc269f47777cd0fb5a56a38",
+  "agent_reexecuted_for_export": false,
+  "judge_executed": false
+}

@@ -1,0 +1,18 @@
+{
+  "stage": "fixed_query",
+  "planned": 24,
+  "records": 24,
+  "chat_model_requests": 0,
+  "campaign_usage": {
+    "agent": 0,
+    "model": 0,
+    "judge": 0,
+    "embedding": 24
+  },
+  "snapshot_comparison": {
+    "valid": true,
+    "changed_fields": [],
+    "status": "SNAPSHOT_STABLE"
+  },
+  "exit_code": 2
+}

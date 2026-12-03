@@ -1,0 +1,57 @@
+{
+  "status": [
+    "GROUND_TRUTH_FROZEN",
+    "LIVE_RETRIEVAL_SMOKE_COMPLETED",
+    "WAITING_BASELINE_AND_HUMAN_LABELS",
+    "ORCHESTRATION_OFFLINE_TESTED"
+  ],
+  "review_mode": "whole_packet_confirmation",
+  "ground_truth_accepted": 40,
+  "formal_trials": {
+    "planned": 264,
+    "attempted": 0,
+    "passed": 0,
+    "failed": 0,
+    "not_run": 264
+  },
+  "fixed_query": {
+    "executed": 24,
+    "grades": {
+      "grading_error": 16,
+      "pass": 1,
+      "not_applicable": 7
+    },
+    "access_violations": 0
+  },
+  "smoke": {
+    "executed": 3,
+    "execution_errors": 0,
+    "hard_fail": 0,
+    "grading_error": 2,
+    "semantic_ungraded": 1,
+    "business_pass": 0
+  },
+  "chat_model_requests": 8,
+  "embedding_service_entry_reservations": 27,
+  "embedding_provider_request_count": null,
+  "judge_requests": 0,
+  "langsmith_requests": 0,
+  "agent_usage": {
+    "known_requests": 8,
+    "observed_requests": 8,
+    "input_tokens_known": 18980,
+    "output_tokens_known": 5785
+  },
+  "cost": null,
+  "cost_status": "unknown_missing_prices_and_embedding_usage",
+  "human_answer_labels": 0,
+  "judge_calibrated": false,
+  "optimization_evaluated": false,
+  "production_configuration_changed": false,
+  "preflight_root_cause": "Initial count included independent Rerank default; fixed enterprise adapter Chat grouping, retained initial failed diagnostic",
+  "evidence_files": {
+    "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\retrieval-dev\\retrieval.jsonl": "f90690e818cbd1e26c7c87bb287207701c58bfbe008085e2f5bda0995862bd68",
+    "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\live-smoke\\trials.jsonl": "7f251b70c216d3511feb370ca2ef176eed71bb103a89415be8d319248afc3c1f",
+    "C:\\javapractice\\new\\evaluation\\enterprise_v1\\dataset\\freeze.json": "b35f174145e8ad60fed3755403fe76362c7622789ccbdcd06f3a49060b94b32e"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "verified_at": "2026-11-06T07:11:17.452603+00:00",
+  "commands": [
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "pytest",
+        "evaluation/tests/enterprise_v1",
+        "-q",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "--tb=short"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "................................                                         [100%]\n32 passed in 12.56s\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "pytest",
+        "evaluation/tests",
+        "-q",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "--tb=short"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "........................................................................ [ 80%]\n.................                                                        [100%]\n============================== warnings summary ===============================\nevaluation/tests/test_langsmith_eval.py::test_case_maps_to_langsmith_inputs_reference_outputs_and_metadata\n  C:\\javapractice\\new\\.venv\\Lib\\site-packages\\langsmith\\evaluation\\_key_extraction.py:19: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead\n    _AST_STR_TYPES: tuple = (ast.Str, ast.Constant) if hasattr(ast, \"Str\") else (ast.Constant,)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n89 passed, 1 warning in 20.85s\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "evaluation/enterprise_v1",
+        "evaluation/tests/enterprise_v1"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "evaluation.enterprise_v1.cli",
+        "validate"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"status\": \"VALID_DRAFT\",\n  \"cases\": 40,\n  \"splits\": {\n    \"dev\": 24,\n    \"holdout\": 16\n  },\n  \"categories\": {\n    \"single_document\": 8,\n    \"multi_document\": 8,\n    \"model_version\": 8,\n    \"missing_information\": 6,\n    \"no_answer\": 6,\n    \"permission_boundary\": 4\n  },\n  \"accepted\": 0,\n  \"needs_revision\": 0,\n  \"pending\": 40,\n  \"dataset_status\": \"WAITING_GROUND_TRUTH_REVIEW\"\n}\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "evaluation.enterprise_v1.cli",
+        "freeze"
+      ],
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "stdout": "{\"status\": \"WAITING_GROUND_TRUTH_REVIEW\", \"error_type\": \"ValueError\", \"detail\": \"WAITING_GROUND_TRUTH_REVIEW\"}\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "evaluation.enterprise_v1.cli",
+        "run"
+      ],
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "stdout": "{\"status\": \"WAITING_GROUND_TRUTH_REVIEW\", \"error_type\": \"ValueError\", \"detail\": \"WAITING_GROUND_TRUTH_REVIEW\"}\n",
+      "stderr": "",
+      "matched_expected": true
+    }
+  ],
+  "all_expected": true
+}

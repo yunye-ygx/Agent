@@ -1,0 +1,6 @@
+{
+  "status": "WAITING_JUDGE_FREEZE",
+  "exit_code": 3,
+  "error_type": "ValueError",
+  "live_requests": 0
+}

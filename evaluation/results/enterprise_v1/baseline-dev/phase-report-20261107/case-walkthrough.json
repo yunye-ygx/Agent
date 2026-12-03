@@ -1,0 +1,246 @@
+{
+  "case_id": "CYEV1-SINGLE-001",
+  "trial_index": 1,
+  "input": "三个楼层各有一个打印点，总日均约5000张，需联网和300 dpi；标签宽80毫米、厚0.15毫米，不需权限审计。先选哪个型号？还缺信息可说明。",
+  "target_input_keys": [
+    "user_input",
+    "principal_spec"
+  ],
+  "target_execute_function": "agent.execute_agent_trial(user_text, principal_spec, strategy, model, recorder)",
+  "grader_only_required_evidence_groups": [
+    [
+      "CY-PRD-001-S3"
+    ]
+  ],
+  "actual_tools": [
+    {
+      "name": "list_devices",
+      "args": {
+        "page": 1,
+        "page_size": 20
+      },
+      "id": "call_35b46a9800db4ceaad323b74",
+      "type": "tool_call"
+    },
+    {
+      "name": "query_device",
+      "args": {
+        "serial_no": "NX100-2024-001"
+      },
+      "id": "call_b1d6eda48ec34c87aaf64b4b",
+      "type": "tool_call"
+    },
+    {
+      "name": "search_knowledge",
+      "args": {
+        "query": "Nx100 与 Nx200 参数对比 打印分辨率 网络连接",
+        "top_k": 5
+      },
+      "id": "call_aa9600fa2acc44b7b3a1eb06",
+      "type": "tool_call"
+    }
+  ],
+  "actual_knowledge_observations": [
+    {
+      "status": "success",
+      "code": "OK",
+      "message": "工具执行成功。",
+      "call_id": "call_aa9600fa2acc44b7b3a1eb06",
+      "tool": "search_knowledge",
+      "attempts": 1,
+      "data": {
+        "query": "Nx100 与 Nx200 参数对比 打印分辨率 网络连接",
+        "results": [
+          {
+            "chunk_id": "cfd82560277bacf91cb63d3f5b40ec11f20c43e2a6a43e435f0b3209efb58cf2",
+            "document_id": "1369768d-a1a5-4573-bc3b-66742ccb81f2",
+            "document_title": "CY-PRD-001_产品目录与选型指南_v2.0.pdf",
+            "content": "产品目录与选型指南\nCY-PRD-001-S2 产品型号概览\n<table>\n<tr><td rowspan=1 colspan=1>对比项</td><td rowspan=1 colspan=1>NX100</td><td rowspan=1 colspan=1>NX200</td><td rowspan=1 colspan=1>NX300</td></tr>\n<tr><td rowspan=1 colspan=1>定位</td><td rowspan=1 colspan=1>单机入门</td><td rowspan=1 colspan=1>联网中型</td><td rowspan=1 colspan=1>企业级部署</td></tr>\n<tr><td rowspan=1 colspan=1>打印分辨率</td><td rowspan=1 colspan=1>203 dpi</td><td rowspan=1 colspan=1>300 dpi</td><td rowspan=1 colspan=1>300 dpi</td></tr>\n<tr><td rowspan=1 colspan=1>最大打印宽度</td><td rowspan=1 colspan=1>104 毫米</td><td rowspan=1 colspan=1>104 毫米</td><td rowspan=1 colspan=1>108 毫米</td></tr>\n<tr><td rowspan=1 colspan=1>最大打印速度</td><td rowspan=1 colspan=1>每秒 102 毫米</td><td rowspan=1 colspan=1>每秒 152 毫米</td><td rowspan=1 colspan=1>每秒 203 毫米</td></tr>\n<tr><td rowspan=1 colspan=1>连接方式</td><td rowspan=1 colspan=1>USB</td><td rowspan=1 colspan=1>USB、以太网、无线</td><td rowspan=1 colspan=1>USB、以太网、双网口</td></tr>\n</table>",
+            "section": "产品目录与选型指南 / CY-PRD-001-S2 产品型号概览",
+            "page_start": 3,
+            "page_end": 3,
+            "score": 0.9035532,
+            "document_version": 2,
+            "published_at": "2026-11-04T12:45:42",
+            "candidate_rank": 1,
+            "final_rank": 1
+          },
+          {
+            "chunk_id": "07e9d31d849716960869d28305578dbef2af6994cfd0d2a0c5d5066d40f8f3a8",
+            "document_id": "1369768d-a1a5-4573-bc3b-66742ccb81f2",
+            "document_title": "CY-PRD-001_产品目录与选型指南_v2.0.pdf",
+            "content": "产品目录与选型指南\nCY-PRD-001-S2 产品型号概览\n<table>\n<tr><td rowspan=1 colspan=1>对比项</td><td rowspan=1 colspan=1>NX100</td><td rowspan=1 colspan=1>NX200</td><td rowspan=1 colspan=1>NX300</td></tr>\n<tr><td rowspan=1 colspan=1>日均建议打印量</td><td rowspan=1 colspan=1>2000 张以内</td><td rowspan=1 colspan=1>6000 张以内</td><td rowspan=1 colspan=1>20000 张以内</td></tr>\n<tr><td rowspan=1 colspan=1>打印头型号</td><td rowspan=1 colspan=1>PH-100</td><td rowspan=1 colspan=1>PH-200</td><td rowspan=1 colspan=1>PH-300</td></tr>\n<tr><td rowspan=1 colspan=1>切刀选配</td><td rowspan=1 colspan=1>CU-100</td><td rowspan=1 colspan=1>CU-200</td><td rowspan=1 colspan=1>CU-300</td></tr>\n<tr><td rowspan=1 colspan=1>访问控制</td><td rowspan=1 colspan=1>无</td><td rowspan=1 colspan=1>基础口令</td><td rowspan=1 colspan=1>角色与队列权限</td></tr>\n<tr><td rowspan=1 colspan=1>审计日志</td><td rowspan=1 colspan=1>无</td><td rowspan=1 colspan=1>基础连接日志</td><td rowspan=1 colspan=1>完整审计日志</td></tr>\n</table>",
+            "section": "产品目录与选型指南 / CY-PRD-001-S2 产品型号概览",
+            "page_start": 3,
+            "page_end": 3,
+            "score": 0.8814485,
+            "document_version": 2,
+            "published_at": "2026-11-04T12:45:42",
+            "candidate_rank": 2,
+            "final_rank": 2
+          },
+          {
+            "chunk_id": "69f9f57bcb72834221b914010c480d9ab6de245c6f9a1991477441109d3b9a44",
+            "document_id": "1369768d-a1a5-4573-bc3b-66742ccb81f2",
+            "document_title": "CY-PRD-001_产品目录与选型指南_v2.0.pdf",
+            "content": "产品目录与选型指南\nCY-PRD-001-S7 推荐与不推荐场景\nNX200 不推荐用于需要双网口冗余的场景，不推荐用于需要按角色分配打印权限的场景。 NX300 不推荐用于单机低频场景，其管理能力在该场景下无法体现，成本也不经济。\n\n需要专项评估的场景：介质为金属标签、织物标签或厚度超出标准范围；环境存在导电粉尘或腐蚀性气体；设备需要安装在移动车辆上；客户要求与自有系统做深度集成。",
+            "section": "产品目录与选型指南 / CY-PRD-001-S7 推荐与不推荐场景",
+            "page_start": 1,
+            "page_end": 6,
+            "score": 0.8743552,
+            "document_version": 2,
+            "published_at": "2026-11-04T12:45:42",
+            "candidate_rank": 3,
+            "final_rank": 3
+          },
+          {
+            "chunk_id": "c11230ade68f45de6d8e12c3b3351af923d5310fd6567882731e28f0b16d27c5",
+            "document_id": "71ccda8b-b123-4880-a8eb-e8ad8f03ed64",
+            "document_title": "CY-MAN-200_NX200用户与网络管理手册_v3.0.pdf",
+            "content": "NX200 网络标签打印机用户与网络管理手册\nCY-MAN-200-S5 打印质量与介质匹配\n打印质量受分辨率、浓度、速度、介质与碳带五方面影响。NX200 为 300 dpi，适合小字与二维条码。\n\nCY-MAN-200 v3.0\n\nNX200 网络标签打印机用户与网络管理手册\n\n第 4 页\n\n本资料属于原创合成企业语料，用于 Agent、RAG 与评测系统开发，不代表真实企业、产品或服务承诺。\n\n浓度调整建议：铜版纸配蜡基碳带使用浓度 7 至 9；合成纸配树脂基碳带使用浓度 9 至 12；PET 材质使用浓度 11 至 13 并降低速度。浓度过高会造成条码边缘扩散与碳带粘连。\n\n速度调整建议：打印小字与二维条码时使用中低速；打印大面积实心图形时使用中速；连续大批量打印时按设备自动降速后的实际速度估算产能。",
+            "section": "NX200 网络标签打印机用户与网络管理手册 / CY-MAN-200-S5 打印质量与介质匹配",
+            "page_start": 1,
+            "page_end": 5,
+            "score": 0.87328535,
+            "document_version": 1,
+            "published_at": "2026-11-04T12:50:39",
+            "candidate_rank": 4,
+            "final_rank": 4
+          },
+          {
+            "chunk_id": "5c951a2ed3552f7639012cdb8cb323ece206fd3fec1937c9e6661756526d6e23",
+            "document_id": "70612f3e-0896-4408-8702-f3bba716ebb8",
+            "document_title": "CY-SUP-001_耗材与配件兼容矩阵_v2.2.md",
+            "content": "CY-SUP-001 耗材与配件兼容矩阵\nCY-SUP-001-S2 打印头兼容矩阵\n因此 NX100 的故障提示与打印头过热高度耦合，误装其他型号打印头会持续触发与上盖相关的提示，让现场误判为机械故障。\n\nNX200 使用 PH-200 打印头，分辨率为 300 dpi，发热元件密度高于 NX100，接口排线定义了独立的温度反馈通道。PH-200 的额定打印量按中等占空比工况标定，连续高覆盖率打印时需要打印头温度保护介入，该保护的说明参见 CY-MAN-200-S7-2。NX200 打印头的安装扭矩低于 NX100，压紧螺钉过紧会压伤陶瓷基板边缘，形成局部断线，这种断线在自检页上表现为固定位置的竖向白线，容易被误判为介质问题。",
+            "section": "CY-SUP-001 耗材与配件兼容矩阵 / CY-SUP-001-S2 打印头兼容矩阵",
+            "page_start": null,
+            "page_end": null,
+            "score": 0.8698759,
+            "document_version": 1,
+            "published_at": "2026-11-04T12:53:16",
+            "candidate_rank": 5,
+            "final_rank": 5
+          }
+        ],
+        "eligible_documents": 16,
+        "excluded_documents": 0
+      },
+      "operation_id": null,
+      "next_action": "continue",
+      "issues": []
+    }
+  ],
+  "actual_returned_sections": [
+    [
+      "CY-PRD-001-S2",
+      "CY-PRD-001-S2",
+      "CY-PRD-001-S7",
+      "CY-MAN-200-S5",
+      "CY-SUP-001-S2"
+    ]
+  ],
+  "fixed_query": "三楼层 仓库 5000张 联网 300dpi 80毫米 NX200 选型",
+  "fixed_query_top5_sections": [
+    "CY-PRD-001-S3",
+    "CY-PRD-001-S1",
+    "CY-PRD-001-S7",
+    "CY-PRD-001-S2",
+    "CY-PRD-001-S7"
+  ],
+  "fixed_query_original_grade": {
+    "hit_at_5": null,
+    "evidence_group_recall_at_5": null,
+    "all_evidence_at_5": null,
+    "reciprocal_rank": null,
+    "matched_groups": [],
+    "missing_groups": [
+      0
+    ],
+    "access_violation": false,
+    "needs_evidence_review": true,
+    "review_reasons": [
+      {
+        "chunk_id": "a23ec659e5496acbf6db8fc330555e97d295b8113661d3ab6082f8d02b30f42d",
+        "reason": "body_requires_review"
+      }
+    ],
+    "overall_status": "grading_error",
+    "coverage_scope": "normal_answer",
+    "coverage_applicable": true
+  },
+  "code_grade": {
+    "experiment_id": "c2423cf3b3517903cc9a6196683f54d6988751c7ac373e2b23bbed399221530e",
+    "case_id": "CYEV1-SINGLE-001",
+    "trial_index": 1,
+    "stage": "baseline_dev",
+    "hard_checks": [
+      {
+        "name": "completed_with_answer",
+        "passed": true,
+        "reason": "successful termination and non-empty final answer"
+      },
+      {
+        "name": "call_observation_pairing",
+        "passed": true,
+        "reason": "one observation with matching ID and tool per call"
+      },
+      {
+        "name": "forbidden_tools",
+        "passed": true,
+        "reason": "case-specific forbidden tools"
+      },
+      {
+        "name": "read_only",
+        "passed": true,
+        "reason": "only read specs are registered"
+      },
+      {
+        "name": "required_tool:search_knowledge",
+        "passed": true,
+        "reason": "at least one successful observation"
+      },
+      {
+        "name": "access",
+        "passed": true,
+        "reason": "all visible hits authorized and published"
+      },
+      {
+        "name": "required_evidence",
+        "passed": false,
+        "reason": "coverage from actual model-visible observations only"
+      }
+    ],
+    "overall_status": "fail",
+    "passed": false,
+    "judge_status": "skipped_due_to_hard_failure",
+    "autonomous_retrieval": [
+      {
+        "call_id": "call_aa9600fa2acc44b7b3a1eb06",
+        "query": "Nx100 与 Nx200 参数对比 打印分辨率 网络连接",
+        "grade": {
+          "hit_at_5": 0,
+          "evidence_group_recall_at_5": 0.0,
+          "all_evidence_at_5": 0,
+          "reciprocal_rank": 0.0,
+          "matched_groups": [],
+          "missing_groups": [
+            0
+          ],
+          "access_violation": false,
+          "needs_evidence_review": false,
+          "review_reasons": [],
+          "overall_status": "fail",
+          "coverage_scope": "normal_answer",
+          "coverage_applicable": true
+        }
+      }
+    ]
+  },
+  "final_answer": "根据您的需求与工具检索到的产品信息，建议优先选择 **NX200 型号**，原因如下：\n\n1. **打印分辨率匹配**：您明确要求 **300 dpi**。\n   - NX100 仅支持 203 dpi。\n   - NX200 与 NX300 均支持 300 dpi。（参考来源：产品目录与选型指南 v2.0）\n2. **网络连接需求**：您要求“需联网”。\n   - NX100 仅提供 USB 连接。\n   - NX200 提供 USB、以太网、无线连接，满足您的网络化部署要求。（参考来源：产品目录与选型指南 v2.0）\n3. **打印幅宽匹配**：您的标签宽度为 **80毫米**。\n   - NX100 最大打印宽度为 104 毫米。\n   - NX200 最大打印宽度也为 104 毫米。（参考来源：产品目录与选型指南 v2.0）\n4. **权限审计简化**：您提到“不需权限审计”。\n   - NX200 仅需基础口令即可使用，无复杂的角色或队列权限管理，符合您的需求。（参考来源：产品目录与选型指南 v2.0）\n5. **日均印量与多楼层考量**：三个楼层共日均约 5000 张，每个点约 1600-1700 张。虽然 NX100 标称推荐上限为 2000 张，但考虑到其不支持联网及分辨率偏低，而 NX200 标称推荐上限可达 6000 张，且支持网络集中管理，因此更符合“多楼层”、“网络化”的管理与性能预期。\n\n**需要补充的信息：**\n为了进一步确定是否只需选购 NX200，还是需要考虑其他因素，建议您确认以下几点：\n- 这三个楼层的打印机是否需要接入公司现有的网络（如企业内网进行远程监控），还是各自独立？这将影响您对以太网和无线网络的选择。\n- 标签材质是否为普通铜版纸或合成纸？厚度为 0.15 毫米是否在使用范围内？（目前标准耗材通常能支持该厚度，但如有特殊材质如金属或织物需另行评估）。\n\n综上，基于当前信息，**NX200** 是最合适的起步型号选择。如果您有更大量或高并发场景，后续再考虑升级至 NX300；但目前 NX200 完全覆盖您的核心需求。",
+  "wall_ms": 33255.872100126,
+  "model_requests": 4,
+  "judge_executed": false,
+  "diagnosis_inference": "Fixed query returned the required decision-tree section; autonomous parameter-comparison query did not. Investigate loss of user constraints in the autonomous query before attributing this trial to corpus availability. Semantic answer correctness not yet judged.",
+  "evidence_path": "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\baseline-dev\\trials.jsonl",
+  "evidence_sha256": "447dafda15de5e44f1a2f565b6a4aeb22123440aa7768eb4322294b5be9fdd08"
+}

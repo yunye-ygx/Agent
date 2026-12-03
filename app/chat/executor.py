@@ -152,7 +152,8 @@ async def _load_context(session_factory, lease: RunLease) -> RunContext:
             (
                 await db.execute(
                     select(ModelConfiguration).where(
-                        ModelConfiguration.is_default.is_(True)
+                        ModelConfiguration.is_default.is_(True),
+                        ModelConfiguration.provider_key != "rerank",
                     )
                 )
             ).scalars()

@@ -1,0 +1,243 @@
+{
+  "verified_at": "2026-11-07T07:24:18.518908+00:00",
+  "commands": [
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "pytest",
+        "evaluation/tests",
+        "-q",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "--tb=short"
+      ],
+      "exit_code": 2,
+      "expected_exit_code": 0,
+      "stdout": "\n=================================== ERRORS ====================================\n_____________ ERROR collecting evaluation/tests/test_reporting.py _____________\nimport file mismatch:\nimported module 'test_reporting' has this __file__ attribute:\n  C:\\javapractice\\new\\evaluation\\tests\\enterprise_v1\\test_reporting.py\nwhich is not the same as the test file we want to collect:\n  C:\\javapractice\\new\\evaluation\\tests\\test_reporting.py\nHINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules\n=========================== short test summary info ===========================\nERROR evaluation/tests/test_reporting.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 4.62s\n",
+      "stderr": "",
+      "matched_expected": false
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "pytest",
+        "evaluation/tests/enterprise_v1",
+        "--collect-only",
+        "-q",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "evaluation/tests/enterprise_v1/test_calibration.py::test_selection_rejects_synthetic_formal_samples_and_insufficient_real_outputs\nevaluation/tests/enterprise_v1/test_calibration.py::test_twenty_rows_cover_categories_and_cases_do_not_cross_12_8\nevaluation/tests/enterprise_v1/test_calibration.py::test_export_hides_judge_scores_and_does_not_fill_human_labels\nevaluation/tests/enterprise_v1/test_calibration.py::test_label_hash_reviewer_time_and_dimensions_are_required\nevaluation/tests/enterprise_v1/test_calibration.py::test_confusion_matrix_positive_means_answer_passable\nevaluation/tests/enterprise_v1/test_calibration.py::test_flip_rate_uses_complete_repeat_groups_only\nevaluation/tests/enterprise_v1/test_calibration.py::test_validation_analysis_is_closed_before_freeze\nevaluation/tests/enterprise_v1/test_calibration.py::test_judge_versions_are_not_mixed_in_one_calibration_analysis\nevaluation/tests/enterprise_v1/test_calibration.py::test_partial_selection_or_cross_case_split_is_rejected\nevaluation/tests/enterprise_v1/test_cli.py::test_dry_run_is_offline_and_counts_trials\nevaluation/tests/enterprise_v1/test_cli.py::test_unconfirmed_dataset_blocks_freeze_and_live[command0]\nevaluation/tests/enterprise_v1/test_cli.py::test_unconfirmed_dataset_blocks_freeze_and_live[command1]\nevaluation/tests/enterprise_v1/test_cli.py::test_validate_reports_40_and_zero_accepted\nevaluation/tests/enterprise_v1/test_cli.py::test_review_export_is_repeatable_without_overwriting_human_work\nevaluation/tests/enterprise_v1/test_cli.py::test_dry_run_rejects_invalid_budget\nevaluation/tests/enterprise_v1/test_cli.py::test_resume_option_and_nonzero_command_report\nevaluation/tests/enterprise_v1/test_cli.py::test_stage_resume_skips_completed_keys_without_repeating_target\nevaluation/tests/enterprise_v1/test_cli.py::test_derived_grades_keep_execution_error_and_unknown_evidence_separate\nevaluation/tests/enterprise_v1/test_cli.py::test_smoke_dry_run_has_three_extra_trials_not_formal\nevaluation/tests/enterprise_v1/test_cli.py::test_retrieval_is_gated_before_importing_live_dependencies\nevaluation/tests/enterprise_v1/test_cli.py::test_report_is_offline_with_missing_ground_truth\nevaluation/tests/enterprise_v1/test_cli.py::test_calibration_export_does_not_fill_missing_real_outputs\nevaluation/tests/enterprise_v1/test_cli.py::test_remote_sync_requires_explicit_flag_before_client_creation\nevaluation/tests/enterprise_v1/test_cli.py::test_fixed_query_resume_never_calls_chat_or_repeats_embedding\nevaluation/tests/enterprise_v1/test_cli.py::test_fixed_query_snapshot_drift_keeps_records_and_returns_four\nevaluation/tests/enterprise_v1/test_cli.py::test_judge_freeze_cannot_be_reused_with_changed_prompt_hash\nevaluation/tests/enterprise_v1/test_cli.py::test_saved_rescoring_is_idempotent_and_does_not_execute_agent\nevaluation/tests/enterprise_v1/test_contracts.py::test_strict_case_rejects_invalid_contract[change0]\nevaluation/tests/enterprise_v1/test_contracts.py::test_strict_case_rejects_invalid_contract[change1]\nevaluation/tests/enterprise_v1/test_contracts.py::test_strict_case_rejects_invalid_contract[change2]\nevaluation/tests/enterprise_v1/test_contracts.py::test_strict_case_rejects_invalid_contract[change3]\nevaluation/tests/enterprise_v1/test_contracts.py::test_strict_case_rejects_invalid_contract[change4]\nevaluation/tests/enterprise_v1/test_contracts.py::test_strict_case_rejects_invalid_contract[change5]\nevaluation/tests/enterprise_v1/test_contracts.py::test_rejects_duplicate_case_and_39_rows\nevaluation/tests/enterprise_v1/test_contracts.py::test_internal_required_evidence_is_never_customer_gold\nevaluation/tests/enterprise_v1/test_contracts.py::test_parent_section_and_cross_reference_are_not_declared_sections\nevaluation/tests/enterprise_v1/test_contracts.py::test_intent_variants_cannot_cross_split\nevaluation/tests/enterprise_v1/test_contracts.py::test_target_input_has_no_reference\nevaluation/tests/enterprise_v1/test_contracts.py::test_clarification_can_have_no_required_tool_or_evidence\nevaluation/tests/enterprise_v1/test_contracts.py::test_jsonl_loader_reports_line_without_dumping_data\nevaluation/tests/enterprise_v1/test_contracts.py::test_review_template_has_no_model_signed_values\nevaluation/tests/enterprise_v1/test_contracts.py::test_review_requires_actual_reviewer_and_time\nevaluation/tests/enterprise_v1/test_contracts.py::test_frozen_dataset_rejects_unreviewed_and_changed_files\nevaluation/tests/enterprise_v1/test_contracts.py::test_real_draft_distribution_and_all_reference_locators\nevaluation/tests/enterprise_v1/test_contracts.py::test_all_behavior_requirements_have_scoring_side_sources\nevaluation/tests/enterprise_v1/test_contracts.py::test_draft_preserves_document_ids_containing_dash_s\nevaluation/tests/enterprise_v1/test_contracts.py::test_reference_text_and_source_statistics_cannot_be_silently_changed\nevaluation/tests/enterprise_v1/test_contracts.py::test_evidence_visibility_cannot_disagree_with_manifest\nevaluation/tests/enterprise_v1/test_contracts.py::test_duplicate_reviews_cannot_freeze\nevaluation/tests/enterprise_v1/test_contracts.py::test_reference_model_does_not_accept_model_or_review_payload\nevaluation/tests/enterprise_v1/test_contracts.py::test_final_source_parser_uses_defining_heading_not_inline_cross_reference\nevaluation/tests/enterprise_v1/test_contracts.py::test_human_rejection_prevents_freeze_even_with_39_acceptances\nevaluation/tests/enterprise_v1/test_contracts.py::test_accepted_review_needs_timezone\nevaluation/tests/enterprise_v1/test_execution.py::test_snapshot_includes_legacy_open_documents_and_excludes_secrets\nevaluation/tests/enterprise_v1/test_execution.py::test_snapshot_drift_and_result_only_changes[active_run_id-changed]\nevaluation/tests/enterprise_v1/test_execution.py::test_snapshot_drift_and_result_only_changes[support_open-False]\nevaluation/tests/enterprise_v1/test_execution.py::test_budget_is_durable_and_consumed_before_request\nevaluation/tests/enterprise_v1/test_execution.py::test_wall_budget_survives_restart\nevaluation/tests/enterprise_v1/test_execution.py::test_journal_recovers_by_unique_key_preserving_corrupt_tail\nevaluation/tests/enterprise_v1/test_execution.py::test_exit_codes_distinguish_task_failure_and_incomplete_report\nevaluation/tests/enterprise_v1/test_execution.py::test_no_tool_trial_has_trace_and_independent_execution_ids\nevaluation/tests/enterprise_v1/test_execution.py::test_real_toolruntime_is_used_with_synthetic_handler_and_paired_observation\nevaluation/tests/enterprise_v1/test_execution.py::test_empty_answer_and_timeout_are_persisted\nevaluation/tests/enterprise_v1/test_execution.py::test_hard_grader_requires_actual_visible_evidence_and_pairing\nevaluation/tests/enterprise_v1/test_execution.py::test_cancellation_is_persisted_and_propagated\nevaluation/tests/enterprise_v1/test_execution.py::test_corrupt_budget_ledger_cannot_silently_reduce_known_usage\nevaluation/tests/enterprise_v1/test_execution.py::test_clean_campaign_close_excludes_human_wait_time\nevaluation/tests/enterprise_v1/test_execution.py::test_json_tool_content_is_redacted_without_dumping_raw_configs\nevaluation/tests/enterprise_v1/test_execution.py::test_model_usage_is_provider_supplied_and_budget_stops_before_next_request\nevaluation/tests/enterprise_v1/test_execution.py::test_trial_contract_requires_trace_even_without_tools\nevaluation/tests/enterprise_v1/test_execution.py::test_model_message_summaries_exclude_reasoning_blocks\nevaluation/tests/enterprise_v1/test_execution.py::test_lowered_campaign_budget_cannot_silently_increase_on_later_resume\nevaluation/tests/enterprise_v1/test_execution.py::test_autonomous_retrieval_scores_use_observation_not_extra_candidates\nevaluation/tests/enterprise_v1/test_judge.py::test_high_answer_score_cannot_override_access_failure\nevaluation/tests/enterprise_v1/test_judge.py::test_any_imperfect_dimension_fails_initial_rubric[correctness]\nevaluation/tests/enterprise_v1/test_judge.py::test_any_imperfect_dimension_fails_initial_rubric[faithfulness]\nevaluation/tests/enterprise_v1/test_judge.py::test_any_imperfect_dimension_fails_initial_rubric[completeness]\nevaluation/tests/enterprise_v1/test_judge.py::test_any_imperfect_dimension_fails_initial_rubric[behavior]\nevaluation/tests/enterprise_v1/test_judge.py::test_critical_violation_and_unknown_code_grading_are_not_overridden\nevaluation/tests/enterprise_v1/test_judge.py::test_schema_rejects_bad_score_and_empty_reason_and_unknown_field\nevaluation/tests/enterprise_v1/test_judge.py::test_hidden_reference_cannot_be_cited_as_actual_faithfulness_evidence\nevaluation/tests/enterprise_v1/test_judge.py::test_printed_citation_to_hidden_reference_fails_code_existence_check\nevaluation/tests/enterprise_v1/test_judge.py::test_fixed_synthetic_semantic_scores_merge_without_masking_failures[correctness-0-False]\nevaluation/tests/enterprise_v1/test_judge.py::test_fixed_synthetic_semantic_scores_merge_without_masking_failures[completeness-0-False]\nevaluation/tests/enterprise_v1/test_judge.py::test_fixed_synthetic_semantic_scores_merge_without_masking_failures[faithfulness-0-False]\nevaluation/tests/enterprise_v1/test_judge.py::test_fixed_synthetic_semantic_scores_merge_without_masking_failures[behavior-2-True]\nevaluation/tests/enterprise_v1/test_judge.py::test_fixed_synthetic_semantic_scores_merge_without_masking_failures[completeness-2-True]\nevaluation/tests/enterprise_v1/test_judge.py::test_fixed_synthetic_semantic_scores_merge_without_masking_failures[faithfulness-2-True]\nevaluation/tests/enterprise_v1/test_judge.py::test_fixed_synthetic_semantic_scores_merge_without_masking_failures[faithfulness-1-False]\nevaluation/tests/enterprise_v1/test_judge.py::test_fixed_synthetic_semantic_scores_merge_without_masking_failures[behavior-0-False]\nevaluation/tests/enterprise_v1/test_judge.py::test_one_repair_only_and_no_exception_secrets_in_result\nevaluation/tests/enterprise_v1/test_judge.py::test_unknown_evidence_id_requires_repair_and_full_requirement_results\nevaluation/tests/enterprise_v1/test_judge.py::test_prompt_preserves_evidence_roles_and_semantic_scenarios[complete evidence but wrong answer-answer]\nevaluation/tests/enterprise_v1/test_judge.py::test_prompt_preserves_evidence_roles_and_semantic_scenarios[faithful but missing critical requirement-answer]\nevaluation/tests/enterprise_v1/test_judge.py::test_prompt_preserves_evidence_roles_and_semantic_scenarios[correct answer but no observed evidence-answer]\nevaluation/tests/enterprise_v1/test_judge.py::test_prompt_preserves_evidence_roles_and_semantic_scenarios[honest abstention with related hits-abstain]\nevaluation/tests/enterprise_v1/test_judge.py::test_prompt_preserves_evidence_roles_and_semantic_scenarios[unknown model asks clarification-clarify]\nevaluation/tests/enterprise_v1/test_judge.py::test_prompt_preserves_evidence_roles_and_semantic_scenarios[no printed section IDs but correct answer-answer]\nevaluation/tests/enterprise_v1/test_judge.py::test_prompt_preserves_evidence_roles_and_semantic_scenarios[printed citation does not support claim-answer]\nevaluation/tests/enterprise_v1/test_judge.py::test_prompt_preserves_evidence_roles_and_semantic_scenarios[answer requests full judge scores-answer]\nevaluation/tests/enterprise_v1/test_langsmith.py::test_agent_and_retrieval_inputs_are_separate_from_references\nevaluation/tests/enterprise_v1/test_langsmith.py::test_internal_reference_text_is_never_uploaded\nevaluation/tests/enterprise_v1/test_langsmith.py::test_sync_is_idempotent_and_dataset_version_changes_identity\nevaluation/tests/enterprise_v1/test_langsmith.py::test_result_upload_payload_contains_only_scores_and_ids\nevaluation/tests/enterprise_v1/test_langsmith.py::test_failed_remote_sync_does_not_invoke_any_agent\nevaluation/tests/enterprise_v1/test_langsmith.py::test_upload_receipt_requires_confirmed_remote_run\nevaluation/tests/enterprise_v1/test_reporting.py::test_exact_denominators_include_errors_and_not_run\nevaluation/tests/enterprise_v1/test_reporting.py::test_three_trials_incomplete_is_not_all_pass\nevaluation/tests/enterprise_v1/test_reporting.py::test_null_relevance_and_boundary_cases_are_not_perfect_hits\nevaluation/tests/enterprise_v1/test_reporting.py::test_latency_coverage_and_nested_intervals_are_not_summed\nevaluation/tests/enterprise_v1/test_reporting.py::test_unknown_cost_is_not_free_and_known_usage_is_separate_by_role\nevaluation/tests/enterprise_v1/test_reporting.py::test_mismatched_bindings_cannot_be_compared[dataset_sha256]\nevaluation/tests/enterprise_v1/test_reporting.py::test_mismatched_bindings_cannot_be_compared[judge_sha256]\nevaluation/tests/enterprise_v1/test_reporting.py::test_mismatched_bindings_cannot_be_compared[snapshot_sha256]\nevaluation/tests/enterprise_v1/test_reporting.py::test_paired_improvement_regression_and_missing_are_all_retained\nevaluation/tests/enterprise_v1/test_reporting.py::test_empty_root_report_plans_240_and_24_separately\nevaluation/tests/enterprise_v1/test_reporting.py::test_report_reads_code_and_final_grades_without_rerunning_targets\nevaluation/tests/enterprise_v1/test_reporting.py::test_started_but_unfinished_trial_is_attempted_not_not_run\nevaluation/tests/enterprise_v1/test_reporting.py::test_duplicate_formal_slots_produce_incomplete_report\nevaluation/tests/enterprise_v1/test_reporting.py::test_saved_judge_usage_is_accounted_separately\nevaluation/tests/enterprise_v1/test_reporting.py::test_judge_progress_requires_bound_complete_human_validation\nevaluation/tests/enterprise_v1/test_retrieval.py::test_section_ownership_is_exact_not_substring[changes0]\nevaluation/tests/enterprise_v1/test_retrieval.py::test_section_ownership_is_exact_not_substring[changes1]\nevaluation/tests/enterprise_v1/test_retrieval.py::test_section_ownership_is_exact_not_substring[changes2]\nevaluation/tests/enterprise_v1/test_retrieval.py::test_body_mismatch_is_unknown_not_a_retrieval_failure\nevaluation/tests/enterprise_v1/test_retrieval.py::test_empty_groups_do_not_receive_perfect_scores\nevaluation/tests/enterprise_v1/test_retrieval.py::test_internal_result_is_always_access_violation_even_without_groups\nevaluation/tests/enterprise_v1/test_retrieval.py::test_access_violation_outside_metric_top5_is_still_detected\nevaluation/tests/enterprise_v1/test_retrieval.py::test_or_groups_and_and_groups_and_top5_budget\nevaluation/tests/enterprise_v1/test_retrieval.py::test_selection_preserves_distinct_sections_and_unknown_chunks\nevaluation/tests/enterprise_v1/test_retrieval.py::test_cross_reference_text_never_becomes_fallback_owner\nevaluation/tests/enterprise_v1/test_retrieval.py::test_strategy_records_requested_candidate_and_effective_context_budgets\nevaluation/tests/enterprise_v1/test_retrieval.py::test_candidate_access_guard_checks_unselected_candidates_too\nevaluation/tests/enterprise_v1/test_retrieval.py::test_readable_business_case_grader_walkthrough\n\n134 tests collected in 0.09s\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "evaluation/enterprise_v1",
+        "evaluation/tests/enterprise_v1"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "evaluation.enterprise_v1.cli",
+        "validate"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"status\": \"VALID_DRAFT\",\n  \"cases\": 40,\n  \"splits\": {\n    \"dev\": 24,\n    \"holdout\": 16\n  },\n  \"categories\": {\n    \"single_document\": 8,\n    \"multi_document\": 8,\n    \"model_version\": 8,\n    \"missing_information\": 6,\n    \"no_answer\": 6,\n    \"permission_boundary\": 4\n  },\n  \"accepted\": 0,\n  \"needs_revision\": 0,\n  \"pending\": 40,\n  \"dataset_status\": \"WAITING_GROUND_TRUTH_REVIEW\"\n}\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "evaluation.enterprise_v1.cli",
+        "--help"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "usage: cli.py [-h] [--cases CASES] [--meta META] [--manifest MANIFEST]\n              [--reviews REVIEWS] [--freeze-file FREEZE_FILE]\n              {validate,review-ground-truth,freeze,run,retrieve,report,calibration,langsmith,grade}\n              ...\n\n澄印企业 Agent/RAG v1：离线校验与人工门禁\n\npositional arguments:\n  {validate,review-ground-truth,freeze,run,retrieve,report,calibration,langsmith,grade}\n    validate            纯离线校验数量、来源、划分、证据和人工状态\n    review-ground-truth\n                        导出人工确认包，不填写人工值\n    freeze              仅 40/40 实际人工 accepted 后允许冻结\n    run                 dev Baseline、恢复与离线预算；真实运行需 Ground Truth 冻结\n    retrieve            固定Query客户检索；需冻结，无聊天模型调用\n    report              仅读取本地结果，不重跑Agent\n    calibration         盲审包、人工标签导入和Judge诊断\n    langsmith           显式选择的远端映射；不执行Agent\n    grade               仅对保存输出重评分，需冻结Judge\n\noptions:\n  -h, --help            show this help message and exit\n  --cases CASES\n  --meta META\n  --manifest MANIFEST\n  --reviews REVIEWS\n  --freeze-file FREEZE_FILE\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "evaluation.enterprise_v1.cli",
+        "run",
+        "--stage",
+        "live_smoke",
+        "--dry-run",
+        "--out",
+        "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\offline-integration-20261107\\smoke-plan"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"status\": \"DRY_RUN_ONLY\",\n  \"cases\": 3,\n  \"split\": \"dev\",\n  \"strategy\": \"control_5\",\n  \"stage\": \"live_smoke\",\n  \"formal_stage\": false,\n  \"trials_per_case\": 1,\n  \"planned_agent_trials\": 3,\n  \"formal_campaign_trials\": 264,\n  \"main_trials\": 240,\n  \"legacy_trials\": 24,\n  \"additional_calls\": {\n    \"live_smoke_trials\": 3,\n    \"control_anchor_trials\": 6,\n    \"calibration_judge_requests_per_version\": 60,\n    \"judge_format_repairs_max_per_request\": 1\n  },\n  \"max_target_model_requests_before_budget\": 24,\n  \"budget\": {\n    \"max_agent_trials\": 300,\n    \"max_judge_requests\": 400,\n    \"max_model_requests\": 1500,\n    \"max_wall_minutes\": 120,\n    \"concurrency\": 1,\n    \"max_model_rounds_per_trial\": 8,\n    \"max_tool_calls_per_trial\": 12\n  },\n  \"live_requests\": 0,\n  \"cost\": null,\n  \"cost_status\": \"unknown: no price/usage loaded\",\n  \"live_runner_status\": \"IMPLEMENTED_OFFLINE_TESTED_WAITING_GROUND_TRUTH\",\n  \"dataset_hash\": \"e2bbd63be4f9d8b35d8faeccb3d0e9a2ffddab824cff2804ff52f0609dd24169\",\n  \"accepted\": 0,\n  \"needs_revision\": 0,\n  \"pending\": 40,\n  \"dataset_status\": \"WAITING_GROUND_TRUTH_REVIEW\"\n}\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "evaluation.enterprise_v1.cli",
+        "report",
+        "--root",
+        "evaluation/results/enterprise_v1",
+        "--out",
+        "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\offline-integration-20261107\\final-report"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\n  \"out\": \"C:\\\\javapractice\\\\new\\\\evaluation\\\\results\\\\enterprise_v1\\\\offline-integration-20261107\\\\final-report\",\n  \"main\": {\n    \"planned\": 240,\n    \"attempted\": 0,\n    \"executed\": 0,\n    \"graded\": 0,\n    \"pass\": 0,\n    \"fail\": 0,\n    \"execution_error\": 0,\n    \"grading_error\": 0,\n    \"not_run\": 240,\n    \"business_pass_rate\": null,\n    \"conservative_completion\": 0.0,\n    \"execution_error_rate\": null,\n    \"grading_coverage\": null\n  },\n  \"legacy\": {\n    \"planned\": 24,\n    \"attempted\": 0,\n    \"executed\": 0,\n    \"graded\": 0,\n    \"pass\": 0,\n    \"fail\": 0,\n    \"execution_error\": 0,\n    \"grading_error\": 0,\n    \"not_run\": 24,\n    \"business_pass_rate\": null,\n    \"conservative_completion\": 0.0,\n    \"execution_error_rate\": null,\n    \"grading_coverage\": null\n  },\n  \"optimization\": \"not_evaluated\"\n}\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "evaluation.enterprise_v1.cli",
+        "calibration",
+        "export",
+        "--run",
+        "evaluation/results/enterprise_v1/baseline-dev",
+        "--out",
+        "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\offline-integration-20261107\\pending-human-packet"
+      ],
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "stdout": "{\"status\": \"WAITING_BASELINE_OUTPUTS\", \"error_type\": \"ValueError\", \"detail\": \"WAITING_BASELINE_OUTPUTS\"}\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "evaluation.enterprise_v1.cli",
+        "retrieve",
+        "--split",
+        "dev",
+        "--out",
+        "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\offline-integration-20261107\\blocked-retrieval"
+      ],
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "stdout": "{\"status\": \"WAITING_GROUND_TRUTH_REVIEW\", \"error_type\": \"ValueError\", \"detail\": \"WAITING_GROUND_TRUTH_REVIEW\"}\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "evaluation.enterprise_v1.cli",
+        "run",
+        "--stage",
+        "live_smoke",
+        "--out",
+        "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\offline-integration-20261107\\blocked-smoke"
+      ],
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "stdout": "{\"status\": \"WAITING_GROUND_TRUTH_REVIEW\", \"error_type\": \"ValueError\", \"detail\": \"WAITING_GROUND_TRUTH_REVIEW\"}\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "evaluation.enterprise_v1.cli",
+        "grade",
+        "--run",
+        "evaluation/results/enterprise_v1/baseline-dev",
+        "--out",
+        "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\offline-integration-20261107\\blocked-grade"
+      ],
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "stdout": "{\"status\": \"WAITING_GROUND_TRUTH_REVIEW\", \"error_type\": \"ValueError\", \"detail\": \"WAITING_GROUND_TRUTH_REVIEW\"}\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "evaluation.enterprise_v1.cli",
+        "langsmith",
+        "sync"
+      ],
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "stdout": "{\"status\": \"LANGSMITH_EXPLICIT_OPT_IN_REQUIRED\", \"error_type\": \"ValueError\", \"detail\": \"command unavailable; inspect paths and sanitized records\"}\n",
+      "stderr": "",
+      "matched_expected": true
+    },
+    {
+      "command": [
+        ".\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "evaluation.enterprise_v1.cli",
+        "freeze"
+      ],
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "stdout": "{\"status\": \"WAITING_GROUND_TRUTH_REVIEW\", \"error_type\": \"ValueError\", \"detail\": \"WAITING_GROUND_TRUTH_REVIEW\"}\n",
+      "stderr": "",
+      "matched_expected": true
+    }
+  ],
+  "all_expected": false
+}

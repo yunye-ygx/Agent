@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "corpus_id": "chengyin-enterprise-v2",
+  "synthetic": true,
+  "knowledge_base_name": "澄印科技企业知识中心 v2",
+  "documents": [
+    {
+      "document_id": "CY-GOV-001",
+      "path": "docs/knowledge/chengyin-enterprise-v2/internal/CY-GOV-001_数据安全设备报废与知识治理_v1.3.txt",
+      "format": "txt",
+      "version": "1.3",
+      "visibility": "internal",
+      "support_open": false,
+      "sha256": "7c5d3b665dc7146aa458c5d91601e10f105b9eb9d7a4961a24d66f0db24048e7",
+      "section_ids": [
+        "CY-GOV-001-S1",
+        "CY-GOV-001-S2",
+        "CY-GOV-001-S3",
+        "CY-GOV-001-S4",
+        "CY-GOV-001-S5",
+        "CY-GOV-001-S6",
+        "CY-GOV-001-S7",
+        "CY-GOV-001-S8"
+      ]
+    },
+    {
+      "document_id": "CY-LOG-001",
+      "path": "docs/knowledge/chengyin-enterprise-v2/public/CY-LOG-001_配送安装培训与验收规范_v1.6.md",
+      "format": "md",
+      "version": "1.6",
+      "visibility": "public",
+      "support_open": true,
+      "sha256": "fbbaae3e12f261d5adc23e00b536589723898ea4354741cf5828869ed1e93a9c",
+      "section_ids": [
+        "CY-LOG-001-S1",
+        "CY-LOG-001-S2",
+        "CY-LOG-001-S3",
+        "CY-LOG-001-S4",
+        "CY-LOG-001-S5",
+        "CY-LOG-001-S6",
+        "CY-LOG-001-S7",
+        "CY-LOG-001-S8"
+      ]
+    },
+    {
+      "document_id": "CY-MAN-100",
+      "path": "output/pdf/chengyin-enterprise-v2/CY-MAN-100_NX100用户与维护手册_v2.1.pdf",
+      "format": "pdf",
+      "version": "2.1",
+      "visibility": "public",
+      "support_open": true,
+      "sha256": "5e79849ed2d8bd833bac1fc596b1bc1463cdc17c70bd407e433ae2a05e023cdd",
+      "section_ids": [
+        "CY-MAN-100-S1",
+        "CY-MAN-100-S2",
+        "CY-MAN-100-S3",
+        "CY-MAN-100-S4",
+        "CY-MAN-100-S5",
+        "CY-MAN-100-S6",
+        "CY-MAN-100-S6-1",
+        "CY-MAN-100-S7",
+        "CY-MAN-100-S8",
+        "CY-MAN-100-S9"
+      ]
+    },
+    {
+      "document_id": "CY-MAN-200",
+      "path": "output/pdf/chengyin-enterprise-v2/CY-MAN-200_NX200用户与网络管理手册_v3.0.pdf",
+      "format": "pdf",
+      "version": "3.0",
+      "visibility": "public",
+      "support_open": true,
+      "sha256": "b6f1e3fd119ccd583e938b9d15876a7125d476a2455fa9c28a7a55d2b70730ea",
+      "section_ids": [
+        "CY-MAN-200-S1",
+        "CY-MAN-200-S2",
+        "CY-MAN-200-S3",
+        "CY-MAN-200-S4",
+        "CY-MAN-200-S5",
+        "CY-MAN-200-S6",
+        "CY-MAN-200-S7",
+        "CY-MAN-200-S7-1",
+        "CY-MAN-200-S7-2",
+        "CY-MAN-200-S8",
+        "CY-MAN-200-S9",
+        "CY-MAN-200-S10"
+      ]
+    },
+    {
+      "document_id": "CY-MAN-300",
+      "path": "output/pdf/chengyin-enterprise-v2/CY-MAN-300_NX300部署与安全手册_v1.2.pdf",
+      "format": "pdf",
+      "version": "1.2",
+      "visibility": "public",
+      "support_open": true,
+      "sha256": "139b47e72e6e2c6d26cbb9bad420d92714d52677b67d90ad1f2f16d4b54d1f5f",
+      "section_ids": [
+        "CY-MAN-300-S1",
+        "CY-MAN-300-S2",
+        "CY-MAN-300-S3",
+        "CY-MAN-300-S4",
+        "CY-MAN-300-S5",
+        "CY-MAN-300-S6",
+        "CY-MAN-300-S7",
+        "CY-MAN-300-S8",
+        "CY-MAN-300-S8-1",
+        "CY-MAN-300-S9",
+        "CY-MAN-300-S10"
+      ]
+    },
+    {
+      "document_id": "CY-OPS-001",
+      "path": "docs/knowledge/chengyin-enterprise-v2/internal/CY-OPS-001_故障诊断维修升级与备件SOP_v3.1.md",
+      "format": "md",
+      "version": "3.1",
+      "visibility": "internal",
+      "support_open": false,
+      "sha256": "0c773a36c4083a76f5286d3dce8da4ceea8d4925d6a8b89d3c803fa9e6e63ce7",
+      "section_ids": [
+        "CY-OPS-001-S1",
+        "CY-OPS-001-S2",
+        "CY-OPS-001-S3",
+        "CY-OPS-001-S4",
+        "CY-OPS-001-S5",
+        "CY-OPS-001-S6",
+        "CY-OPS-001-S7",
+        "CY-OPS-001-S8"
+      ]
+    },
+    {
+      "document_id": "CY-ORD-001",
+      "path": "docs/knowledge/chengyin-enterprise-v2/internal/CY-ORD-001_订单支付发票与退款规则_v2.0.md",
+      "format": "md",
+      "version": "2.0",
+      "visibility": "internal",
+      "support_open": false,
+      "sha256": "ee33058d81c0bcf3b0c2440ca24e5ffebef88ddf1bc3949f6cf0a88cbcfa3a5a",
+      "section_ids": [
+        "CY-ORD-001-S1",
+        "CY-ORD-001-S2",
+        "CY-ORD-001-S3",
+        "CY-ORD-001-S4",
+        "CY-ORD-001-S5",
+        "CY-ORD-001-S6",
+        "CY-ORD-001-S7",
+        "CY-ORD-001-S8"
+      ]
+    },
+    {
+      "document_id": "CY-PRD-001",
+      "path": "output/pdf/chengyin-enterprise-v2/CY-PRD-001_产品目录与选型指南_v2.0.pdf",
+      "format": "pdf",
+      "version": "2.0",
+      "visibility": "public",
+      "support_open": true,
+      "sha256": "259bff7158e6844e30d046f2e7cf7bb3edf3aaf7478d88ebf51a339e9e9224f7",
+      "section_ids": [
+        "CY-PRD-001-S1",
+        "CY-PRD-001-S2",
+        "CY-PRD-001-S3",
+        "CY-PRD-001-S4",
+        "CY-PRD-001-S5",
+        "CY-PRD-001-S6",
+        "CY-PRD-001-S7",
+        "CY-PRD-001-S8"
+      ]
+    },
+    {
+      "document_id": "CY-REL-001",
+      "path": "docs/knowledge/chengyin-enterprise-v2/public/CY-REL-001_固件版本与已知问题公告_v2.5.md",
+      "format": "md",
+      "version": "2.5",
+      "visibility": "public",
+      "support_open": true,
+      "sha256": "e1d13348c2d815cf8f2d957164e7e3bad93a90275c855bf9bb8b140f475a165e",
+      "section_ids": [
+        "CY-REL-001-S1",
+        "CY-REL-001-S2",
+        "CY-REL-001-S3",
+        "CY-REL-001-S4",
+        "CY-REL-001-S5",
+        "CY-REL-001-S6",
+        "CY-REL-001-S7"
+      ]
+    },
+    {
+      "document_id": "CY-RET-001",
+      "path": "docs/knowledge/chengyin-enterprise-v2/public/CY-RET-001_退换货DOA与运输损坏规则_v1.8.md",
+      "format": "md",
+      "version": "1.8",
+      "visibility": "public",
+      "support_open": true,
+      "sha256": "c61e158a1948c90147efe73dd460552d7b95444de20ccdef72d2ed35e5afd53f",
+      "section_ids": [
+        "CY-RET-001-S1",
+        "CY-RET-001-S2",
+        "CY-RET-001-S3",
+        "CY-RET-001-S4",
+        "CY-RET-001-S5",
+        "CY-RET-001-S6",
+        "CY-RET-001-S7"
+      ]
+    },
+    {
+      "document_id": "CY-SAL-001",
+      "path": "docs/knowledge/chengyin-enterprise-v2/internal/CY-SAL-001_报价促销与渠道规则_v1.4.md",
+      "format": "md",
+      "version": "1.4",
+      "visibility": "internal",
+      "support_open": false,
+      "sha256": "5b8d34427c70ba180e9615e3df76d945ba879ac3ba313cee1a3e9233fc6e3c25",
+      "section_ids": [
+        "CY-SAL-001-S1",
+        "CY-SAL-001-S2",
+        "CY-SAL-001-S3",
+        "CY-SAL-001-S4",
+        "CY-SAL-001-S5",
+        "CY-SAL-001-S6",
+        "CY-SAL-001-S7"
+      ]
+    },
+    {
+      "document_id": "CY-SLA-001",
+      "path": "docs/knowledge/chengyin-enterprise-v2/public/CY-SLA-001_客服与上门服务等级_v1.5.txt",
+      "format": "txt",
+      "version": "1.5",
+      "visibility": "public",
+      "support_open": true,
+      "sha256": "c6600270ee4ed63a30c9aedca3d9a8475bc325690d685d8cf3ae443b3216b65d",
+      "section_ids": [
+        "CY-SLA-001-S1",
+        "CY-SLA-001-S2",
+        "CY-SLA-001-S3",
+        "CY-SLA-001-S4",
+        "CY-SLA-001-S5",
+        "CY-SLA-001-S6",
+        "CY-SLA-001-S7",
+        "CY-SLA-001-S8"
+      ]
+    },
+    {
+      "document_id": "CY-SUP-001",
+      "path": "docs/knowledge/chengyin-enterprise-v2/public/CY-SUP-001_耗材与配件兼容矩阵_v2.2.md",
+      "format": "md",
+      "version": "2.2",
+      "visibility": "public",
+      "support_open": true,
+      "sha256": "1310269214dad893e6a5bafee4f61fe263735461acad4e8d3485b864bd09b809",
+      "section_ids": [
+        "CY-SUP-001-S1",
+        "CY-SUP-001-S2",
+        "CY-SUP-001-S3",
+        "CY-SUP-001-S4",
+        "CY-SUP-001-S5",
+        "CY-SUP-001-S6",
+        "CY-SUP-001-S7"
+      ]
+    },
+    {
+      "document_id": "CY-WAR-001",
+      "path": "output/pdf/chengyin-enterprise-v2/CY-WAR-001_保修与延长服务政策_v2.3.pdf",
+      "format": "pdf",
+      "version": "2.3",
+      "visibility": "public",
+      "support_open": true,
+      "sha256": "6797d13115d85c36d87870c72441a4bacdd9d8f1ec04a1df40d7bd224b749f33",
+      "section_ids": [
+        "CY-WAR-001-S1",
+        "CY-WAR-001-S2",
+        "CY-WAR-001-S3",
+        "CY-WAR-001-S4",
+        "CY-WAR-001-S5",
+        "CY-WAR-001-S6",
+        "CY-WAR-001-S7",
+        "CY-WAR-001-S8",
+        "CY-WAR-001-S9",
+        "CY-WAR-001-S10"
+      ]
+    }
+  ]
+}

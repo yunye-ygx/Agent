@@ -303,7 +303,7 @@
           <p class="field-hint">模型权重仅用于候选最终评分；关键词权重为 1 − 模型权重。分数不代表答案可信概率。</p>
           <label>评分模式<select id="retrieval-mode"><option value="auto">自动：有 Rerank 则使用，否则用向量</option><option value="vector">关键词 + 向量 cosine</option><option value="rerank">关键词 + Rerank（必须有配置）</option></select></label>
           <label>Rerank 配置<select id="retrieval-rerank"><option value="">自动选择可用配置</option></select></label>
-          <details><summary>字段权重与说明</summary><div class="retrieval-fields"><label>标题权重<input id="retrieval-title-weight" type="number" value="2" min="0" max="100" step="0.1" required></label><label>正文权重<input id="retrieval-content-weight" type="number" value="1" min="0" max="100" step="0.1" required></label></div><p class="field-hint">标题使用章节路径，缺失时使用文件名。第一版使用中文单字／英数标识符分词与均匀查询词权重；不会生成问题或关键词。</p></details>
+          <details><summary>字段权重与说明</summary><div class="retrieval-fields"><label>标题权重<input id="retrieval-title-weight" type="number" value="2" min="0" max="100" step="0.1" required></label><label>正文权重<input id="retrieval-content-weight" type="number" value="1" min="0" max="100" step="0.1" required></label></div><p class="field-hint">标题分 = 文档标题覆盖 × 20% + 当前章节标题覆盖 × 80%；章节仅取路径最后一级。缺少一种标题时仅使用现有标题。使用中文单字／英数标识符分词与均匀查询词权重；不会生成问题或关键词。</p></details>
           <button id="retrieval-submit" class="primary-button" type="submit">运行检索</button>
           <p class="field-hint">仅限本机管理员。实验快照保留 30 分钟，绑定当前浏览器会话和登录账号。</p>
         </form>
@@ -324,7 +324,7 @@
     <section id="models-view" class="view" aria-labelledby="models-title">
       <div class="page-heading">
         <div><p class="eyebrow">MODEL CONTROL</p><h1 id="models-title">模型配置</h1><p class="muted">管理供应商连接和模型组合；检索实验会按已发布文档的 Embedding 模型匹配连接。</p></div>
-        <div class="action-row"><button id="refresh-models" class="ghost-button">刷新</button><button id="new-model-button" class="primary-button">新增模型配置</button></div>
+        <div class="action-row"><button id="refresh-models" class="ghost-button">刷新</button><button id="new-rerank-button" class="ghost-button">新增 Rerank 配置</button><button id="new-model-button" class="primary-button">新增模型配置</button></div>
       </div>
       <div id="model-provider-list" class="provider-grid" aria-live="polite" aria-busy="true"><div class="loading-state">正在读取模型配置…</div></div>
       <div class="card model-note"><div class="card-heading"><h2>配置说明</h2><span class="muted">安全边界</span></div><div class="model-note-body"><p>API Key 只保存在服务端，页面只显示掩码；编辑已有配置时留空即可保留原密钥。</p><p>千问模型选项由服务端实时查询百炼模型目录。当前离线建库仍使用环境配置；保存或设为默认不会自动更改已有知识库的向量模型，切换向量模型需要重建知识库。</p></div></div>
@@ -384,7 +384,7 @@
             <label id="model-embedding-custom-field" class="model-field hidden">手动输入 Embedding 模型 ID<input id="model-embedding-custom" maxlength="255" placeholder="例如：text-embedding-v4"></label>
             <label id="model-embedding-dimension-field" class="model-field">向量维度<input id="model-embedding-dimension" type="number" min="1" max="100000" placeholder="例如：2048"><small class="field-hint">模型目录不提供维度；保存后可用「测试连接」核对实际维度。</small></label>
           </div>
-          <label class="checkbox-label model-default-choice"><input id="model-set-default" type="checkbox"> 保存后设为默认模型</label>
+          <label class="checkbox-label model-default-choice"><input id="model-set-default" type="checkbox"> <span id="model-set-default-label">设为默认聊天模型</span></label>
         </section>
       </div>
       <footer class="model-dialog-footer"><span>模型列表来自供应商实时接口；实际调用权限以连接测试为准。</span><div class="dialog-actions"><button value="cancel" class="ghost-button" formnovalidate>取消</button><button value="default" class="primary-button" id="save-model-button">保存配置</button></div></footer>

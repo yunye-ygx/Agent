@@ -1,0 +1,98 @@
+{
+  "status": [
+    "IMPLEMENTED_OFFLINE_TESTED_TASKS_3_TO_6",
+    "WAITING_GROUND_TRUTH_REVIEW"
+  ],
+  "implementation": {
+    "snapshot_budget_recovery": true,
+    "customer_retrieval_adapter": true,
+    "real_agent_adapter": true,
+    "hard_grader": true,
+    "structured_judge": true,
+    "judge_calibrated": false
+  },
+  "tests": {
+    "enterprise_v1": {
+      "passed": 93,
+      "failed": 0
+    },
+    "all_evaluation": {
+      "passed": 150,
+      "failed": 0,
+      "warnings": 1
+    },
+    "final_cli_recheck": {
+      "passed": 9,
+      "failed": 0
+    }
+  },
+  "dataset": {
+    "cases": 40,
+    "dev": 24,
+    "holdout": 16,
+    "accepted": 0,
+    "frozen": false,
+    "unchanged_since_task_1_2": true
+  },
+  "formal_trials": {
+    "planned": 264,
+    "attempted": 0,
+    "executed": 0,
+    "graded": 0,
+    "pass": 0,
+    "fail": 0,
+    "execution_error": 0,
+    "grading_error": 0,
+    "not_run": 264,
+    "business_pass_rate": null
+  },
+  "real_calls": {
+    "model": 0,
+    "judge": 0,
+    "embedding": 0,
+    "db": 0,
+    "es": 0,
+    "fixed_query_retrieval": 0,
+    "smoke": 0,
+    "diagnostic": 0,
+    "retry": 0,
+    "anchor": 0
+  },
+  "human_answer_labels": {
+    "count": 0,
+    "calibration": 0,
+    "validation": 0,
+    "status": "NOT_PREPARED_BEFORE_REAL_BASELINE"
+  },
+  "tokens": null,
+  "cost": null,
+  "cost_status": "no live requests or provider usage collected; no price table loaded",
+  "langsmith": {
+    "status": "not_attempted",
+    "default_tracing_disabled_in_eval_context": true
+  },
+  "strategy_effectiveness": "not_evaluated",
+  "code_sha256": {
+    "__init__.py": "98c089d7b44d3f4015afe582c93ae772ae18cefe6b01b159b6139a43e806f6e5",
+    "agent.py": "95b23aae58109a6e282be5eaa61f44a3aa725764bf86eb7d226ac35e1a64167e",
+    "cli.py": "9ffdafca1e634ebc256d520b34bd7b8e5a9d85340748e4fefca5d897e1911a5b",
+    "contracts.py": "b4bac9fae83b3b001a1ea1f378e4a9e9ef12f900090e5e80caaa8aec5f68e3cb",
+    "judge.py": "96354314080c0aa559a5f90c8ab7b4555b212d2b94fea8659c99a3c34de8a8a7",
+    "prepare_dataset.py": "44a4d34747ab653c26fe375a57e4e80855ec8d8479878a6516ad0182a7f6e2ed",
+    "retrieval.py": "969d6da08ee928e8470b7ec78fc57e7dbdc4aaeb506eced343fdb0a56b0671f6",
+    "snapshot.py": "1a6c970375dd81433eebca7cfdf718baea7070f6d06fce8c8f89806184374dfe"
+  },
+  "judge_prompt_sha256": "ada99162d1f5b7c713c2c0d2660f782f7903dc267567e9e19be032be5f44cb4f",
+  "dataset_sha256": {
+    "cases.jsonl": "e2bbd63be4f9d8b35d8faeccb3d0e9a2ffddab824cff2804ff52f0609dd24169",
+    "meta.json": "bd8a75441c15143ce18bf216bf870da6e89bc1e7a4a4fbb1d57c9581a91ba5b9"
+  },
+  "limitations": [
+    "Real adapters are offline-tested, not live-verified.",
+    "No real publication snapshot captured yet.",
+    "Embedding usage, ES raw pool and internal HTTP retries are not exposed by existing service; null/unknown retained.",
+    "Budget events are conservative reservations before requests, not billing receipts.",
+    "Task 7 smoke/fixed-query CLI orchestration, Task 8 calibration, Task 9 paired runs, Task 10 reports and Task 11 optional remote sync remain."
+  ],
+  "next_human_action": "Confirm the 40 draft Ground Truth standards using the existing blank review template; no model-signed decisions."
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "USER_CONFIRMED_ARCHIVED",
+  "scope": "The current 40-case Ground Truth packet referenced immediately before the user confirmation",
+  "user_statement": "我确认没问题",
+  "case_count": 40,
+  "cases_sha256": "e2bbd63be4f9d8b35d8faeccb3d0e9a2ffddab824cff2804ff52f0609dd24169",
+  "meta_sha256": "bd8a75441c15143ce18bf216bf870da6e89bc1e7a4a4fbb1d57c9581a91ba5b9",
+  "manifest_sha256": "06d5a881a3e1c27180834f2c7cc587cbc00132de6b40802bbc4a87c11712ca99",
+  "review_packet_sha256": "49f781197ebe66b810f7af574e7507655542ba6dc93aaac974c02a7869d3202b",
+  "recorded_at": "2026-11-07T07:35:42+00:00",
+  "recorded_at_kind": "assistant receipt-record time, not an asserted per-case review timestamp",
+  "reviewer_id": "本对话用户",
+  "reviewed_at": "2026-11-07T07:35:42+00:00",
+  "per_case_review_details_received": false,
+  "note": "One actual human confirmation applies to all 40 cases in this exact packet. Rows archive its scope; they do not assert 40 separate reviews. No answer labels were provided.",
+  "reviewed_at_kind": "User explicitly authorized use of confirmation receipt time for whole-packet approval",
+  "metadata_authorization": "审核者记“本对话用户”；时间采用本次确认的接收记录时间，并注明是整包确认",
+  "review_mode": "whole_packet_confirmation",
+  "initial_receipt_sha256": "cbd6673fb3c322b1468c760eaf109faf5155c298037c4fef527ba2cc270b20d6"
+}

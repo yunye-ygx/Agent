@@ -1,0 +1,86 @@
+{
+  "status": [
+    "IMPLEMENTED_OFFLINE_INTEGRATION",
+    "WAITING_GROUND_TRUTH_REVIEW",
+    "WAITING_BASELINE_OUTPUTS"
+  ],
+  "scope_completed_offline": [
+    "Task 7 fixed-query and three-probe smoke commands, stage isolation, snapshot drift and resume",
+    "Task 8 blind 20-output selection, 12/8 separation, labels/import/hash gates, frozen Judge guard, repeat/confusion analysis and saved-output rescore",
+    "Task 10 core aggregation/stability/pairing/latency/usage/cost and source paths; no target replay",
+    "Task 11 public-only two-view mapping, stable IDs, explicit dev-only remote opt-in and confirmed score upload interfaces"
+  ],
+  "still_pending": [
+    "40 actual user Ground Truth reviews and Dataset freeze",
+    "Task 7 real retrieval, live_smoke and Baseline",
+    "20 real natural answers, actual 12/8 human labels, real repeat Judge calls, calibration and independent validation",
+    "Task 9 Candidate/anchor/holdout/legacy orchestration and strategy freeze; not implemented in this batch",
+    "Final per-strategy/split/scenario latency/cost presentation and real final conclusions after paired-run integration",
+    "Actual LangSmith connection/sync/upload; holdout remote view remains closed"
+  ],
+  "tests": {
+    "enterprise": {
+      "passed": 134,
+      "failed": 0
+    },
+    "all_evaluation": {
+      "passed": 191,
+      "failed": 0,
+      "warnings": 1
+    },
+    "first_full_collection_attempt": "failed: duplicate test_reporting module name; preserved; fixed by enterprise test package marker"
+  },
+  "formal_trials": {
+    "planned": 264,
+    "attempted": 0,
+    "executed": 0,
+    "graded": 0,
+    "pass": 0,
+    "fail": 0,
+    "execution_error": 0,
+    "grading_error": 0,
+    "not_run": 264,
+    "business_pass_rate": null
+  },
+  "real_requests": {
+    "agent": 0,
+    "fixed_query_retrieval": 0,
+    "embedding": 0,
+    "judge": 0,
+    "db": 0,
+    "es": 0,
+    "smoke": 0,
+    "diagnostic": 0,
+    "retry": 0,
+    "langsmith": 0
+  },
+  "human": {
+    "ground_truth_accepted": 0,
+    "ground_truth_pending": 40,
+    "answer_labels": 0,
+    "judge_calibrated": false
+  },
+  "cost": null,
+  "tokens": null,
+  "strategy_effectiveness": "not_evaluated",
+  "dataset_unchanged": true,
+  "dataset_sha256": {
+    "cases.jsonl": "e2bbd63be4f9d8b35d8faeccb3d0e9a2ffddab824cff2804ff52f0609dd24169",
+    "meta.json": "bd8a75441c15143ce18bf216bf870da6e89bc1e7a4a4fbb1d57c9581a91ba5b9"
+  },
+  "code_sha256": {
+    "__init__.py": "98c089d7b44d3f4015afe582c93ae772ae18cefe6b01b159b6139a43e806f6e5",
+    "agent.py": "81c9cc9ec09617d511f6e20aca628a237aa160cfec2b45684a8fee7ee5c408ca",
+    "calibration.py": "3afa39825839a7505f2cd24254a7818e55d0426a78b80b5d30ff789387a5f33b",
+    "cli.py": "b374abdf3dbd4ab14df629504ae6992312d35f6a02e4da685ff3fe50d15ef8be",
+    "contracts.py": "b4bac9fae83b3b001a1ea1f378e4a9e9ef12f900090e5e80caaa8aec5f68e3cb",
+    "judge.py": "96354314080c0aa559a5f90c8ab7b4555b212d2b94fea8659c99a3c34de8a8a7",
+    "langsmith.py": "764a5341fba175343347c550a63cde5fbe40b1a7ab86b6152e4670c3eb6062cb",
+    "prepare_dataset.py": "44a4d34747ab653c26fe375a57e4e80855ec8d8479878a6516ad0182a7f6e2ed",
+    "reporting.py": "46b3636dbfdce2ab5eaa670126832a7035304dae9755fa377e284206e057f07e",
+    "retrieval.py": "f13711b154eba3e95dbfa37091ae672f0b5756fd95292bcfa1b3eb3434f98bc6",
+    "snapshot.py": "518af45bc455d096b46ed5808f514ac6b7cbf527ee044148bd07a2b49e4a0bb1"
+  },
+  "next_human_action": "Review the unchanged 40-case Ground Truth packet and fill the blank actual human review file.",
+  "report_path": "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\offline-integration-20261107\\final-report\\report.md"
+}

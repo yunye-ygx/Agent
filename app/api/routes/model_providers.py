@@ -36,7 +36,7 @@ router = APIRouter(
 
 PROVIDER_CATALOGS: dict[str, ModelProviderCatalogResponse] = {
     "rerank": ModelProviderCatalogResponse(
-        provider_key="rerank", display_name="Rerank（/rerank 协议）", base_url="",
+        provider_key="rerank", display_name="Rerank（/rerank 协议）", base_url="https://api.siliconflow.cn/v1",
         chat_models=[], embedding_models=[], capabilities=["Rerank"],
     ),
     "qwen": ModelProviderCatalogResponse(
@@ -167,7 +167,7 @@ async def get_default_model_configuration(
     session: AsyncSession = Depends(get_mysql_session),
 ) -> ModelConfigurationResponse:
     items = await repository.list_model_configurations(session)
-    item = next((configuration for configuration in items if configuration.is_default), None)
+    item = next((configuration for configuration in items if configuration.is_default and configuration.provider_key != "rerank"), None)
     if item is None:
         raise HTTPException(status_code=404, detail="尚未设置默认模型配置")
     return _serialize_configuration(item)
@@ -221,6 +221,8 @@ async def update_model_configuration(
     item = await repository.get_model_configuration(session, configuration_id)
     if item is None:
         raise HTTPException(status_code=404, detail="模型配置不存在")
+    if (item.provider_key == "rerank") != (payload.provider_key == "rerank"):
+        raise HTTPException(status_code=422, detail="不能更改模型配置的用途，请新增配置")
     catalog = _catalog(payload.provider_key)
     await repository.update_model_configuration(
         session,

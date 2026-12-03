@@ -1,0 +1,10 @@
+{
+  "status": "PREFLIGHT_BLOCKED",
+  "error": {
+    "type": "ValueError",
+    "message": "execution unavailable; inspect sanitized evidence"
+  },
+  "model_requests": 0,
+  "embedding_requests": 0,
+  "retry_performed": false
+}

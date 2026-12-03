@@ -1,0 +1,1 @@
+{"event_id": "2fa3e9ae-99ca-494a-b7a6-1ad9dbe2d696", "limits": {"max_agent_trials": 300, "max_judge_requests": 400, "max_model_requests": 1500, "max_wall_minutes": 120, "concurrency": 1, "max_model_rounds_per_trial": 8, "max_tool_calls_per_trial": 12}}

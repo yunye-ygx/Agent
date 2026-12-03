@@ -20,3 +20,7 @@ data-gym-cache/
 
 # pytest JUnit 报告：按需生成，不入版本库
 docs/a1-test-results.xml
+
+# 运行产物：PDF 渲染输出与本地调试脚本、日志，不入版本库
+output/
+tmp/

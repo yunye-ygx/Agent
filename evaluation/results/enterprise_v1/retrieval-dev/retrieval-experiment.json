@@ -1,0 +1,36 @@
+{
+  "case_ids": [
+    "CYEV1-SINGLE-001",
+    "CYEV1-SINGLE-002",
+    "CYEV1-SINGLE-003",
+    "CYEV1-SINGLE-004",
+    "CYEV1-SINGLE-005",
+    "CYEV1-MULTI-001",
+    "CYEV1-MULTI-002",
+    "CYEV1-MULTI-003",
+    "CYEV1-MULTI-004",
+    "CYEV1-MULTI-005",
+    "CYEV1-VERSION-001",
+    "CYEV1-VERSION-002",
+    "CYEV1-VERSION-003",
+    "CYEV1-VERSION-004",
+    "CYEV1-VERSION-005",
+    "CYEV1-MISSING-001",
+    "CYEV1-MISSING-002",
+    "CYEV1-MISSING-003",
+    "CYEV1-MISSING-004",
+    "CYEV1-NONE-001",
+    "CYEV1-NONE-002",
+    "CYEV1-NONE-003",
+    "CYEV1-ACCESS-001",
+    "CYEV1-ACCESS-002"
+  ],
+  "strategy": {
+    "strategy_id": "control_5",
+    "candidate_k": 5,
+    "context_cap": 5
+  },
+  "diagnostic_k": 10,
+  "snapshot_sha256": "2c240e07746fa6a259208e2ffd9611473a433deb1bb9b69d0ecb89d6f9d671c1",
+  "synthetic": false
+}

@@ -1,0 +1,152 @@
+{
+  "created_at": "2026-11-04T17:36:57+08:00",
+  "source_kind": "ingestion_stop_report",
+  "status": "STOPPED",
+  "corpus_id": "chengyin-enterprise-v2",
+  "stop_condition": {
+    "design_reference": "docs/superpowers/specs/2026-11-04-chengyin-enterprise-knowledge-v2-design.md 第 15 节：PDF 解析依赖不可用且无法证明建库结果完整",
+    "plan_reference": "docs/superpowers/plans/2026-11-04-chengyin-enterprise-knowledge-v2.md 执行规则 11 与 Task 8 Step 7",
+    "summary": "首个 PDF 文档的 PARSE 任务卡在 RUNNING，MinerU 子进程树无法结束，14 份文档的建库无法完成。"
+  },
+  "evidence": {
+    "timeline": [
+      "17:20:36 启动建库驱动脚本 tmp/run_ingestion.py（内存内随机口令创建 kbv2_runner / kbv2_customer 账号）",
+      "17:20:39 创建知识库「澄印科技企业知识中心 v2」，上传第 1 份文档 CY-PRD-001（7 页 PDF）",
+      "17:21:02 MinerU fast_api 子进程启动（--host 127.0.0.1 --port 58403）",
+      "17:22:31 MinerU multiprocessing worker 启动",
+      "17:26 至 17:35 多次只读探测：documents=1，generation RUNNING，task PARSE RUNNING，attempts=1/4，chunks=0，published_at=None",
+      "17:33 MinerU 主进程 CPU 403.06s；25 秒后仍为 403.09s（无进展）",
+      "17:35 判定停止条件成立，停止建库驱动进程，未删除任何知识库或数据"
+    ],
+    "processes_observed": [
+      {
+        "pid": 76472,
+        "command": "python -m mineru.cli.fast_api --host 127.0.0.1 --port 58403",
+        "cpu_seconds_first_sample": 403.0625,
+        "cpu_seconds_second_sample_after_25s": 403.09375,
+        "observation": "CPU 不再增长，作为 CLI 的孙进程长期持有 stdout/stderr 管道"
+      },
+      {
+        "pid": 79636,
+        "command": "multiprocessing.spawn spawn_main(parent_pid=76472)",
+        "cpu_seconds": 11.9375,
+        "observation": "采样间隔内无增长"
+      },
+      {
+        "pid": 16736,
+        "command": "C:\\javapractice\\new\\.venv\\Scripts\\python.exe -m mineru.cli.fast_api",
+        "cpu_seconds": 0,
+        "observation": "venv 包装进程"
+      }
+    ],
+    "root_cause_analysis": {
+      "observation": "MinerUParser.parse_pdf 使用 subprocess.run(..., timeout=120, capture_output=True) 调用 mineru CLI；该 CLI 会拉起常驻的 fast_api 服务。超时后 subprocess.run 只 kill 直接子进程，孙进程仍持有管道，communicate() 永久阻塞，因此任务既不失败也不结束。",
+      "config": {
+        "MINERU_COMMAND": "mineru",
+        "MINERU_TIMEOUT_SECONDS": "120",
+        "MINERU_BACKEND": "pipeline",
+        "MINERU_METHOD": "auto"
+      },
+      "classification": "environment/ingestion dependency hang, not a corpus defect",
+      "application_code_modified": false
+    },
+    "database_snapshot": {
+      "knowledge_bases": [
+        {
+          "name": "e2e-retrieval-20261022",
+          "id": "abc96704-dca9-4f13-97be-2d7ccabe328d",
+          "status": "ACTIVE",
+          "created_at": "2026-10-22 07:38:28",
+          "document_count": 2
+        },
+        {
+          "name": "售后开放资料",
+          "id": "beb441df-ccc2-4e24-9555-9a2265526d80",
+          "status": "ACTIVE",
+          "created_at": "2026-10-26 10:37:21",
+          "document_count": 6
+        },
+        {
+          "name": "澄印科技企业知识中心 v2",
+          "id": "1027a32b-43d6-4b1e-b4cf-51d2cb0df86a",
+          "status": "ACTIVE",
+          "created_at": "2026-11-04 09:20:39",
+          "document_count": 1
+        }
+      ],
+      "corpus_knowledge_base": "澄印科技企业知识中心 v2",
+      "documents": [
+        {
+          "document_id": "1369768d-a1a5-4573-bc3b-66742ccb81f2",
+          "filename": "CY-PRD-001_产品目录与选型指南_v2.0.pdf",
+          "status": "ACTIVE",
+          "page_count": 7,
+          "support_open": false,
+          "current_run_id": "1317f66a-68a1-4380-896c-741bef327e5b",
+          "active_run_id": null,
+          "building_generation_id": "1317f66a-68a1-4380-896c-741bef327e5b",
+          "generations": [
+            {
+              "generation_id": "1317f66a-68a1-4380-896c-741bef327e5b",
+              "status": "RUNNING",
+              "expected_task_count": 1,
+              "completed_task_count": 0,
+              "failed_task_count": 0,
+              "canceled_task_count": 0,
+              "chunk_count": 0,
+              "published_at": null,
+              "created_at": "2026-11-04 09:20:39",
+              "finished_at": null,
+              "tasks": [
+                {
+                  "task_no": 1,
+                  "kind": "PARSE",
+                  "status": "RUNNING",
+                  "attempts": "1/4",
+                  "retry_count": 0,
+                  "chunk_count": 0,
+                  "core_page_start": 0,
+                  "core_page_end": 7,
+                  "dispatch_seq": 1,
+                  "last_error_message": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "old_knowledge_bases_unchanged": [
+      {
+        "name": "e2e-retrieval-20261022",
+        "id": "abc96704-dca9-4f13-97be-2d7ccabe328d",
+        "status": "ACTIVE",
+        "created_at": "2026-10-22 07:38:28",
+        "document_count": 2
+      },
+      {
+        "name": "售后开放资料",
+        "id": "beb441df-ccc2-4e24-9555-9a2265526d80",
+        "status": "ACTIVE",
+        "created_at": "2026-10-26 10:37:21",
+        "document_count": 6
+      }
+    ]
+  },
+  "actions_taken": [
+    "保留已生成的全部语料、PDF、manifest、报告与测试",
+    "未删除、未覆盖、未改名任何知识库或文档",
+    "未取消任何 Generation（避免掩盖卡死现场）",
+    "未修改 .env、数据库结构、Git 历史或应用代码",
+    "停止建库驱动进程与后台作业，保留数据库卡死记录作为证据"
+  ],
+  "not_verified": [
+    "14/14 文档上传与 14/14 Generation 发布",
+    "10 份 public support_open=true / 4 份 internal=false 的真实 API 状态",
+    "真实 Chunk 数与 min/mean/max token",
+    "12/12 Smoke Case 证据进入 Top-5",
+    "客户检索不返回 internal 文档",
+    "MySQL/ES 侧的真实文档与 Chunk 计数"
+  ],
+  "next_step_for_human": "修复或替换 PDF 解析依赖（MinerU CLI 常驻服务导致超时阻塞），或改用可证明完整的 PDF 解析方案后重跑 Task 8。重跑前不要删除已有知识库；如需清空本次半成品，应由人工决定。"
+}

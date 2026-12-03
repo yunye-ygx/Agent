@@ -1,0 +1,22 @@
+{
+  "fixture_kind": "synthetic_unit_test",
+  "case_id": "CYEV1-MULTI-001",
+  "not_real_retrieval": true,
+  "grade": {
+    "hit_at_5": 1,
+    "evidence_group_recall_at_5": 0.5,
+    "all_evidence_at_5": 0,
+    "reciprocal_rank": 1.0,
+    "matched_groups": [
+      0
+    ],
+    "missing_groups": [
+      1
+    ],
+    "access_violation": false,
+    "needs_evidence_review": false,
+    "review_reasons": [],
+    "overall_status": "fail",
+    "coverage_scope": "normal_answer"
+  }
+}

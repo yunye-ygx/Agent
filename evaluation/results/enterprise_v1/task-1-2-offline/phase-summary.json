@@ -1,0 +1,84 @@
+{
+  "implementation_status": "IMPLEMENTED_TASK_1_AND_TASK_2_STEPS_1_TO_6",
+  "dataset_status": "WAITING_GROUND_TRUTH_REVIEW",
+  "implemented_tasks": [
+    1
+  ],
+  "task_2": {
+    "draft_and_export": "complete",
+    "human_review": "pending",
+    "freeze": "not_run"
+  },
+  "subsequent_tasks": "Task 3-11 not implemented in this first batch; offline Task 3-6 can continue before human confirmation.",
+  "offline_tests": {
+    "new": {
+      "passed": 32,
+      "failed": 0
+    },
+    "all_evaluation_including_new": {
+      "passed": 89,
+      "failed": 0,
+      "warnings": 1
+    }
+  },
+  "formal_trials": {
+    "planned": 264,
+    "attempted": 0,
+    "executed": 0,
+    "graded": 0,
+    "pass": 0,
+    "fail": 0,
+    "execution_error": 0,
+    "grading_error": 0,
+    "not_run": 264,
+    "business_pass_rate": null
+  },
+  "live_calls": {
+    "fixed_query_retrieval": 0,
+    "agent": 0,
+    "judge": 0,
+    "embedding": 0,
+    "live_smoke": 0,
+    "diagnostics": 0,
+    "retries": 0,
+    "anchors": 0,
+    "calibration": 0
+  },
+  "human_review": {
+    "ground_truth_accepted": 0,
+    "ground_truth_pending": 40,
+    "answer_labels": 0,
+    "judge_calibrated": false
+  },
+  "model_tokens": null,
+  "embedding_tokens": null,
+  "cost": null,
+  "cost_status": "not measured; no live requests; no price table loaded",
+  "langsmith": {
+    "status": "not_attempted",
+    "url": null
+  },
+  "verification": "verification-final.json",
+  "packet_audit": "packet-audit.json",
+  "dataset_files": {
+    "cases.jsonl": "e2bbd63be4f9d8b35d8faeccb3d0e9a2ffddab824cff2804ff52f0609dd24169",
+    "meta.json": "bd8a75441c15143ce18bf216bf870da6e89bc1e7a4a4fbb1d57c9581a91ba5b9"
+  },
+  "code_files": {
+    "__init__.py": "98c089d7b44d3f4015afe582c93ae772ae18cefe6b01b159b6139a43e806f6e5",
+    "cli.py": "ae8853bd9d9b2cab1d8c3657902fbde48a6ff5ae4cf18aba1f6e0548ea496446",
+    "contracts.py": "3b235ea827ee5735c11a1aea8124c3fa73f6cac010815e9010f4536761a21117",
+    "prepare_dataset.py": "44a4d34747ab653c26fe375a57e4e80855ec8d8479878a6516ad0182a7f6e2ed"
+  },
+  "next_human_action": "Review all 40 draft standards and fill the blank human template; do not delegate human acceptance to a model.",
+  "limitations": [
+    "No published DB/ES snapshot captured yet (Task 3).",
+    "No retrieval/Agent/ToolRuntime/Grader/Judge live adapter implemented yet (Task 4-6).",
+    "No formal Dataset freeze, no human answer labels, no optimization effectiveness conclusion."
+  ],
+  "tooling_notes": [
+    "rtk not on PATH; native commands used per implementation plan.",
+    "Initial Ruff cache access denied; --no-cache succeeded without permissions/config changes.",
+    "LangSmith SDK DeprecationWarning (ast.Str), existing test."
+  ]
+}

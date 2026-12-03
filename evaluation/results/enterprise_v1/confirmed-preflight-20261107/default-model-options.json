@@ -1,0 +1,19 @@
+{
+  "status": "DEFAULT_SELECTION_REQUIRED",
+  "defaults": [
+    {
+      "id": "632db68e-34a6-41ae-9ca5-a4c9fc43ae2e",
+      "display_name": "rag",
+      "provider_key": "qwen",
+      "chat_model": "qwen3.7-flash-2026-07-15"
+    },
+    {
+      "id": "f8d33373-a8a5-49d5-aa8b-2a16c47f14bf",
+      "display_name": "硅基流动 BGE Rerank",
+      "provider_key": "rerank",
+      "chat_model": "BAAI/bge-reranker-v2-m3"
+    }
+  ],
+  "credentials_selected": false,
+  "database_writes": 0
+}

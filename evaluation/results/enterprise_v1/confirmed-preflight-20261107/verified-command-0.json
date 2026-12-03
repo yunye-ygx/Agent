@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "validate"
+  ],
+  "exit_code": 0,
+  "output": {
+    "status": "VALID_FROZEN",
+    "cases": 40,
+    "splits": {
+      "dev": 24,
+      "holdout": 16
+    },
+    "categories": {
+      "single_document": 8,
+      "multi_document": 8,
+      "model_version": 8,
+      "missing_information": 6,
+      "no_answer": 6,
+      "permission_boundary": 4
+    },
+    "accepted": 40,
+    "needs_revision": 0,
+    "pending": 0,
+    "dataset_status": "FROZEN"
+  }
+}

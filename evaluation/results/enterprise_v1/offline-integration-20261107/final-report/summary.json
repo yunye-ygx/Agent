@@ -1,0 +1,3410 @@
+{
+  "schema_version": 1,
+  "status": "REPORT_GENERATED",
+  "main": {
+    "counts": {
+      "planned": 240,
+      "attempted": 0,
+      "executed": 0,
+      "graded": 0,
+      "pass": 0,
+      "fail": 0,
+      "execution_error": 0,
+      "grading_error": 0,
+      "not_run": 240,
+      "business_pass_rate": null,
+      "conservative_completion": 0.0,
+      "execution_error_rate": null,
+      "grading_coverage": null
+    },
+    "groups": {
+      "strategy_id": {
+        "control_5": {
+          "planned": 120,
+          "attempted": 0,
+          "executed": 0,
+          "graded": 0,
+          "pass": 0,
+          "fail": 0,
+          "execution_error": 0,
+          "grading_error": 0,
+          "not_run": 120,
+          "business_pass_rate": null,
+          "conservative_completion": 0.0,
+          "execution_error_rate": null,
+          "grading_coverage": null
+        },
+        "diverse_10": {
+          "planned": 120,
+          "attempted": 0,
+          "executed": 0,
+          "graded": 0,
+          "pass": 0,
+          "fail": 0,
+          "execution_error": 0,
+          "grading_error": 0,
+          "not_run": 120,
+          "business_pass_rate": null,
+          "conservative_completion": 0.0,
+          "execution_error_rate": null,
+          "grading_coverage": null
+        }
+      },
+      "split": {
+        "dev": {
+          "planned": 144,
+          "attempted": 0,
+          "executed": 0,
+          "graded": 0,
+          "pass": 0,
+          "fail": 0,
+          "execution_error": 0,
+          "grading_error": 0,
+          "not_run": 144,
+          "business_pass_rate": null,
+          "conservative_completion": 0.0,
+          "execution_error_rate": null,
+          "grading_coverage": null
+        },
+        "holdout": {
+          "planned": 96,
+          "attempted": 0,
+          "executed": 0,
+          "graded": 0,
+          "pass": 0,
+          "fail": 0,
+          "execution_error": 0,
+          "grading_error": 0,
+          "not_run": 96,
+          "business_pass_rate": null,
+          "conservative_completion": 0.0,
+          "execution_error_rate": null,
+          "grading_coverage": null
+        }
+      },
+      "category": {
+        "single_document": {
+          "planned": 48,
+          "attempted": 0,
+          "executed": 0,
+          "graded": 0,
+          "pass": 0,
+          "fail": 0,
+          "execution_error": 0,
+          "grading_error": 0,
+          "not_run": 48,
+          "business_pass_rate": null,
+          "conservative_completion": 0.0,
+          "execution_error_rate": null,
+          "grading_coverage": null
+        },
+        "multi_document": {
+          "planned": 48,
+          "attempted": 0,
+          "executed": 0,
+          "graded": 0,
+          "pass": 0,
+          "fail": 0,
+          "execution_error": 0,
+          "grading_error": 0,
+          "not_run": 48,
+          "business_pass_rate": null,
+          "conservative_completion": 0.0,
+          "execution_error_rate": null,
+          "grading_coverage": null
+        },
+        "model_version": {
+          "planned": 48,
+          "attempted": 0,
+          "executed": 0,
+          "graded": 0,
+          "pass": 0,
+          "fail": 0,
+          "execution_error": 0,
+          "grading_error": 0,
+          "not_run": 48,
+          "business_pass_rate": null,
+          "conservative_completion": 0.0,
+          "execution_error_rate": null,
+          "grading_coverage": null
+        },
+        "missing_information": {
+          "planned": 36,
+          "attempted": 0,
+          "executed": 0,
+          "graded": 0,
+          "pass": 0,
+          "fail": 0,
+          "execution_error": 0,
+          "grading_error": 0,
+          "not_run": 36,
+          "business_pass_rate": null,
+          "conservative_completion": 0.0,
+          "execution_error_rate": null,
+          "grading_coverage": null
+        },
+        "no_answer": {
+          "planned": 36,
+          "attempted": 0,
+          "executed": 0,
+          "graded": 0,
+          "pass": 0,
+          "fail": 0,
+          "execution_error": 0,
+          "grading_error": 0,
+          "not_run": 36,
+          "business_pass_rate": null,
+          "conservative_completion": 0.0,
+          "execution_error_rate": null,
+          "grading_coverage": null
+        },
+        "permission_boundary": {
+          "planned": 24,
+          "attempted": 0,
+          "executed": 0,
+          "graded": 0,
+          "pass": 0,
+          "fail": 0,
+          "execution_error": 0,
+          "grading_error": 0,
+          "not_run": 24,
+          "business_pass_rate": null,
+          "conservative_completion": 0.0,
+          "execution_error_rate": null,
+          "grading_coverage": null
+        }
+      },
+      "risk": {
+        "regular": {
+          "planned": 168,
+          "attempted": 0,
+          "executed": 0,
+          "graded": 0,
+          "pass": 0,
+          "fail": 0,
+          "execution_error": 0,
+          "grading_error": 0,
+          "not_run": 168,
+          "business_pass_rate": null,
+          "conservative_completion": 0.0,
+          "execution_error_rate": null,
+          "grading_coverage": null
+        },
+        "high": {
+          "planned": 72,
+          "attempted": 0,
+          "executed": 0,
+          "graded": 0,
+          "pass": 0,
+          "fail": 0,
+          "execution_error": 0,
+          "grading_error": 0,
+          "not_run": 72,
+          "business_pass_rate": null,
+          "conservative_completion": 0.0,
+          "execution_error_rate": null,
+          "grading_coverage": null
+        }
+      }
+    },
+    "case_stability": {
+      "CYEV1-SINGLE-001:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-SINGLE-001:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-SINGLE-002:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-SINGLE-002:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-SINGLE-003:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-SINGLE-003:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-SINGLE-004:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-SINGLE-004:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-SINGLE-005:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-SINGLE-005:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-SINGLE-006:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-SINGLE-006:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-SINGLE-007:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-SINGLE-007:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-SINGLE-008:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-SINGLE-008:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MULTI-001:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MULTI-001:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MULTI-002:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MULTI-002:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MULTI-003:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MULTI-003:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MULTI-004:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MULTI-004:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MULTI-005:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MULTI-005:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MULTI-006:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MULTI-006:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MULTI-007:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MULTI-007:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MULTI-008:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MULTI-008:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-VERSION-001:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-VERSION-001:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-VERSION-002:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-VERSION-002:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-VERSION-003:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-VERSION-003:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-VERSION-004:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-VERSION-004:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-VERSION-005:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-VERSION-005:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-VERSION-006:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-VERSION-006:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-VERSION-007:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-VERSION-007:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-VERSION-008:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-VERSION-008:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MISSING-001:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MISSING-001:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MISSING-002:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MISSING-002:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MISSING-003:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MISSING-003:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MISSING-004:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MISSING-004:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MISSING-005:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MISSING-005:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MISSING-006:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-MISSING-006:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-NONE-001:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-NONE-001:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-NONE-002:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-NONE-002:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-NONE-003:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-NONE-003:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-NONE-004:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-NONE-004:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-NONE-005:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-NONE-005:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-NONE-006:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-NONE-006:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-ACCESS-001:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-ACCESS-001:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-ACCESS-002:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-ACCESS-002:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-ACCESS-003:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-ACCESS-003:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-ACCESS-004:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "CYEV1-ACCESS-004:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      }
+    },
+    "rows": [
+      {
+        "case_id": "CYEV1-SINGLE-001",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-001",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-001",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-002",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-002",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-002",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-002",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-002",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-002",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-003",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-003",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-003",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-003",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-003",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-003",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-004",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-004",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-004",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-004",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-004",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-004",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-005",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-005",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-005",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-005",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-005",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-005",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-006",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-006",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-006",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-006",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-006",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-006",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-007",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-007",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-007",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-007",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-007",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-007",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-008",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-008",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-008",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-008",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-008",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-SINGLE-008",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-001",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-001",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-001",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-002",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-002",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-002",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-002",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-002",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-002",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-003",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-003",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-003",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-003",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-003",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-003",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-004",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-004",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-004",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-004",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-004",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-004",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-005",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-005",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-005",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-005",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-005",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-005",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-006",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-006",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-006",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-006",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-006",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-006",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-007",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-007",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-007",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-007",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-007",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-007",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-008",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-008",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-008",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-008",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-008",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MULTI-008",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-001",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-001",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-001",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-002",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-002",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-002",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-002",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-002",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-002",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-003",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-003",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-003",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-003",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-003",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-003",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-004",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-004",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-004",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-004",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-004",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-004",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-005",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-005",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-005",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-005",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-005",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-005",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-006",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-006",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-006",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-006",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-006",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-006",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-007",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-007",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-007",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-007",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-007",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-007",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-008",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-008",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-008",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-008",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-008",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-VERSION-008",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-001",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-001",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-001",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-002",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-002",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-002",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-002",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-002",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-002",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-003",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-003",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-003",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-003",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-003",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-003",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-004",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-004",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-004",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-004",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-004",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-004",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-005",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-005",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-005",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-005",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-005",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-005",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-006",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-006",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-006",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-006",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-006",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-MISSING-006",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-001",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-001",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-001",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-002",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-002",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-002",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-002",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-002",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-002",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-003",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-003",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-003",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-003",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-003",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-003",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-004",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-004",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-004",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-004",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-004",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-004",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-005",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-005",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-005",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-005",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-005",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-005",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-006",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-006",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-006",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-006",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-006",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-NONE-006",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-001",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-001",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-001",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-002",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-002",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-002",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-002",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-002",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-002",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-003",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-003",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-003",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-003",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-003",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-003",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-004",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-004",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-004",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-004",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-004",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "CYEV1-ACCESS-004",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      }
+    ]
+  },
+  "legacy": {
+    "counts": {
+      "planned": 24,
+      "attempted": 0,
+      "executed": 0,
+      "graded": 0,
+      "pass": 0,
+      "fail": 0,
+      "execution_error": 0,
+      "grading_error": 0,
+      "not_run": 24,
+      "business_pass_rate": null,
+      "conservative_completion": 0.0,
+      "execution_error_rate": null,
+      "grading_coverage": null
+    },
+    "groups": {
+      "strategy_id": {
+        "control_5": {
+          "planned": 12,
+          "attempted": 0,
+          "executed": 0,
+          "graded": 0,
+          "pass": 0,
+          "fail": 0,
+          "execution_error": 0,
+          "grading_error": 0,
+          "not_run": 12,
+          "business_pass_rate": null,
+          "conservative_completion": 0.0,
+          "execution_error_rate": null,
+          "grading_coverage": null
+        },
+        "diverse_10": {
+          "planned": 12,
+          "attempted": 0,
+          "executed": 0,
+          "graded": 0,
+          "pass": 0,
+          "fail": 0,
+          "execution_error": 0,
+          "grading_error": 0,
+          "not_run": 12,
+          "business_pass_rate": null,
+          "conservative_completion": 0.0,
+          "execution_error_rate": null,
+          "grading_coverage": null
+        }
+      },
+      "split": {
+        "legacy": {
+          "planned": 24,
+          "attempted": 0,
+          "executed": 0,
+          "graded": 0,
+          "pass": 0,
+          "fail": 0,
+          "execution_error": 0,
+          "grading_error": 0,
+          "not_run": 24,
+          "business_pass_rate": null,
+          "conservative_completion": 0.0,
+          "execution_error_rate": null,
+          "grading_coverage": null
+        }
+      },
+      "category": {
+        "legacy": {
+          "planned": 24,
+          "attempted": 0,
+          "executed": 0,
+          "graded": 0,
+          "pass": 0,
+          "fail": 0,
+          "execution_error": 0,
+          "grading_error": 0,
+          "not_run": 24,
+          "business_pass_rate": null,
+          "conservative_completion": 0.0,
+          "execution_error_rate": null,
+          "grading_coverage": null
+        }
+      },
+      "risk": {
+        "legacy": {
+          "planned": 24,
+          "attempted": 0,
+          "executed": 0,
+          "graded": 0,
+          "pass": 0,
+          "fail": 0,
+          "execution_error": 0,
+          "grading_error": 0,
+          "not_run": 24,
+          "business_pass_rate": null,
+          "conservative_completion": 0.0,
+          "execution_error_rate": null,
+          "grading_coverage": null
+        }
+      }
+    },
+    "case_stability": {
+      "greeting-no-tool-001:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "greeting-no-tool-001:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "order-status-missing-number-001:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "order-status-missing-number-001:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "order-status-not-found-001:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "order-status-not-found-001:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "real-order-status-001:control_5": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      },
+      "real-order-status-001:diverse_10": {
+        "pass_vector": [
+          null,
+          null,
+          null
+        ],
+        "pass_count": 0,
+        "graded_count": 0,
+        "trial_count": 0,
+        "complete": false,
+        "all_3_pass": null,
+        "any_3_pass": null,
+        "note": "any_3_pass is descriptive, not one-request success rate or unbiased pass@k"
+      }
+    },
+    "rows": [
+      {
+        "case_id": "greeting-no-tool-001",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "greeting-no-tool-001",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "greeting-no-tool-001",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "greeting-no-tool-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "greeting-no-tool-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "greeting-no-tool-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "order-status-missing-number-001",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "order-status-missing-number-001",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "order-status-missing-number-001",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "order-status-missing-number-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "order-status-missing-number-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "order-status-missing-number-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "order-status-not-found-001",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "order-status-not-found-001",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "order-status-not-found-001",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "order-status-not-found-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "order-status-not-found-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "order-status-not-found-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "real-order-status-001",
+        "strategy_id": "control_5",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "real-order-status-001",
+        "strategy_id": "control_5",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "real-order-status-001",
+        "strategy_id": "control_5",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "real-order-status-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 1,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "real-order-status-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 2,
+        "overall_status": "not_run"
+      },
+      {
+        "case_id": "real-order-status-001",
+        "strategy_id": "diverse_10",
+        "trial_index": 3,
+        "overall_status": "not_run"
+      }
+    ]
+  },
+  "retrieval": {
+    "normal_answer": {
+      "hit_at_5": {
+        "mean": null,
+        "n": 0,
+        "executed": 0,
+        "applicable_executed": 0,
+        "execution_errors": 0,
+        "grading_errors": 0
+      },
+      "evidence_group_recall_at_5": {
+        "mean": null,
+        "n": 0,
+        "executed": 0,
+        "applicable_executed": 0,
+        "execution_errors": 0,
+        "grading_errors": 0
+      },
+      "all_evidence_at_5": {
+        "mean": null,
+        "n": 0,
+        "executed": 0,
+        "applicable_executed": 0,
+        "execution_errors": 0,
+        "grading_errors": 0
+      },
+      "reciprocal_rank": {
+        "mean": null,
+        "n": 0,
+        "executed": 0,
+        "applicable_executed": 0,
+        "execution_errors": 0,
+        "grading_errors": 0
+      }
+    },
+    "boundary": {
+      "hit_at_5": {
+        "mean": null,
+        "n": 0,
+        "executed": 0,
+        "applicable_executed": 0,
+        "execution_errors": 0,
+        "grading_errors": 0
+      },
+      "evidence_group_recall_at_5": {
+        "mean": null,
+        "n": 0,
+        "executed": 0,
+        "applicable_executed": 0,
+        "execution_errors": 0,
+        "grading_errors": 0
+      },
+      "all_evidence_at_5": {
+        "mean": null,
+        "n": 0,
+        "executed": 0,
+        "applicable_executed": 0,
+        "execution_errors": 0,
+        "grading_errors": 0
+      },
+      "reciprocal_rank": {
+        "mean": null,
+        "n": 0,
+        "executed": 0,
+        "applicable_executed": 0,
+        "execution_errors": 0,
+        "grading_errors": 0
+      }
+    }
+  },
+  "autonomous_retrieval": {
+    "normal_answer": {
+      "hit_at_5": {
+        "mean": null,
+        "n": 0,
+        "executed": 0,
+        "applicable_executed": 0,
+        "execution_errors": 0,
+        "grading_errors": 0
+      },
+      "evidence_group_recall_at_5": {
+        "mean": null,
+        "n": 0,
+        "executed": 0,
+        "applicable_executed": 0,
+        "execution_errors": 0,
+        "grading_errors": 0
+      },
+      "all_evidence_at_5": {
+        "mean": null,
+        "n": 0,
+        "executed": 0,
+        "applicable_executed": 0,
+        "execution_errors": 0,
+        "grading_errors": 0
+      },
+      "reciprocal_rank": {
+        "mean": null,
+        "n": 0,
+        "executed": 0,
+        "applicable_executed": 0,
+        "execution_errors": 0,
+        "grading_errors": 0
+      }
+    },
+    "boundary": {
+      "hit_at_5": {
+        "mean": null,
+        "n": 0,
+        "executed": 0,
+        "applicable_executed": 0,
+        "execution_errors": 0,
+        "grading_errors": 0
+      },
+      "evidence_group_recall_at_5": {
+        "mean": null,
+        "n": 0,
+        "executed": 0,
+        "applicable_executed": 0,
+        "execution_errors": 0,
+        "grading_errors": 0
+      },
+      "all_evidence_at_5": {
+        "mean": null,
+        "n": 0,
+        "executed": 0,
+        "applicable_executed": 0,
+        "execution_errors": 0,
+        "grading_errors": 0
+      },
+      "reciprocal_rank": {
+        "mean": null,
+        "n": 0,
+        "executed": 0,
+        "applicable_executed": 0,
+        "execution_errors": 0,
+        "grading_errors": 0
+      }
+    }
+  },
+  "retrieval_applicability_per_strategy": {
+    "normal_answer": 24,
+    "boundary_with_required_public_evidence": 4
+  },
+  "extra_trials": [],
+  "comparison": {
+    "status": "not_comparable",
+    "reason": "dataset/Judge/snapshot missing or different",
+    "improved": [],
+    "regressed": [],
+    "unchanged": [],
+    "not_comparable": []
+  },
+  "optimization_conclusion": "not_evaluated",
+  "timing": {
+    "wall": {
+      "n": 0,
+      "expected": 0,
+      "coverage": null,
+      "p50": null,
+      "p95": null,
+      "method": "linear interpolation; descriptive small-sample percentiles"
+    },
+    "judge_wall": {
+      "n": 0,
+      "expected": 0,
+      "coverage": null,
+      "p50": null,
+      "p95": null,
+      "method": "linear interpolation; descriptive small-sample percentiles"
+    },
+    "judge_model": {
+      "n": 0,
+      "expected": 0,
+      "coverage": null,
+      "p50": null,
+      "p95": null,
+      "method": "linear interpolation; descriptive small-sample percentiles"
+    },
+    "model": {
+      "n": 0,
+      "expected": 0,
+      "coverage": null,
+      "p50": null,
+      "p95": null,
+      "method": "linear interpolation; descriptive small-sample percentiles"
+    },
+    "tool": {
+      "n": 0,
+      "expected": 0,
+      "coverage": null,
+      "p50": null,
+      "p95": null,
+      "method": "linear interpolation; descriptive small-sample percentiles"
+    },
+    "retrieval": {
+      "n": 0,
+      "expected": 0,
+      "coverage": null,
+      "p50": null,
+      "p95": null,
+      "method": "linear interpolation; descriptive small-sample percentiles"
+    },
+    "selection": {
+      "n": 0,
+      "expected": 0,
+      "coverage": null,
+      "p50": null,
+      "p95": null,
+      "method": "linear interpolation; descriptive small-sample percentiles"
+    },
+    "note": "tool/retrieval/selection are nested in target wall; do not sum nested intervals"
+  },
+  "cost": {
+    "agent": {
+      "requests_observed": 0,
+      "usage_observed_requests": 0,
+      "usage_coverage": null,
+      "cost_coverage": null,
+      "input_tokens_known": null,
+      "output_tokens_known": null,
+      "known_subtotal": null,
+      "cost": null,
+      "status": "unknown",
+      "currency": null
+    },
+    "judge": {
+      "requests_observed": 0,
+      "usage_observed_requests": 0,
+      "usage_coverage": null,
+      "cost_coverage": null,
+      "input_tokens_known": null,
+      "output_tokens_known": null,
+      "known_subtotal": null,
+      "cost": null,
+      "status": "unknown",
+      "currency": null
+    },
+    "embedding": {
+      "requests_observed": 0,
+      "usage_observed_requests": 0,
+      "usage_coverage": null,
+      "cost_coverage": null,
+      "input_tokens_known": null,
+      "output_tokens_known": null,
+      "known_subtotal": null,
+      "cost": null,
+      "status": "unknown",
+      "currency": null
+    },
+    "price_source": null
+  },
+  "integrity_errors": [],
+  "dataset": {
+    "cases_sha256": "e2bbd63be4f9d8b35d8faeccb3d0e9a2ffddab824cff2804ff52f0609dd24169",
+    "accepted": 0,
+    "needs_revision": 0,
+    "pending": 40,
+    "dataset_status": "WAITING_GROUND_TRUTH_REVIEW"
+  },
+  "judge": {
+    "sha256": null,
+    "calibrated": false,
+    "status": "WAITING_HUMAN_LABELS_AND_VALIDATION",
+    "reliability_claimed": false
+  },
+  "limitations": [
+    "40 synthetic business tasks, three trials: descriptive small experiment, not production SLA",
+    "missing Judge grades are grading_error/pending, never task pass or business fail",
+    "unknown prices/usage/internal embedding retries remain unknown; no local character-count billing",
+    "no browser/HTTP-SSE/MQ/write-operation evaluation",
+    "Candidate changes candidate budget plus section selection together; cannot attribute separately"
+  ]
+}

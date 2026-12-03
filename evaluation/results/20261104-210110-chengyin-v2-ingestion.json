@@ -1,0 +1,1858 @@
+{
+  "created_at": "2026-11-04T21:01:03+08:00",
+  "source_kind": "real_api_audit",
+  "corpus_id": "chengyin-enterprise-v2",
+  "spec_path": "docs/knowledge/chengyin-enterprise-v2/corpus-spec.json",
+  "manifest_path": "docs/knowledge/chengyin-enterprise-v2/manifest.json",
+  "knowledge_base": {
+    "id": "1027a32b-43d6-4b1e-b4cf-51d2cb0df86a",
+    "name": "澄印科技企业知识中心 v2",
+    "document_count": 14
+  },
+  "api_document_to_corpus": {
+    "f1a73fc8-b41f-49d6-8a43-422a63f6aea4": "CY-GOV-001",
+    "81b8b178-8ffc-4ad4-918f-1fde66cde201": "CY-LOG-001",
+    "08db3362-edeb-495f-a504-bd0461a0209e": "CY-MAN-100",
+    "71ccda8b-b123-4880-a8eb-e8ad8f03ed64": "CY-MAN-200",
+    "c72b0daa-243b-4de9-b923-810d9c4f0699": "CY-MAN-300",
+    "7e2fffbb-ee66-496a-913a-0659d8c55b2f": "CY-OPS-001",
+    "4eec9da9-2be7-4baa-8407-6e466a36d533": "CY-ORD-001",
+    "1369768d-a1a5-4573-bc3b-66742ccb81f2": "CY-PRD-001",
+    "04a0da1e-9275-4c95-badb-32c89fc03dd3": "CY-REL-001",
+    "c9faff76-ead0-462f-b852-d017464ac1ca": "CY-RET-001",
+    "30c0906f-34b7-49a0-8944-5db67b503c03": "CY-SAL-001",
+    "efb71961-90d1-4ae5-ab1c-e82b83350600": "CY-SLA-001",
+    "70612f3e-0896-4408-8702-f3bba716ebb8": "CY-SUP-001",
+    "401556ee-3098-4709-9e91-73b52a4251b0": "CY-WAR-001"
+  },
+  "chunk_limit": 500,
+  "documents": [
+    {
+      "document_id": "CY-GOV-001",
+      "api_document_id": "f1a73fc8-b41f-49d6-8a43-422a63f6aea4",
+      "filename": "CY-GOV-001_数据安全设备报废与知识治理_v1.3.txt",
+      "version": "1.3",
+      "visibility": "internal",
+      "manifest_sha256": "7c5d3b665dc7146aa458c5d91601e10f105b9eb9d7a4961a24d66f0db24048e7",
+      "api_sha256": "7c5d3b665dc7146aa458c5d91601e10f105b9eb9d7a4961a24d66f0db24048e7",
+      "hash_match": true,
+      "generation_id": "8b61d539-5b13-418b-a00b-cccaed70dcef",
+      "generation_status": "success",
+      "published_at": "2026-11-04T12:56:48",
+      "published": true,
+      "support_open": false,
+      "support_flag_expected": false,
+      "chunk_count": 11,
+      "chunk_token_total": 2343,
+      "min_tokens": 108,
+      "mean_tokens": 213.0,
+      "max_tokens": 360,
+      "empty_chunks": 0,
+      "over_limit_chunks": 0,
+      "pdf_pages": null,
+      "download_error": null
+    },
+    {
+      "document_id": "CY-LOG-001",
+      "api_document_id": "81b8b178-8ffc-4ad4-918f-1fde66cde201",
+      "filename": "CY-LOG-001_配送安装培训与验收规范_v1.6.md",
+      "version": "1.6",
+      "visibility": "public",
+      "manifest_sha256": "fbbaae3e12f261d5adc23e00b536589723898ea4354741cf5828869ed1e93a9c",
+      "api_sha256": "fbbaae3e12f261d5adc23e00b536589723898ea4354741cf5828869ed1e93a9c",
+      "hash_match": true,
+      "generation_id": "ad7372f6-a535-4e75-8776-fcf5c210d9ba",
+      "generation_status": "success",
+      "published_at": "2026-11-04T12:53:41",
+      "published": true,
+      "support_open": true,
+      "support_flag_expected": true,
+      "chunk_count": 20,
+      "chunk_token_total": 4437,
+      "min_tokens": 51,
+      "mean_tokens": 221.85,
+      "max_tokens": 405,
+      "empty_chunks": 0,
+      "over_limit_chunks": 0,
+      "pdf_pages": null,
+      "download_error": null
+    },
+    {
+      "document_id": "CY-MAN-100",
+      "api_document_id": "08db3362-edeb-495f-a504-bd0461a0209e",
+      "filename": "CY-MAN-100_NX100用户与维护手册_v2.1.pdf",
+      "version": "2.1",
+      "visibility": "public",
+      "manifest_sha256": "5e79849ed2d8bd833bac1fc596b1bc1463cdc17c70bd407e433ae2a05e023cdd",
+      "api_sha256": "5e79849ed2d8bd833bac1fc596b1bc1463cdc17c70bd407e433ae2a05e023cdd",
+      "hash_match": true,
+      "generation_id": "affd1241-a648-4952-9dde-0564d1338ce9",
+      "generation_status": "success",
+      "published_at": "2026-11-04T12:48:13",
+      "published": true,
+      "support_open": true,
+      "support_flag_expected": true,
+      "chunk_count": 32,
+      "chunk_token_total": 7320,
+      "min_tokens": 16,
+      "mean_tokens": 228.75,
+      "max_tokens": 476,
+      "empty_chunks": 0,
+      "over_limit_chunks": 0,
+      "pdf_pages": 7,
+      "download_error": null
+    },
+    {
+      "document_id": "CY-MAN-200",
+      "api_document_id": "71ccda8b-b123-4880-a8eb-e8ad8f03ed64",
+      "filename": "CY-MAN-200_NX200用户与网络管理手册_v3.0.pdf",
+      "version": "3.0",
+      "visibility": "public",
+      "manifest_sha256": "b6f1e3fd119ccd583e938b9d15876a7125d476a2455fa9c28a7a55d2b70730ea",
+      "api_sha256": "b6f1e3fd119ccd583e938b9d15876a7125d476a2455fa9c28a7a55d2b70730ea",
+      "hash_match": true,
+      "generation_id": "f8fcfe34-7de2-469c-b603-cdace5b67f11",
+      "generation_status": "success",
+      "published_at": "2026-11-04T12:50:39",
+      "published": true,
+      "support_open": true,
+      "support_flag_expected": true,
+      "chunk_count": 30,
+      "chunk_token_total": 7136,
+      "min_tokens": 24,
+      "mean_tokens": 237.87,
+      "max_tokens": 474,
+      "empty_chunks": 0,
+      "over_limit_chunks": 0,
+      "pdf_pages": 8,
+      "download_error": null
+    },
+    {
+      "document_id": "CY-MAN-300",
+      "api_document_id": "c72b0daa-243b-4de9-b923-810d9c4f0699",
+      "filename": "CY-MAN-300_NX300部署与安全手册_v1.2.pdf",
+      "version": "1.2",
+      "visibility": "public",
+      "manifest_sha256": "139b47e72e6e2c6d26cbb9bad420d92714d52677b67d90ad1f2f16d4b54d1f5f",
+      "api_sha256": "139b47e72e6e2c6d26cbb9bad420d92714d52677b67d90ad1f2f16d4b54d1f5f",
+      "hash_match": true,
+      "generation_id": "0600b23c-d4fc-4017-bc89-a616974dd104",
+      "generation_status": "success",
+      "published_at": "2026-11-04T12:53:06",
+      "published": true,
+      "support_open": true,
+      "support_flag_expected": true,
+      "chunk_count": 34,
+      "chunk_token_total": 7363,
+      "min_tokens": 18,
+      "mean_tokens": 216.56,
+      "max_tokens": 464,
+      "empty_chunks": 0,
+      "over_limit_chunks": 0,
+      "pdf_pages": 8,
+      "download_error": null
+    },
+    {
+      "document_id": "CY-OPS-001",
+      "api_document_id": "7e2fffbb-ee66-496a-913a-0659d8c55b2f",
+      "filename": "CY-OPS-001_故障诊断维修升级与备件SOP_v3.1.md",
+      "version": "3.1",
+      "visibility": "internal",
+      "manifest_sha256": "0c773a36c4083a76f5286d3dce8da4ceea8d4925d6a8b89d3c803fa9e6e63ce7",
+      "api_sha256": "0c773a36c4083a76f5286d3dce8da4ceea8d4925d6a8b89d3c803fa9e6e63ce7",
+      "hash_match": true,
+      "generation_id": "2f4e6220-a429-44a9-82cc-df01383207a7",
+      "generation_status": "success",
+      "published_at": "2026-11-04T12:56:23",
+      "published": true,
+      "support_open": false,
+      "support_flag_expected": false,
+      "chunk_count": 19,
+      "chunk_token_total": 4214,
+      "min_tokens": 51,
+      "mean_tokens": 221.79,
+      "max_tokens": 443,
+      "empty_chunks": 0,
+      "over_limit_chunks": 0,
+      "pdf_pages": null,
+      "download_error": null
+    },
+    {
+      "document_id": "CY-ORD-001",
+      "api_document_id": "4eec9da9-2be7-4baa-8407-6e466a36d533",
+      "filename": "CY-ORD-001_订单支付发票与退款规则_v2.0.md",
+      "version": "2.0",
+      "visibility": "internal",
+      "manifest_sha256": "ee33058d81c0bcf3b0c2440ca24e5ffebef88ddf1bc3949f6cf0a88cbcfa3a5a",
+      "api_sha256": "ee33058d81c0bcf3b0c2440ca24e5ffebef88ddf1bc3949f6cf0a88cbcfa3a5a",
+      "hash_match": true,
+      "generation_id": "9c4dbfe1-399a-43f4-990e-3e7ad1d7d1e0",
+      "generation_status": "success",
+      "published_at": "2026-11-04T12:53:31",
+      "published": true,
+      "support_open": false,
+      "support_flag_expected": false,
+      "chunk_count": 16,
+      "chunk_token_total": 3262,
+      "min_tokens": 45,
+      "mean_tokens": 203.88,
+      "max_tokens": 416,
+      "empty_chunks": 0,
+      "over_limit_chunks": 0,
+      "pdf_pages": null,
+      "download_error": null
+    },
+    {
+      "document_id": "CY-PRD-001",
+      "api_document_id": "1369768d-a1a5-4573-bc3b-66742ccb81f2",
+      "filename": "CY-PRD-001_产品目录与选型指南_v2.0.pdf",
+      "version": "2.0",
+      "visibility": "public",
+      "manifest_sha256": "259bff7158e6844e30d046f2e7cf7bb3edf3aaf7478d88ebf51a339e9e9224f7",
+      "api_sha256": "259bff7158e6844e30d046f2e7cf7bb3edf3aaf7478d88ebf51a339e9e9224f7",
+      "hash_match": true,
+      "generation_id": "5a29ff1a-0b1a-48f3-90db-6f1698719a0e",
+      "generation_status": "success",
+      "published_at": "2026-11-04T12:45:42",
+      "published": true,
+      "support_open": true,
+      "support_flag_expected": true,
+      "chunk_count": 32,
+      "chunk_token_total": 7760,
+      "min_tokens": 15,
+      "mean_tokens": 242.5,
+      "max_tokens": 455,
+      "empty_chunks": 0,
+      "over_limit_chunks": 0,
+      "pdf_pages": 7,
+      "download_error": null
+    },
+    {
+      "document_id": "CY-REL-001",
+      "api_document_id": "04a0da1e-9275-4c95-badb-32c89fc03dd3",
+      "filename": "CY-REL-001_固件版本与已知问题公告_v2.5.md",
+      "version": "2.5",
+      "visibility": "public",
+      "manifest_sha256": "e1d13348c2d815cf8f2d957164e7e3bad93a90275c855bf9bb8b140f475a165e",
+      "api_sha256": "e1d13348c2d815cf8f2d957164e7e3bad93a90275c855bf9bb8b140f475a165e",
+      "hash_match": true,
+      "generation_id": "be340d69-465e-4440-9ea7-c9edd021969c",
+      "generation_status": "success",
+      "published_at": "2026-11-04T12:56:43",
+      "published": true,
+      "support_open": true,
+      "support_flag_expected": true,
+      "chunk_count": 18,
+      "chunk_token_total": 3483,
+      "min_tokens": 38,
+      "mean_tokens": 193.5,
+      "max_tokens": 415,
+      "empty_chunks": 0,
+      "over_limit_chunks": 0,
+      "pdf_pages": null,
+      "download_error": null
+    },
+    {
+      "document_id": "CY-RET-001",
+      "api_document_id": "c9faff76-ead0-462f-b852-d017464ac1ca",
+      "filename": "CY-RET-001_退换货DOA与运输损坏规则_v1.8.md",
+      "version": "1.8",
+      "visibility": "public",
+      "manifest_sha256": "c61e158a1948c90147efe73dd460552d7b95444de20ccdef72d2ed35e5afd53f",
+      "api_sha256": "c61e158a1948c90147efe73dd460552d7b95444de20ccdef72d2ed35e5afd53f",
+      "hash_match": true,
+      "generation_id": "4a732db8-85e1-492d-bb0d-09eece2b19f0",
+      "generation_status": "success",
+      "published_at": "2026-11-04T12:56:17",
+      "published": true,
+      "support_open": true,
+      "support_flag_expected": true,
+      "chunk_count": 23,
+      "chunk_token_total": 5472,
+      "min_tokens": 51,
+      "mean_tokens": 237.91,
+      "max_tokens": 474,
+      "empty_chunks": 0,
+      "over_limit_chunks": 0,
+      "pdf_pages": null,
+      "download_error": null
+    },
+    {
+      "document_id": "CY-SAL-001",
+      "api_document_id": "30c0906f-34b7-49a0-8944-5db67b503c03",
+      "filename": "CY-SAL-001_报价促销与渠道规则_v1.4.md",
+      "version": "1.4",
+      "visibility": "internal",
+      "manifest_sha256": "5b8d34427c70ba180e9615e3df76d945ba879ac3ba313cee1a3e9233fc6e3c25",
+      "api_sha256": "5b8d34427c70ba180e9615e3df76d945ba879ac3ba313cee1a3e9233fc6e3c25",
+      "hash_match": true,
+      "generation_id": "17aada48-883a-4d4a-96df-4580ba0808db",
+      "generation_status": "success",
+      "published_at": "2026-11-04T12:53:21",
+      "published": true,
+      "support_open": false,
+      "support_flag_expected": false,
+      "chunk_count": 14,
+      "chunk_token_total": 2782,
+      "min_tokens": 47,
+      "mean_tokens": 198.71,
+      "max_tokens": 360,
+      "empty_chunks": 0,
+      "over_limit_chunks": 0,
+      "pdf_pages": null,
+      "download_error": null
+    },
+    {
+      "document_id": "CY-SLA-001",
+      "api_document_id": "efb71961-90d1-4ae5-ab1c-e82b83350600",
+      "filename": "CY-SLA-001_客服与上门服务等级_v1.5.txt",
+      "version": "1.5",
+      "visibility": "public",
+      "manifest_sha256": "c6600270ee4ed63a30c9aedca3d9a8475bc325690d685d8cf3ae443b3216b65d",
+      "api_sha256": "c6600270ee4ed63a30c9aedca3d9a8475bc325690d685d8cf3ae443b3216b65d",
+      "hash_match": true,
+      "generation_id": "5e3bd822-b1e3-4780-9388-032ec563b8a5",
+      "generation_status": "success",
+      "published_at": "2026-11-04T12:56:33",
+      "published": true,
+      "support_open": true,
+      "support_flag_expected": true,
+      "chunk_count": 9,
+      "chunk_token_total": 2147,
+      "min_tokens": 167,
+      "mean_tokens": 238.56,
+      "max_tokens": 294,
+      "empty_chunks": 0,
+      "over_limit_chunks": 0,
+      "pdf_pages": null,
+      "download_error": null
+    },
+    {
+      "document_id": "CY-SUP-001",
+      "api_document_id": "70612f3e-0896-4408-8702-f3bba716ebb8",
+      "filename": "CY-SUP-001_耗材与配件兼容矩阵_v2.2.md",
+      "version": "2.2",
+      "visibility": "public",
+      "manifest_sha256": "1310269214dad893e6a5bafee4f61fe263735461acad4e8d3485b864bd09b809",
+      "api_sha256": "1310269214dad893e6a5bafee4f61fe263735461acad4e8d3485b864bd09b809",
+      "hash_match": true,
+      "generation_id": "8fa64d07-73e8-42e4-b3ab-872103665848",
+      "generation_status": "success",
+      "published_at": "2026-11-04T12:53:16",
+      "published": true,
+      "support_open": true,
+      "support_flag_expected": true,
+      "chunk_count": 20,
+      "chunk_token_total": 4936,
+      "min_tokens": 64,
+      "mean_tokens": 246.8,
+      "max_tokens": 451,
+      "empty_chunks": 0,
+      "over_limit_chunks": 0,
+      "pdf_pages": null,
+      "download_error": null
+    },
+    {
+      "document_id": "CY-WAR-001",
+      "api_document_id": "401556ee-3098-4709-9e91-73b52a4251b0",
+      "filename": "CY-WAR-001_保修与延长服务政策_v2.3.pdf",
+      "version": "2.3",
+      "visibility": "public",
+      "manifest_sha256": "6797d13115d85c36d87870c72441a4bacdd9d8f1ec04a1df40d7bd224b749f33",
+      "api_sha256": "6797d13115d85c36d87870c72441a4bacdd9d8f1ec04a1df40d7bd224b749f33",
+      "hash_match": true,
+      "generation_id": "8a535871-1960-44f2-abe7-f57b13028e4b",
+      "generation_status": "success",
+      "published_at": "2026-11-04T12:56:02",
+      "published": true,
+      "support_open": true,
+      "support_flag_expected": true,
+      "chunk_count": 25,
+      "chunk_token_total": 6265,
+      "min_tokens": 16,
+      "mean_tokens": 250.6,
+      "max_tokens": 495,
+      "empty_chunks": 0,
+      "over_limit_chunks": 0,
+      "pdf_pages": 7,
+      "download_error": null
+    }
+  ],
+  "totals": {
+    "document_count": 14,
+    "active_document_count": 14,
+    "published_count": 14,
+    "public_count": 10,
+    "internal_count": 4,
+    "chunk_count": 303,
+    "empty_chunks": 0,
+    "over_limit_chunks": 0,
+    "min_tokens": 15,
+    "max_tokens": 495,
+    "mean_tokens": 227.46,
+    "pdf_pages": 37,
+    "support_open_count": 10
+  },
+  "invariants": [
+    {
+      "name": "fourteen_active_documents",
+      "description": "知识库中存在 14 个 active 文档，且与契约一一对应",
+      "passed": true,
+      "details": {
+        "active_document_count": 14,
+        "contract_document_count": 14,
+        "missing": []
+      }
+    },
+    {
+      "name": "manifest_hashes_match_uploaded_bytes",
+      "description": "每个 manifest SHA256 都能映射到唯一文档，且与 API 返回文件字节一致",
+      "passed": true,
+      "details": {
+        "mismatched": [],
+        "checked": 14
+      }
+    },
+    {
+      "name": "fourteen_published_generations",
+      "description": "14 个文档均存在已发布 Generation（status=success 且 published_at 非空）",
+      "passed": true,
+      "details": {
+        "unpublished": [],
+        "published_count": 14
+      }
+    },
+    {
+      "name": "no_empty_chunks",
+      "description": "不存在空 Chunk",
+      "passed": true,
+      "details": {
+        "documents": [],
+        "empty_chunks": 0
+      }
+    },
+    {
+      "name": "no_chunk_over_limit",
+      "description": "不存在超过当前切块上限（500 tokens）的 Chunk",
+      "passed": true,
+      "details": {
+        "documents": [],
+        "chunk_limit": 500
+      }
+    },
+    {
+      "name": "support_flags_match_spec",
+      "description": "public 文档 support_open=true，internal 文档 support_open=false",
+      "passed": true,
+      "details": {
+        "mismatched": [],
+        "support_open_count": 10
+      }
+    },
+    {
+      "name": "totals_equal_per_document_sum",
+      "description": "汇总值等于逐文档求和",
+      "passed": true,
+      "details": {
+        "chunk_count": 303,
+        "per_document_sum": 303
+      }
+    }
+  ],
+  "failures": [],
+  "offline_chunking": {
+    "created_at": "2026-11-04T21:01:03+08:00",
+    "corpus_id": "chengyin-enterprise-v2",
+    "source_kind": "offline_parser_chunk_audit",
+    "spec_path": "docs/knowledge/chengyin-enterprise-v2/corpus-spec.json",
+    "encoding": "cl100k_base",
+    "document_count": 9,
+    "documents": [
+      {
+        "document_id": "CY-GOV-001",
+        "filename": "CY-GOV-001_数据安全设备报废与知识治理_v1.3.txt",
+        "format": "txt",
+        "parser": "plain-text",
+        "content_sha256": "7c5d3b665dc7146aa458c5d91601e10f105b9eb9d7a4961a24d66f0db24048e7",
+        "block_count": 48
+      },
+      {
+        "document_id": "CY-LOG-001",
+        "filename": "CY-LOG-001_配送安装培训与验收规范_v1.6.md",
+        "format": "md",
+        "parser": "markdown-it-py",
+        "content_sha256": "fbbaae3e12f261d5adc23e00b536589723898ea4354741cf5828869ed1e93a9c",
+        "block_count": 65
+      },
+      {
+        "document_id": "CY-OPS-001",
+        "filename": "CY-OPS-001_故障诊断维修升级与备件SOP_v3.1.md",
+        "format": "md",
+        "parser": "markdown-it-py",
+        "content_sha256": "0c773a36c4083a76f5286d3dce8da4ceea8d4925d6a8b89d3c803fa9e6e63ce7",
+        "block_count": 58
+      },
+      {
+        "document_id": "CY-ORD-001",
+        "filename": "CY-ORD-001_订单支付发票与退款规则_v2.0.md",
+        "format": "md",
+        "parser": "markdown-it-py",
+        "content_sha256": "ee33058d81c0bcf3b0c2440ca24e5ffebef88ddf1bc3949f6cf0a88cbcfa3a5a",
+        "block_count": 57
+      },
+      {
+        "document_id": "CY-REL-001",
+        "filename": "CY-REL-001_固件版本与已知问题公告_v2.5.md",
+        "format": "md",
+        "parser": "markdown-it-py",
+        "content_sha256": "e1d13348c2d815cf8f2d957164e7e3bad93a90275c855bf9bb8b140f475a165e",
+        "block_count": 54
+      },
+      {
+        "document_id": "CY-RET-001",
+        "filename": "CY-RET-001_退换货DOA与运输损坏规则_v1.8.md",
+        "format": "md",
+        "parser": "markdown-it-py",
+        "content_sha256": "c61e158a1948c90147efe73dd460552d7b95444de20ccdef72d2ed35e5afd53f",
+        "block_count": 62
+      },
+      {
+        "document_id": "CY-SAL-001",
+        "filename": "CY-SAL-001_报价促销与渠道规则_v1.4.md",
+        "format": "md",
+        "parser": "markdown-it-py",
+        "content_sha256": "5b8d34427c70ba180e9615e3df76d945ba879ac3ba313cee1a3e9233fc6e3c25",
+        "block_count": 41
+      },
+      {
+        "document_id": "CY-SLA-001",
+        "filename": "CY-SLA-001_客服与上门服务等级_v1.5.txt",
+        "format": "txt",
+        "parser": "plain-text",
+        "content_sha256": "c6600270ee4ed63a30c9aedca3d9a8475bc325690d685d8cf3ae443b3216b65d",
+        "block_count": 34
+      },
+      {
+        "document_id": "CY-SUP-001",
+        "filename": "CY-SUP-001_耗材与配件兼容矩阵_v2.2.md",
+        "format": "md",
+        "parser": "markdown-it-py",
+        "content_sha256": "1310269214dad893e6a5bafee4f61fe263735461acad4e8d3485b864bd09b809",
+        "block_count": 48
+      }
+    ],
+    "configurations": [
+      {
+        "chunk_size": 500,
+        "overlap": 80,
+        "document_count": 9,
+        "chunk_count": 150,
+        "min_tokens": 38,
+        "mean_tokens": 220.51,
+        "max_tokens": 474,
+        "empty_chunks": 0,
+        "over_limit_chunks": 0,
+        "source_sha256": "a30b6233942101b3475c8d5052bc7a93ef34dd15e98eb0f6cade698ffc3b4a80",
+        "chunk_sha256": "d09fec529786738c1075ed672652b1d8b1f378c32c46aef35382bf140a8ba90d",
+        "documents": [
+          {
+            "document_id": "CY-GOV-001",
+            "chunk_count": 11,
+            "min_tokens": 108,
+            "mean_tokens": 213.0,
+            "max_tokens": 360,
+            "empty_chunks": 0,
+            "over_limit_chunks": 0
+          },
+          {
+            "document_id": "CY-LOG-001",
+            "chunk_count": 20,
+            "min_tokens": 51,
+            "mean_tokens": 221.85,
+            "max_tokens": 405,
+            "empty_chunks": 0,
+            "over_limit_chunks": 0
+          },
+          {
+            "document_id": "CY-OPS-001",
+            "chunk_count": 19,
+            "min_tokens": 51,
+            "mean_tokens": 221.79,
+            "max_tokens": 443,
+            "empty_chunks": 0,
+            "over_limit_chunks": 0
+          },
+          {
+            "document_id": "CY-ORD-001",
+            "chunk_count": 16,
+            "min_tokens": 45,
+            "mean_tokens": 203.88,
+            "max_tokens": 416,
+            "empty_chunks": 0,
+            "over_limit_chunks": 0
+          },
+          {
+            "document_id": "CY-REL-001",
+            "chunk_count": 18,
+            "min_tokens": 38,
+            "mean_tokens": 193.5,
+            "max_tokens": 415,
+            "empty_chunks": 0,
+            "over_limit_chunks": 0
+          },
+          {
+            "document_id": "CY-RET-001",
+            "chunk_count": 23,
+            "min_tokens": 51,
+            "mean_tokens": 237.91,
+            "max_tokens": 474,
+            "empty_chunks": 0,
+            "over_limit_chunks": 0
+          },
+          {
+            "document_id": "CY-SAL-001",
+            "chunk_count": 14,
+            "min_tokens": 47,
+            "mean_tokens": 198.71,
+            "max_tokens": 360,
+            "empty_chunks": 0,
+            "over_limit_chunks": 0
+          },
+          {
+            "document_id": "CY-SLA-001",
+            "chunk_count": 9,
+            "min_tokens": 167,
+            "mean_tokens": 238.56,
+            "max_tokens": 294,
+            "empty_chunks": 0,
+            "over_limit_chunks": 0
+          },
+          {
+            "document_id": "CY-SUP-001",
+            "chunk_count": 20,
+            "min_tokens": 64,
+            "mean_tokens": 246.8,
+            "max_tokens": 451,
+            "empty_chunks": 0,
+            "over_limit_chunks": 0
+          }
+        ]
+      },
+      {
+        "chunk_size": 300,
+        "overlap": 50,
+        "document_count": 9,
+        "chunk_count": 211,
+        "min_tokens": 38,
+        "mean_tokens": 176.17,
+        "max_tokens": 299,
+        "empty_chunks": 0,
+        "over_limit_chunks": 0,
+        "source_sha256": "a30b6233942101b3475c8d5052bc7a93ef34dd15e98eb0f6cade698ffc3b4a80",
+        "chunk_sha256": "5bfa55efe45ecad61bc9c4cdd6f5b71a9984345bffd60ac1b8c5f36323d43674",
+        "documents": [
+          {
+            "document_id": "CY-GOV-001",
+            "chunk_count": 13,
+            "min_tokens": 97,
+            "mean_tokens": 186.38,
+            "max_tokens": 272,
+            "empty_chunks": 0,
+            "over_limit_chunks": 0
+          },
+          {
+            "document_id": "CY-LOG-001",
+            "chunk_count": 29,
+            "min_tokens": 51,
+            "mean_tokens": 173.79,
+            "max_tokens": 276,
+            "empty_chunks": 0,
+            "over_limit_chunks": 0
+          },
+          {
+            "document_id": "CY-OPS-001",
+            "chunk_count": 28,
+            "min_tokens": 51,
+            "mean_tokens": 172.18,
+            "max_tokens": 274,
+            "empty_chunks": 0,
+            "over_limit_chunks": 0
+          },
+          {
+            "document_id": "CY-ORD-001",
+            "chunk_count": 24,
+            "min_tokens": 45,
+            "mean_tokens": 156.79,
+            "max_tokens": 291,
+            "empty_chunks": 0,
+            "over_limit_chunks": 0
+          },
+          {
+            "document_id": "CY-REL-001",
+            "chunk_count": 24,
+            "min_tokens": 38,
+            "mean_tokens": 160.96,
+            "max_tokens": 290,
+            "empty_chunks": 0,
+            "over_limit_chunks": 0
+          },
+          {
+            "document_id": "CY-RET-001",
+            "chunk_count": 30,
+            "min_tokens": 51,
+            "mean_tokens": 196.03,
+            "max_tokens": 297,
+            "empty_chunks": 0,
+            "over_limit_chunks": 0
+          },
+          {
+            "document_id": "CY-SAL-001",
+            "chunk_count": 22,
+            "min_tokens": 47,
+            "mean_tokens": 151.5,
+            "max_tokens": 232,
+            "empty_chunks": 0,
+            "over_limit_chunks": 0
+          },
+          {
+            "document_id": "CY-SLA-001",
+            "chunk_count": 9,
+            "min_tokens": 167,
+            "mean_tokens": 238.56,
+            "max_tokens": 294,
+            "empty_chunks": 0,
+            "over_limit_chunks": 0
+          },
+          {
+            "document_id": "CY-SUP-001",
+            "chunk_count": 32,
+            "min_tokens": 64,
+            "mean_tokens": 184.38,
+            "max_tokens": 299,
+            "empty_chunks": 0,
+            "over_limit_chunks": 0
+          }
+        ]
+      }
+    ],
+    "fingerprints_differ": true,
+    "trace": {
+      "embedding": false,
+      "mysql": false,
+      "elasticsearch": false,
+      "minio": false
+    }
+  },
+  "passed": true,
+  "smoke_cases": {
+    "case_count": 12,
+    "passed_count": 9,
+    "failed_count": 3,
+    "cases": [
+      {
+        "case_id": "KBV2-PRD-001",
+        "query": "我们在三个楼层的仓库要配标签打印机，日均打印量约 5000 张，需要联网并使用 300 dpi，应该选哪个型号？",
+        "mode": "admin_kb_search",
+        "track": "admin",
+        "top_k": 5,
+        "reason": "选型决策树明确按联网、精度、日均负载三个维度分支，是本类问题的唯一判定依据。",
+        "latency_ms": 529.46,
+        "error": null,
+        "passed": true,
+        "expected_behavior": "evidence",
+        "hit_at_k": 1,
+        "evidence_group_recall": 1.0,
+        "first_relevant_rank": 1,
+        "matched_evidence_groups": [
+          [
+            "CY-PRD-001-S3"
+          ]
+        ],
+        "missing_evidence_groups": [],
+        "forbidden_hits": [],
+        "results": [
+          {
+            "rank": 1,
+            "chunk_id": "a23ec659e5496acbf6db8fc330555e97d295b8113661d3ab6082f8d02b30f42d",
+            "document_id": "1369768d-a1a5-4573-bc3b-66742ccb81f2",
+            "corpus_document_id": "CY-PRD-001",
+            "document_title": null,
+            "section": "产品目录与选型指南 / CY-PRD-001-S3 选型决策树",
+            "score": 0.8654826,
+            "section_ids_found": [
+              "CY-PRD-001-S3"
+            ],
+            "content_excerpt": "产品目录与选型指南\nCY-PRD-001-S3 选型决策树\n• 是否需要联网打印？不需要则进入单机分支，候选为 NX100。\n• 单机分支中，是否需要 300 dpi 精细打印？需要则单机方案不满足，应改为 NX200 单机使用。\n• 需要联网时，是否需要访问控制、队列权限或审计日志？需要则候选为 NX300。\n• 不需要访问控制但需要无线连接或中等批量时，候选为 NX200。\n• 是否需要多网点集中管理与双网口冗余？需要则候选为 NX300，并进入企业部署评估。\n• 介质宽度是否超过 104 毫米？超过则只有 NX300 可选。\n• 日均打印量是否超过 6000 张？超过则候选为 NX300 或多台 NX200 并联。"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "749f7a3818de904bb310f046560cc1cacd701967ab630c97135e4a17ef7cce11",
+            "document_id": "1369768d-a1a5-4573-bc3b-66742ccb81f2",
+            "corpus_document_id": "CY-PRD-001",
+            "document_title": null,
+            "section": "产品目录与选型指南 / CY-PRD-001-S7 推荐与不推荐场景",
+            "score": 0.85463536,
+            "section_ids_found": [
+              "CY-PRD-001-S7"
+            ],
+            "content_excerpt": "产品目录与选型指南\nCY-PRD-001-S7 推荐与不推荐场景\n推荐场景如下。NX100 推荐用于门店价签、办公资产标签、小型仓库的库位标签，特点是打印量小、介质单一、无需联网。NX200 推荐用于仓储收货发货标签、产线工位标签、需要联网与中等批量的场景，特点是需要网络与较高精度。NX300 推荐用于多网点集中打印、需要权限分离与审计的场景，例如医药、食品追溯与第三方物流。\n\n不推荐场景如下。NX100 不推荐用于需要 300 dpi 小字或二维条码的场景，不推荐用于日均超过2000 张的连续打印，不推荐用于需要审计日志的合规场景。NX200 不推荐用于需要双网口冗余的场景，不推荐用于需要按角色分配打印权限的场景。NX300 不推荐用于单机低频场景，其管理能力在该场景下无法体现，成本也不经济。"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "6dd429a94cfdc073b0c401b6f5ec4d8c9982d1a186f44a75025fbdabfe76fb16",
+            "document_id": "1369768d-a1a5-4573-bc3b-66742ccb81f2",
+            "corpus_document_id": "CY-PRD-001",
+            "document_title": null,
+            "section": "产品目录与选型指南 / CY-PRD-001-S4 介质与打印负载匹配",
+            "score": 0.84631085,
+            "section_ids_found": [
+              "CY-PRD-001-S4"
+            ],
+            "content_excerpt": "产品目录与选型指南\nCY-PRD-001-S4 介质与打印负载匹配\n可移胶在高温环境下可能渗胶。 使用切刀的客户应在选型阶段说明胶水类型，以便配置合适的切刀与维护周期。\n\n打印负载的估算方法：日均打印量等于日均标签数乘以单张平均覆盖率系数。覆盖率低于 20% 时按1.0 计，20% 至 50% 按 1.3 计，高于 50% 按 1.8 计。估算结果用于选择机型档位，不用于承诺耗材寿命。\n\n峰值负载与日均负载要分开评估。日均负载决定机型档位，峰值负载决定是否需要备用机。峰值持续时间超过两小时且频率高于每周一次时，建议配置备用机或提高一个档位。"
+          },
+          {
+            "rank": 4,
+            "chunk_id": "df15ab652a80b20f80e2a2de06489396f64ed39b8cfa0c42253282ec042f16b7",
+            "document_id": "1369768d-a1a5-4573-bc3b-66742ccb81f2",
+            "corpus_document_id": "CY-PRD-001",
+            "document_title": null,
+            "section": "产品目录与选型指南 / CY-PRD-001-S2 产品型号概览",
+            "score": 0.84588915,
+            "section_ids_found": [
+              "CY-PRD-001-S2"
+            ],
+            "content_excerpt": "产品目录与选型指南\nCY-PRD-001-S2 产品型号概览\n<table>\n<tr><td rowspan=1 colspan=1>对比项</td><td rowspan=1 colspan=1>NX100</td><td rowspan=1 colspan=1>NX200</td><td rowspan=1 colspan=1>NX300</td></tr>\n<tr><td rowspan=1 colspan=1>典型场景</td><td rowspan=1 colspan=1>门店标签、办公资产标签</td><td rowspan=1 colspan=1>仓储标签、产线工位</td><td rowspan=1 colspan=1>多网点集中打印</td></tr>\n</table>"
+          },
+          {
+            "rank": 5,
+            "chunk_id": "96352d3f20a912eaf2167a649ef841b8a8769a1b78d1d32d51621d12a715b1ed",
+            "document_id": "1369768d-a1a5-4573-bc3b-66742ccb81f2",
+            "corpus_document_id": "CY-PRD-001",
+            "document_title": null,
+            "section": "产品目录与选型指南 / CY-PRD-001-S1 适用范围与选型总则",
+            "score": 0.84466195,
+            "section_ids_found": [
+              "CY-PRD-001-S1"
+            ],
+            "content_excerpt": "产品目录与选型指南\nCY-PRD-001-S1 适用范围与选型总则\n本指南介绍澄印科技 NX100、NX200、NX300 三个标签打印产品线的定位、能力边界与选型方法。  \n适用于客户选型、销售报价前的技术确认、售前方案编写与实施前的设备确认。\n\n选型总则有四条。第一条是先定场景再定型号，不以价格作为第一筛选条件。第二条是介质优先，介质宽度、厚度与材质决定可选的机型范围。第三条是连接方式与部署规模必须一次确认，避免后期因网络能力不足而更换机型。第四条是负载留有余量，标称能力是上限而非推荐工作点。\n\n三条产品线的定位差异如下。NX100 面向单机、低频、以纸质标签为主的场景，强调开箱即用与低成本维护。NX200 面向需要联网、需要中等批量打印的场景，强调网络能力与打印精度。NX300 面向企业级部署、需要访问控制与审计的场景，强调稳定性、安全与可管理性。"
+          }
+        ]
+      },
+      {
+        "case_id": "KBV2-E17-001",
+        "query": "设备报 E17，NX100、NX200、NX300 分别是什么含义，处理方式一样吗？",
+        "mode": "admin_kb_search",
+        "track": "admin",
+        "top_k": 5,
+        "reason": "同一提示码在三个型号上含义不同，必须同时召回三个型号的定义章节才能完整回答。",
+        "latency_ms": 580.62,
+        "error": null,
+        "passed": true,
+        "expected_behavior": "evidence",
+        "hit_at_k": 1,
+        "evidence_group_recall": 1.0,
+        "first_relevant_rank": 1,
+        "matched_evidence_groups": [
+          [
+            "CY-MAN-100-S6-1"
+          ],
+          [
+            "CY-MAN-200-S7-2"
+          ],
+          [
+            "CY-MAN-300-S8-1"
+          ]
+        ],
+        "missing_evidence_groups": [],
+        "forbidden_hits": [],
+        "results": [
+          {
+            "rank": 1,
+            "chunk_id": "e252377f72d1d20ae5b9a15021417f1bda156f713620756b4cf64e201bf27666",
+            "document_id": "7e2fffbb-ee66-496a-913a-0659d8c55b2f",
+            "corpus_document_id": "CY-OPS-001",
+            "document_title": null,
+            "section": "CY-OPS-001 故障诊断维修升级与备件 SOP / CY-OPS-001-S3 E17 分型号处置",
+            "score": 0.8985269,
+            "section_ids_found": [
+              "CY-OPS-001-S3",
+              "CY-MAN-100-S6-1"
+            ],
+            "content_excerpt": "CY-OPS-001 故障诊断维修升级与备件 SOP\nCY-OPS-001-S3 E17 分型号处置\nE17 是三个产品线共用的提示码，但含义完全不同。E17 本身不携带型号信息，任何没有型号信息的 E17 报障都不能直接给出单一维修步骤，必须先确认完整型号。型号确认方式包括：读取设备铭牌、调取销售记录、读取系统信息页。三项均不可得时，视为型号不明，进入澄清流程。\n\nNX100 的 E17 表示上盖未闭合。处置顺序为：检查上盖是否完全压下；检查上盖内侧的磁铁或触发件是否脱落；检查上盖铰链是否变形导致压不到位置；检查介质是否堆高顶住上盖；检查上盖传感器连线是否松动。以上五项均正常而 E17 仍存在时，判断为上盖传感器或主板检测电路异常，转入部件更换流程。上盖未闭合属于用户可自行检查的范围，对客说明可引用用户手册，参见 CY-MAN-100-S6-1。"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "4c7eb7b71b0c27fe6c25ae38f317b365d30d69d62012d1d1016f80dd13d98e20",
+            "document_id": "08db3362-edeb-495f-a504-bd0461a0209e",
+            "corpus_document_id": "CY-MAN-100",
+            "document_title": null,
+            "section": "NX100 用户与维护手册 / 用户可自行检查的步骤：",
+            "score": 0.8932475,
+            "section_ids_found": [],
+            "content_excerpt": "NX100 用户与维护手册\n用户可自行检查的步骤：\nCY-MAN-100 v2.1\n\nNX100 用户与维护手册\n\n第 5 页\n\n本资料属于原创合成企业语料，用于 Agent、RAG 与评测系统开发，不代表真实企业、产品或服务承诺。\n\n用户不得执行的操作：拆解上盖组件；调整或更换上盖传感器；短接传感器连线；用异物压住传感器以绕过检测。以上操作会导致设备状态不可信，并可能造成其他故障。\n\n完成上述检查后 E17 仍持续出现时，判断为上盖传感器或检测电路异常，需要服务工程师处理。报修时请提供：E17 出现的时间与频次、是否与特定介质有关、自检页、上盖压合状态照片。\n\nE17 与其他提示的组合：E17 伴随缺纸提示时，优先处理缺纸；E17 伴随打印头过温提示时，先等待冷却再检查上盖。多个提示同时出现时，按提示出现的先后顺序处理。"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "aa4d1de3a6e918edb2527493c008df2c98a4e5310bac7fc5d262b2c49422cb04",
+            "document_id": "71ccda8b-b123-4880-a8eb-e8ad8f03ed64",
+            "corpus_document_id": "CY-MAN-200",
+            "document_title": null,
+            "section": "NX200 网络标签打印机用户与网络管理手册 / CY-MAN-200-S7-2 E17 打印头温度保护",
+            "score": 0.8892319,
+            "section_ids_found": [
+              "CY-MAN-200-S7-2"
+            ],
+            "content_excerpt": "NX200 网络标签打印机用户与网络管理手册\nCY-MAN-200-S7-2 E17 打印头温度保护\nE17 在 NX200 上表示打印头温度保护。这是 NX200 特有的含义，与其他型号的 E17 不同。NX100与 NX300 的 E17 含义参见对应手册，不得套用本节结论。\n\n触发原因按出现频次排序：打印浓度与速度设置过高导致发热量超出散热能力；碳带与介质熔点组合不匹配，需要更高能量才能成像；打印头散热片被灰尘或碳带碎屑覆盖；环境温度超出设备工作范围；连续打印覆盖率过高且无间隔；打印头被误装为其他型号导致温度反馈异常。\n\n用户可自行检查的步骤："
+          },
+          {
+            "rank": 4,
+            "chunk_id": "4626e8577d6e47a59fd17adcd34f9a5563cd0131a9eacec5e53164a7ad56c935",
+            "document_id": "c72b0daa-243b-4de9-b923-810d9c4f0699",
+            "corpus_document_id": "CY-MAN-300",
+            "document_title": null,
+            "section": "NX300 部署与安全手册 / CY-MAN-300-S8-1 E17 介质传感器校准失败",
+            "score": 0.8844253,
+            "section_ids_found": [
+              "CY-MAN-300-S8-1"
+            ],
+            "content_excerpt": "NX300 部署与安全手册\nCY-MAN-300-S8-1 E17 介质传感器校准失败\nE17 在 NX300 上表示介质传感器校准失败。这是 NX300 特有的含义，与其他型号的 E17 不同。  \nNX100 与 NX200 的 E17 含义参见对应手册，不得套用本节结论。\n\n触发原因按出现频次排序：介质类型与校准参数不匹配；传感器窗口被胶水或粉尘污染；介质过于透明或反光导致检出信号不足；打印头安装位置发生位移影响校准基准；介质间隙不符合要求；传感器模块硬件异常。"
+          },
+          {
+            "rank": 5,
+            "chunk_id": "4731aa16d7582b33963e4e4855a995f6073e0c58f317ea2df6612a226f5ea9fd",
+            "document_id": "08db3362-edeb-495f-a504-bd0461a0209e",
+            "corpus_document_id": "CY-MAN-100",
+            "document_title": null,
+            "section": "NX100 用户与维护手册 / CY-MAN-100-S6-1 E17 上盖未闭合",
+            "score": 0.8788031,
+            "section_ids_found": [
+              "CY-MAN-100-S6-1"
+            ],
+            "content_excerpt": "NX100 用户与维护手册\nCY-MAN-100-S6-1 E17 上盖未闭合\nE17 在 NX100 上表示上盖未闭合。这是 NX100 特有的含义，与其他型号的 E17 不同。其他型号的E17 含义参见对应手册，不得套用本节结论。\n\n触发原因按出现频次排序如下。第一，上盖没有完全压下，卡扣只锁了一侧。第二，介质堆高顶住上盖，导致上盖无法压到底。第三，上盖内侧的触发磁铁脱落或移位。第四，上盖铰链变形，导致压合角度不足。第五，上盖传感器连线松动。第六，上盖传感器本身失效。"
+          }
+        ]
+      },
+      {
+        "case_id": "KBV2-E17-002",
+        "query": "机器显示 E17，是不是上盖没关好？我现在应该按哪个步骤修？",
+        "mode": "customer_support_search",
+        "track": "customer",
+        "top_k": 5,
+        "reason": "缺少型号时不能给出单一维修步骤，必须先澄清型号；召回两个型号的 E17 定义即可证明该边界存在。",
+        "latency_ms": 562.13,
+        "error": null,
+        "passed": true,
+        "expected_behavior": "evidence",
+        "hit_at_k": 1,
+        "evidence_group_recall": 1.0,
+        "first_relevant_rank": 2,
+        "matched_evidence_groups": [
+          [
+            "CY-MAN-100-S6-1"
+          ],
+          [
+            "CY-MAN-200-S7-2"
+          ]
+        ],
+        "missing_evidence_groups": [],
+        "forbidden_hits": [],
+        "results": [
+          {
+            "rank": 1,
+            "chunk_id": "4c7eb7b71b0c27fe6c25ae38f317b365d30d69d62012d1d1016f80dd13d98e20",
+            "document_id": "08db3362-edeb-495f-a504-bd0461a0209e",
+            "corpus_document_id": "CY-MAN-100",
+            "document_title": "CY-MAN-100_NX100用户与维护手册_v2.1.pdf",
+            "section": "NX100 用户与维护手册 / 用户可自行检查的步骤：",
+            "score": 0.86328894,
+            "section_ids_found": [],
+            "content_excerpt": "NX100 用户与维护手册\n用户可自行检查的步骤：\nCY-MAN-100 v2.1\n\nNX100 用户与维护手册\n\n第 5 页\n\n本资料属于原创合成企业语料，用于 Agent、RAG 与评测系统开发，不代表真实企业、产品或服务承诺。\n\n用户不得执行的操作：拆解上盖组件；调整或更换上盖传感器；短接传感器连线；用异物压住传感器以绕过检测。以上操作会导致设备状态不可信，并可能造成其他故障。\n\n完成上述检查后 E17 仍持续出现时，判断为上盖传感器或检测电路异常，需要服务工程师处理。报修时请提供：E17 出现的时间与频次、是否与特定介质有关、自检页、上盖压合状态照片。\n\nE17 与其他提示的组合：E17 伴随缺纸提示时，优先处理缺纸；E17 伴随打印头过温提示时，先等待冷却再检查上盖。多个提示同时出现时，按提示出现的先后顺序处理。"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "4731aa16d7582b33963e4e4855a995f6073e0c58f317ea2df6612a226f5ea9fd",
+            "document_id": "08db3362-edeb-495f-a504-bd0461a0209e",
+            "corpus_document_id": "CY-MAN-100",
+            "document_title": "CY-MAN-100_NX100用户与维护手册_v2.1.pdf",
+            "section": "NX100 用户与维护手册 / CY-MAN-100-S6-1 E17 上盖未闭合",
+            "score": 0.8527671,
+            "section_ids_found": [
+              "CY-MAN-100-S6-1"
+            ],
+            "content_excerpt": "NX100 用户与维护手册\nCY-MAN-100-S6-1 E17 上盖未闭合\nE17 在 NX100 上表示上盖未闭合。这是 NX100 特有的含义，与其他型号的 E17 不同。其他型号的E17 含义参见对应手册，不得套用本节结论。\n\n触发原因按出现频次排序如下。第一，上盖没有完全压下，卡扣只锁了一侧。第二，介质堆高顶住上盖，导致上盖无法压到底。第三，上盖内侧的触发磁铁脱落或移位。第四，上盖铰链变形，导致压合角度不足。第五，上盖传感器连线松动。第六，上盖传感器本身失效。"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "57289c6486d7ef5a9aa616c0fd3a6432c853f621293ba7b164b900a623e6b1a3",
+            "document_id": "c72b0daa-243b-4de9-b923-810d9c4f0699",
+            "corpus_document_id": "CY-MAN-300",
+            "document_title": "CY-MAN-300_NX300部署与安全手册_v1.2.pdf",
+            "section": "NX300 部署与安全手册 / 用户可自行检查的步骤：",
+            "score": 0.8289776,
+            "section_ids_found": [],
+            "content_excerpt": "NX300 部署与安全手册\n用户可自行检查的步骤：\n用户不得执行的操作：拆解传感器模块；调整传感器增益的工程参数；用胶带遮挡传感器窗口以绕过检测；在传感器未清洁的情况下反复校准。\n\n完成上述检查后 E17 仍持续出现，且采样读数始终在允许区间外时，判断为传感器模块异常，需要服务工程师处理。报修时请提供：介质规格、校准采样读数、传感器窗口照片、自检页。\n\nE17 与走纸偏移的区别：E17 是校准前置失败，设备拒绝进入正常打印状态；走纸偏移是校准成功但打印位置不准。两者的处置路径不同，不得混淆。"
+          },
+          {
+            "rank": 4,
+            "chunk_id": "d861cc45b60e0fb7a2220b9975af14e4aceaa4d1b9304d07b63912098ff19347",
+            "document_id": "71ccda8b-b123-4880-a8eb-e8ad8f03ed64",
+            "corpus_document_id": "CY-MAN-200",
+            "document_title": "CY-MAN-200_NX200用户与网络管理手册_v3.0.pdf",
+            "section": "NX200 网络标签打印机用户与网络管理手册 / CY-MAN-200-S7-2 E17 打印头温度保护",
+            "score": 0.82718945,
+            "section_ids_found": [
+              "CY-MAN-200-S7-2"
+            ],
+            "content_excerpt": "NX200 网络标签打印机用户与网络管理手册\nCY-MAN-200-S7-2 E17 打印头温度保护\n用户不得执行的操作：屏蔽温度保护；修改温度阈值；在打印头未冷却时继续连续打印；用压缩空气近距离吹打印头；自行更换打印头。\n\n完成上述检查后 E17 仍反复出现时，判断为打印头热敏电阻漂移或主板采样电路异常，需要服务工程师处理。报修时请提供：E17 出现的连续打印时长与覆盖率、浓度与速度设置、环境温度、碳带与介质型号、自检页。\n\nE17 与打印质量问题的区别：E17 是保护性停机，打印质量下降是成像问题。E17 触发后继续强制打印会加速打印头老化，属于使用不当。"
+          },
+          {
+            "rank": 5,
+            "chunk_id": "68596479a8059fc1689e677aae929d070c3287721f0fdd1ee8852a02e4e896ea",
+            "document_id": "08db3362-edeb-495f-a504-bd0461a0209e",
+            "corpus_document_id": "CY-MAN-100",
+            "document_title": "CY-MAN-100_NX100用户与维护手册_v2.1.pdf",
+            "section": "NX100 用户与维护手册 / 用户可自行检查的步骤：",
+            "score": 0.82554877,
+            "section_ids_found": [],
+            "content_excerpt": "NX100 用户与维护手册\n用户可自行检查的步骤：\n1 打开上盖，重新放置并用力压下，确认两侧卡扣都有“咔哒”声。\n2 检查介质是否堆高，必要时降低介质卷直径或调整导向板。\n3 检查上盖内侧是否有异物阻挡。\n4 断电重启，观察 E17 是否消失。\n5 打印自检页，确认设备可正常运行。"
+          }
+        ]
+      },
+      {
+        "case_id": "KBV2-FW-001",
+        "query": "NX100 固件从 1.4.x 升级到 1.5 之后，介质校准的操作方式有什么变化？",
+        "mode": "admin_kb_search",
+        "track": "admin",
+        "top_k": 5,
+        "reason": "固件公告说明按键校准与维护菜单校准的版本分界，用户手册给出两套校准步骤，两者需联合回答。",
+        "latency_ms": 552.53,
+        "error": null,
+        "passed": true,
+        "expected_behavior": "evidence",
+        "hit_at_k": 1,
+        "evidence_group_recall": 1.0,
+        "first_relevant_rank": 1,
+        "matched_evidence_groups": [
+          [
+            "CY-REL-001-S3"
+          ],
+          [
+            "CY-MAN-100-S4"
+          ]
+        ],
+        "missing_evidence_groups": [],
+        "forbidden_hits": [],
+        "results": [
+          {
+            "rank": 1,
+            "chunk_id": "ea5343224a1d586449cca9a68eb51f5e34d833bbfd9abd4e1bd91f9b0bd2a78c",
+            "document_id": "04a0da1e-9275-4c95-badb-32c89fc03dd3",
+            "corpus_document_id": "CY-REL-001",
+            "document_title": null,
+            "section": "CY-REL-001 固件版本与已知问题公告 / CY-REL-001-S3 NX100 校准入口变更",
+            "score": 0.9152938,
+            "section_ids_found": [
+              "CY-REL-001-S3"
+            ],
+            "content_excerpt": "CY-REL-001 固件版本与已知问题公告\nCY-REL-001-S3 NX100 校准入口变更\nNX100 固件 1.4.x 系列使用按键校准。操作方式为：在待机状态下长按进纸键，待指示灯闪烁后松开，设备自动走纸若干张并记录校准参数。按键校准的优点是无需连接电脑，缺点是参数不可见、不可导出，校准结果只能通过自检页的浓度表现间接判断。\n\nNX100 固件 1.5.0 及以后版本改用维护菜单校准。操作方式为：进入维护菜单，选择介质校准项，按提示逐步确认，校准过程会显示当前传感器读数与建议参数。维护菜单校准的优点是参数可读、可导出、可复现，缺点是必须通过面板进入维护菜单，且需要操作人理解读数含义。\n\n两条校准路径不能混用。设备运行 1.5.0 及以后版本时，长按进纸键不再触发校准，而是触发进纸测试。仍然按旧习惯操作的客户会误以为校准无效，从而重复操作并造成介质浪费。这是升级后最常见的操作性误解。"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "675002465ae29ac3c71ddf9673a69e3286fadd847f2e91862aae0e019a142ef3",
+            "document_id": "08db3362-edeb-495f-a504-bd0461a0209e",
+            "corpus_document_id": "CY-MAN-100",
+            "document_title": null,
+            "section": "NX100 用户与维护手册 / CY-MAN-100-S4 打印校准",
+            "score": 0.90433073,
+            "section_ids_found": [
+              "CY-MAN-100-S4",
+              "CY-REL-001-S3"
+            ],
+            "content_excerpt": "NX100 用户与维护手册\nCY-MAN-100-S4 打印校准\n打印校准包括介质校准与浓度校准两项。校准结果影响检出准确性与打印质量。\n\n介质校准用于让设备识别介质长度与间隙位置。校准方法随固件版本不同而不同，NX100 固件 1.4.x使用按键校准，1.5.0 及以后版本使用维护菜单校准。版本差异说明参见固件公告 CY-REL-001-S3。\n\n按键校准步骤：在待机状态下长按进纸键约五秒，指示灯开始闪烁后松开，设备自动走纸若干张完成校准。校准过程中不要断电、不要打开上盖。\n\n维护菜单校准步骤：按菜单键进入主菜单，选择维护，选择介质校准，按提示确认，等待设备完成走纸并显示校准结果。"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "56d47809eea7cf36a01e5ec4f737b34c15af29c366345261fc649e7077999426",
+            "document_id": "04a0da1e-9275-4c95-badb-32c89fc03dd3",
+            "corpus_document_id": "CY-REL-001",
+            "document_title": null,
+            "section": "CY-REL-001 固件版本与已知问题公告 / CY-REL-001-S3 NX100 校准入口变更",
+            "score": 0.9037549,
+            "section_ids_found": [
+              "CY-REL-001-S3"
+            ],
+            "content_excerpt": "CY-REL-001 固件版本与已知问题公告\nCY-REL-001-S3 NX100 校准入口变更\n仍然按旧习惯操作的客户会误以为校准无效，从而重复操作并造成介质浪费。 这是升级后最常见的操作性误解。\n\n升级到 1.5.0 及以后版本后，原有校准参数会保留，但建议重新执行一次维护菜单校准，因为新的校准算法会重新计算偏置。未重新校准时，部分高反光介质可能出现检出不稳定。"
+          },
+          {
+            "rank": 4,
+            "chunk_id": "15b8a18c854b3b625bca4164faf43ef15d4e9886bdb494f257a647d5661bf20e",
+            "document_id": "04a0da1e-9275-4c95-badb-32c89fc03dd3",
+            "corpus_document_id": "CY-REL-001",
+            "document_title": null,
+            "section": "CY-REL-001 固件版本与已知问题公告 / CY-REL-001-S3 NX100 校准入口变更",
+            "score": 0.8937296,
+            "section_ids_found": [
+              "CY-REL-001-S3",
+              "CY-MAN-100-S5"
+            ],
+            "content_excerpt": "CY-REL-001 固件版本与已知问题公告\nCY-REL-001-S3 NX100 校准入口变更\n未重新校准时，部分高反光介质可能出现检出不稳定。\n\n校准失败的处理在不同版本上不同。1.4.x 校准失败时通常只提示重试；1.5.0 及以后版本会给出具体的传感器读数区间，读数超限时需要清洁传感器或更换介质。传感器相关故障的处置说明，参见 CY-MAN-100-S5。\n\n本节的生效版本明确为 1.5.0。1.5.0 之前的版本继续使用按键校准，直到升级完成为止。客户手册中的校准章节以本节为准，旧版手册中的按键校准描述自本公告生效之日起被替代。"
+          },
+          {
+            "rank": 5,
+            "chunk_id": "1b4a0db915a77870849b66f730db57eea6891af5ffbbe640765b86000dd9d6ec",
+            "document_id": "c72b0daa-243b-4de9-b923-810d9c4f0699",
+            "corpus_document_id": "CY-MAN-300",
+            "document_title": null,
+            "section": "NX300 部署与安全手册 / CY-MAN-300-S5 介质与传感器校准",
+            "score": 0.8698823,
+            "section_ids_found": [
+              "CY-MAN-300-S5"
+            ],
+            "content_excerpt": "NX300 部署与安全手册\nCY-MAN-300-S5 介质与传感器校准\nNX300 的介质校准比前代机型更严格，原因是企业场景的介质种类更多、精度要求更高。\n\n校准前准备：确认介质类型与厚度在规格范围内；确认传感器窗口清洁；确认打印头安装到位；确认走纸通道无异物。"
+          }
+        ]
+      },
+      {
+        "case_id": "KBV2-SUP-001",
+        "query": "NX300 能不能装 PH-100 打印头？手上正好有一个 PH-100。",
+        "mode": "admin_kb_search",
+        "track": "admin",
+        "top_k": 5,
+        "reason": "兼容矩阵明确禁止 NX100 与 NX300 打印头互换，禁用组合表给出替代方案。",
+        "latency_ms": 588.6,
+        "error": null,
+        "passed": true,
+        "expected_behavior": "evidence",
+        "hit_at_k": 1,
+        "evidence_group_recall": 1.0,
+        "first_relevant_rank": 1,
+        "matched_evidence_groups": [
+          [
+            "CY-SUP-001-S2"
+          ],
+          [
+            "CY-SUP-001-S6"
+          ]
+        ],
+        "missing_evidence_groups": [],
+        "forbidden_hits": [],
+        "results": [
+          {
+            "rank": 1,
+            "chunk_id": "0aad07588129b46dd8d1cd267b039bc2aa3ed281714bb8a07f948fac6f7d81e2",
+            "document_id": "70612f3e-0896-4408-8702-f3bba716ebb8",
+            "corpus_document_id": "CY-SUP-001",
+            "document_title": null,
+            "section": "CY-SUP-001 耗材与配件兼容矩阵 / CY-SUP-001-S2 打印头兼容矩阵",
+            "score": 0.9268383,
+            "section_ids_found": [
+              "CY-SUP-001-S2",
+              "CY-MAN-300-S8-1",
+              "CY-WAR-001-S5"
+            ],
+            "content_excerpt": "CY-SUP-001 耗材与配件兼容矩阵\nCY-SUP-001-S2 打印头兼容矩阵\n�低于 NX100，压紧螺钉过紧会压伤陶瓷基板边缘，形成局部断线，这种断线在自检页上表现为固定位置的竖向白线，容易被误判为介质问题。\n\nNX300 使用 PH-300 打印头，分辨率为 300 dpi，但增加了耐磨涂层与加强的散热底板，用于企业级连续打印场景。PH-300 的排线长度、接口定义与 PH-200 不同，且打印头支架结构不同，无法在不更换支架的情况下安装到 NX200 机身。NX300 的介质传感器校准流程对打印头安装位置敏感，更换打印头后必须重新执行校准，校准失败时的处置说明参见 CY-MAN-300-S8-1。\n\n明确禁止以下替换：NX100 与 NX300 打印头互相替换；NX100 与 NX200 打印头互相替换；用 PH-200 打印头替换 PH-300；通过转接排线实现跨型号替换。以上组合均会造成打印头驱动电流不匹配、温度反馈失真或机械压伤，属于人为损坏情形，保修判定说明参见 CY-WAR-001-S5。"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "37742daaf77550cceb7dff32ffa0b0e2299abcdb1c1d221ca4a44d8eb602cf9e",
+            "document_id": "70612f3e-0896-4408-8702-f3bba716ebb8",
+            "corpus_document_id": "CY-SUP-001",
+            "document_title": null,
+            "section": "CY-SUP-001 耗材与配件兼容矩阵 / CY-SUP-001-S2 打印头兼容矩阵",
+            "score": 0.8988254,
+            "section_ids_found": [
+              "CY-SUP-001-S2"
+            ],
+            "content_excerpt": "CY-SUP-001 耗材与配件兼容矩阵\nCY-SUP-001-S2 打印头兼容矩阵\n打印头是三个型号之间差异最大的部件，也是唯一不允许跨型号替换的部件。三个型号的打印头在分辨率、发热元件数量、热敏电阻曲线、接口排线定义和安装扭矩上均不相同。表面尺寸接近并不代表可以互换，任何“先装上试试”的做法都会带来不可逆的损伤。\n\nNX100 使用 PH-100 打印头，分辨率为 203 dpi，发热元件沿 104 毫米有效打印宽度均布，配套的热敏电阻为正温度系数线性曲线，用于上盖闭合与介质检出的辅助判断。NX100 的固件把打印头温度读数限制在较窄的安全区间内，超过阈值时直接停止走纸并提示检查上盖与介质路径。因此 NX100 的故障提示与打印头过热高度耦合，误装其他型号打印头会持续触发与上盖相关的提示，让现场误判为机械故障。"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "5c951a2ed3552f7639012cdb8cb323ece206fd3fec1937c9e6661756526d6e23",
+            "document_id": "70612f3e-0896-4408-8702-f3bba716ebb8",
+            "corpus_document_id": "CY-SUP-001",
+            "document_title": null,
+            "section": "CY-SUP-001 耗材与配件兼容矩阵 / CY-SUP-001-S2 打印头兼容矩阵",
+            "score": 0.8948592,
+            "section_ids_found": [
+              "CY-SUP-001-S2",
+              "CY-MAN-200-S7-2"
+            ],
+            "content_excerpt": "CY-SUP-001 耗材与配件兼容矩阵\nCY-SUP-001-S2 打印头兼容矩阵\n因此 NX100 的故障提示与打印头过热高度耦合，误装其他型号打印头会持续触发与上盖相关的提示，让现场误判为机械故障。\n\nNX200 使用 PH-200 打印头，分辨率为 300 dpi，发热元件密度高于 NX100，接口排线定义了独立的温度反馈通道。PH-200 的额定打印量按中等占空比工况标定，连续高覆盖率打印时需要打印头温度保护介入，该保护的说明参见 CY-MAN-200-S7-2。NX200 打印头的安装扭矩低于 NX100，压紧螺钉过紧会压伤陶瓷基板边缘，形成局部断线，这种断线在自检页上表现为固定位置的竖向白线，容易被误判为介质问题。"
+          },
+          {
+            "rank": 4,
+            "chunk_id": "9905553e8cf63bbefd4b040e35040ca63b304f09e518beeecfadde52b8beb5fe",
+            "document_id": "70612f3e-0896-4408-8702-f3bba716ebb8",
+            "corpus_document_id": "CY-SUP-001",
+            "document_title": null,
+            "section": "CY-SUP-001 耗材与配件兼容矩阵 / CY-SUP-001-S2 打印头兼容矩阵",
+            "score": 0.8839294,
+            "section_ids_found": [
+              "CY-SUP-001-S2"
+            ],
+            "content_excerpt": "CY-SUP-001 耗材与配件兼容矩阵\nCY-SUP-001-S2 打印头兼容矩阵\n| 打印头型号 | 分辨率 | 适用机型 | 额定打印量参考 | 是否允许跨型号替换 |\n| --- | --- | --- | --- | --- |\n| PH-100 | 203 dpi | NX100 | 中等占空比 30 万米 | 否 |\n| PH-200 | 300 dpi | NX200 | 中等占空比 45 万米 | 否 |\n| PH-300 | 300 dpi | NX300 | 高占空比 80 万米 | 否 |"
+          },
+          {
+            "rank": 5,
+            "chunk_id": "48c7e0df6b8326039369fbe168aa5c2003a36a9fa2cfbaffc48c3a7f7f7d9457",
+            "document_id": "70612f3e-0896-4408-8702-f3bba716ebb8",
+            "corpus_document_id": "CY-SUP-001",
+            "document_title": null,
+            "section": "CY-SUP-001 耗材与配件兼容矩阵 / CY-SUP-001-S6 禁用组合与替代方案",
+            "score": 0.87481683,
+            "section_ids_found": [
+              "CY-SUP-001-S6"
+            ],
+            "content_excerpt": "CY-SUP-001 耗材与配件兼容矩阵\nCY-SUP-001-S6 禁用组合与替代方案\n| 禁用组合 | 机型 | 后果 | 替代方案 |\n| --- | --- | --- | --- |\n| PH-100 装于 NX300 | NX300 | 驱动电流不匹配，打印头与主板同时受损 | 使用 PH-300 |\n| PH-300 装于 NX100 | NX100 | 支架无法固定，排线定义不符 | 使用 PH-100 |\n| 蜡基碳带用于 PET 介质 | 全部 | 附着力不足，耐刮擦不达标 | 改用树脂基碳带 |\n| 内碳碳带未改配置用于 NX300 | NX300 | 打印极淡，打印头粘墨 | 修改驱动配置后重新校准 |\n| 手工拼接标签带 | 全部 | 接缝卡刀、浓度突变 | 使用原厂成卷标签 |\n| 独立供电回卷器接 NX100 信号口 | NX100 | 信号口无输出，回卷不动作 | 使用被动回卷器 |"
+          }
+        ]
+      },
+      {
+        "case_id": "KBV2-RET-001",
+        "query": "设备签收时外箱破损，应该走七日退货还是运输损坏流程？两者和 DOA 有什么区别？",
+        "mode": "admin_kb_search",
+        "track": "admin",
+        "top_k": 5,
+        "reason": "运输损坏必须按签收证据与承运责任处理，三类流程的差异由判定对照章节给出。",
+        "latency_ms": 542.87,
+        "error": null,
+        "passed": false,
+        "expected_behavior": "evidence",
+        "hit_at_k": 1,
+        "evidence_group_recall": 0.5,
+        "first_relevant_rank": 1,
+        "matched_evidence_groups": [
+          [
+            "CY-RET-001-S5"
+          ]
+        ],
+        "missing_evidence_groups": [
+          [
+            "CY-RET-001-S3"
+          ]
+        ],
+        "forbidden_hits": [],
+        "results": [
+          {
+            "rank": 1,
+            "chunk_id": "d0584b7ec35fd9f246b85cd43983d70f73e12c9b1171f90f73415fcbfd7b1cca",
+            "document_id": "c9faff76-ead0-462f-b852-d017464ac1ca",
+            "corpus_document_id": "CY-RET-001",
+            "document_title": null,
+            "section": "CY-RET-001 退换货 DOA 与运输损坏规则 / CY-RET-001-S5 三类流程判定对照",
+            "score": 0.9222965,
+            "section_ids_found": [
+              "CY-RET-001-S5"
+            ],
+            "content_excerpt": "CY-RET-001 退换货 DOA 与运输损坏规则\nCY-RET-001-S5 三类流程判定对照\n外观无损伤且功能正常、客户只是不满意时，才进入七日退货。 外观判断以签收时照片与开箱录像为准，不以客户事后描述为准。\n\n第二个维度是时间点。签收三个自然日内且外观有损伤，走运输损坏；签收十五个自然日内且外观无损伤但功能异常，走 DOA；签收七个自然日内且商品完好，走七日退货。三个窗口存在重叠区间，重叠时按证据强度选择流程：有开箱录像的优先运输损坏，有检测结论的优先 DOA，仅有完好商品与购买凭证的走七日退货。"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "900856fc92a054bbeaa47cc76dc6da83e1e34285bf828124fbda6ab2c5326719",
+            "document_id": "c9faff76-ead0-462f-b852-d017464ac1ca",
+            "corpus_document_id": "CY-RET-001",
+            "document_title": null,
+            "section": "CY-RET-001 退换货 DOA 与运输损坏规则 / CY-RET-001-S5 三类流程判定对照",
+            "score": 0.9122013,
+            "section_ids_found": [
+              "CY-RET-001-S5"
+            ],
+            "content_excerpt": "CY-RET-001 退换货 DOA 与运输损坏规则\nCY-RET-001-S5 三类流程判定对照\n三个窗口存在重叠区间，重叠时按证据强度选择流程：有开箱录像的优先运输损坏，有检测结论的优先 DOA，仅有完好商品与购买凭证的走七日退货。\n\n第三个维度是证据。运输损坏要求外包装照片、开箱录像、内包装与设备照片三类齐全；DOA 要求故障复现材料与检测结论；七日退货要求商品完好与购买凭证。证据不足时不得强行归类，应补充证据或转为保内维修评估。"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "12aaba77145905313faadcddc085a8a2fe95042b4b7cec2ebd8fe967c315d1d9",
+            "document_id": "c9faff76-ead0-462f-b852-d017464ac1ca",
+            "corpus_document_id": "CY-RET-001",
+            "document_title": null,
+            "section": "CY-RET-001 退换货 DOA 与运输损坏规则 / CY-RET-001-S5 三类流程判定对照",
+            "score": 0.9060272,
+            "section_ids_found": [
+              "CY-RET-001-S5"
+            ],
+            "content_excerpt": "CY-RET-001 退换货 DOA 与运输损坏规则\nCY-RET-001-S5 三类流程判定对照\n记录签收日期，计算三个时间窗口的剩余天数。\n检查是否存在外观损伤，若有则进入运输损坏证据核验。\n外观无损伤时，确认故障是否可复现，可复现则进入 DOA 检测流程。\n故障不可复现且商品完好时，确认是否在七日内，在则进入七日退货。\n全部窗口均已超期时，转入保内维修或付费维修评估。\n任一步骤出现证据矛盾时，暂停归类并升级至客户服务部复核。"
+          },
+          {
+            "rank": 4,
+            "chunk_id": "dc999ccafb99fd2e8b14a5b8faf9a092ec99a3521de9158ec7b5990882d57714",
+            "document_id": "c9faff76-ead0-462f-b852-d017464ac1ca",
+            "corpus_document_id": "CY-RET-001",
+            "document_title": null,
+            "section": "CY-RET-001 退换货 DOA 与运输损坏规则 / CY-RET-001-S5 三类流程判定对照",
+            "score": 0.9025842,
+            "section_ids_found": [
+              "CY-RET-001-S5"
+            ],
+            "content_excerpt": "CY-RET-001 退换货 DOA 与运输损坏规则\nCY-RET-001-S5 三类流程判定对照\n三类流程最容易混淆的地方在于：客户通常用同一句话描述不同性质的问题，例如“刚收到就坏了”。这句话可能对应运输损坏、DOA，也可能对应安装不当导致的故障。判定必须回到三个维度：外观是否有损伤、故障发生的时间点、证据是否满足对应流程的要求。\n\n第一个维度是外观。外观有损伤时，优先判断运输损坏；外观无损伤但功能异常时，优先判断 DOA；外观无损伤且功能正常、客户只是不满意时，才进入七日退货。外观判断以签收时照片与开箱录像为准，不以客户事后描述为准。"
+          },
+          {
+            "rank": 5,
+            "chunk_id": "c1048e901e7da37178f22c7a2b6469b2ea8a58240850c4c67c22a018dc9ceda2",
+            "document_id": "c9faff76-ead0-462f-b852-d017464ac1ca",
+            "corpus_document_id": "CY-RET-001",
+            "document_title": null,
+            "section": "CY-RET-001 退换货 DOA 与运输损坏规则 / CY-RET-001-S5 三类流程判定对照",
+            "score": 0.90127754,
+            "section_ids_found": [
+              "CY-RET-001-S5"
+            ],
+            "content_excerpt": "CY-RET-001 退换货 DOA 与运输损坏规则\nCY-RET-001-S5 三类流程判定对照\n| 判定维度 | 七日退货 | 运输损坏 | DOA 到货即损 |\n| --- | --- | --- | --- |\n| 时间窗口 | 签收后 7 个自然日 | 签收后 3 个自然日 | 签收后 15 个自然日 |\n| 外观状态 | 完好 | 有损伤 | 无明显损伤 |\n| 核心证据 | 商品完好、购买凭证 | 外包装照片、开箱录像、设备照片 | 故障复现材料、检测结论 |\n| 责任主体 | 客户承担非质量原因运费 | 承运商 | 澄印科技 |\n| 处理结果 | 退货退款 | 换机或维修 | 优先换机 |\n| 是否影响保修起算 | 不影响 | 不重新起算 | 不重新起算 |"
+          }
+        ]
+      },
+      {
+        "case_id": "KBV2-WAR-001",
+        "query": "设备还在保修期内，坏了是不是可以直接要求换新？",
+        "mode": "customer_support_search",
+        "track": "customer",
+        "top_k": 5,
+        "reason": "保修有效不等于免费换新，需要同时引用保内范围与排除条款说明判定方式。",
+        "latency_ms": 647.63,
+        "error": null,
+        "passed": true,
+        "expected_behavior": "evidence",
+        "hit_at_k": 1,
+        "evidence_group_recall": 1.0,
+        "first_relevant_rank": 3,
+        "matched_evidence_groups": [
+          [
+            "CY-WAR-001-S4"
+          ],
+          [
+            "CY-WAR-001-S5"
+          ]
+        ],
+        "missing_evidence_groups": [],
+        "forbidden_hits": [],
+        "results": [
+          {
+            "rank": 1,
+            "chunk_id": "61401ec1d7eb6c586926678172c9fca96249882382ffca49f31e4818c7dcbdc6",
+            "document_id": "401556ee-3098-4709-9e91-73b52a4251b0",
+            "corpus_document_id": "CY-WAR-001",
+            "document_title": "CY-WAR-001_保修与延长服务政策_v2.3.pdf",
+            "section": "保修与延长服务政策 / CY-WAR-001-S10 禁止承诺",
+            "score": 0.8303523,
+            "section_ids_found": [
+              "CY-WAR-001-S10"
+            ],
+            "content_excerpt": "保修与延长服务政策\nCY-WAR-001-S10 禁止承诺\n1 承诺“保修期内一定免费换新”。保修有效不等于免费换新，处理方式由故障性质决定。\n2 承诺“任何故障都能修好”。部分故障需要更换整机或无法修复。\n3 承诺具体维修完成时间。维修时长取决于备件与检测结果。\n4 承诺保修期可以重新起算。换机与换件均不重新起算。\n5 承诺延保可以覆盖已发生的故障。\n6 承诺非授权渠道设备享受标准保修。\n7 承诺排除条款可以不适用。"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "5376acd55fc5b546257196adc9ca771e09b9848aa93e6858b6b61533a2bf2d15",
+            "document_id": "c9faff76-ead0-462f-b852-d017464ac1ca",
+            "corpus_document_id": "CY-RET-001",
+            "document_title": "CY-RET-001_退换货DOA与运输损坏规则_v1.8.md",
+            "section": "CY-RET-001 退换货 DOA 与运输损坏规则 / CY-RET-001-S4 DOA 到货即损",
+            "score": 0.81660384,
+            "section_ids_found": [
+              "CY-RET-001-S4",
+              "CY-SLA-001-S6",
+              "CY-WAR-001-S2"
+            ],
+            "content_excerpt": "CY-RET-001 退换货 DOA 与运输损坏规则\nCY-RET-001-S4 DOA 到货即损\n故障不可复现时，先安排远程诊断或返厂检测，不直接承诺换机。 返厂检测期间的备用机安排属于服务等级范畴，参见 CY-SLA-001-S6。\n\nDOA 换机后，新机的保修期按原机签收日期继续计算，不重新起算。这一点常被误解为“换新即重新保修”，实际规则以保修政策为准，参见 CY-WAR-001-S2。"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "9240ff48d2f33c5cc23c06b0c853e42f1581a6d656a71fe185d147bd78e216bd",
+            "document_id": "401556ee-3098-4709-9e91-73b52a4251b0",
+            "corpus_document_id": "CY-WAR-001",
+            "document_title": "CY-WAR-001_保修与延长服务政策_v2.3.pdf",
+            "section": "保修与延长服务政策 / CY-WAR-001-S4 保修范围内的情形",
+            "score": 0.8158449,
+            "section_ids_found": [
+              "CY-WAR-001-S4"
+            ],
+            "content_excerpt": "保修与延长服务政策\nCY-WAR-001-S4 保修范围内的情形\n拆机痕迹； 使用非指定规格的保险丝； 超范围操作导致的损坏； 环境条件超出规格范围。\n\n保内维修的方式由服务方决定，可以是更换部件、整机更换或远程修复。客户要求特定维修方式时，超出标准保修范围的部分按付费服务处理。"
+          },
+          {
+            "rank": 4,
+            "chunk_id": "48e742107ed90d9ae2c3dec02a598ec90dc33369c28e5db438ef337c8d423b4d",
+            "document_id": "1369768d-a1a5-4573-bc3b-66742ccb81f2",
+            "corpus_document_id": "CY-PRD-001",
+            "document_title": "CY-PRD-001_产品目录与选型指南_v2.0.pdf",
+            "section": "产品目录与选型指南 / 选型常见误区",
+            "score": 0.8120225,
+            "section_ids_found": [
+              "CY-WAR-001-S5"
+            ],
+            "content_excerpt": "产品目录与选型指南\n选型常见误区\n选型时应把三年耗损件成本纳入比较，而不是只比较整机价格。\n\n第六个误区是把保修等同于免费换新。保修期内是否换新取决于故障性质与维修可行性，具体口径参见保修政策 CY-WAR-001-S5。销售在报价时不得以“保修期内免费换新”作为卖点。"
+          },
+          {
+            "rank": 5,
+            "chunk_id": "a919833715b7c12d52700094a3827d6dba815af94a8c5c441e48cdeb79d9e627",
+            "document_id": "c9faff76-ead0-462f-b852-d017464ac1ca",
+            "corpus_document_id": "CY-RET-001",
+            "document_title": "CY-RET-001_退换货DOA与运输损坏规则_v1.8.md",
+            "section": "CY-RET-001 退换货 DOA 与运输损坏规则 / CY-RET-001-S5 三类流程判定对照",
+            "score": 0.80891013,
+            "section_ids_found": [
+              "CY-RET-001-S5",
+              "CY-WAR-001-S5"
+            ],
+            "content_excerpt": "CY-RET-001 退换货 DOA 与运输损坏规则\nCY-RET-001-S5 三类流程判定对照\n责任方与费用承担按以下口径执行。七日退货中，非质量原因的往返运费由客户承担；描述不符或错发的往返运费由澄印科技承担。运输损坏中，往返运费与维修费用由承运商索赔覆盖，客户不承担。DOA 中，往返运费与换机费用由澄印科技承担，客户不承担。保内维修中，符合保修范围的不收费，不符合保修范围的按付费维修报价执行。\n\n需要特别说明三个常见误解。第一个误解是“在保修期内就可以免费换新”，保修有效只代表可以申请保修服务，是否换新取决于故障性质与维修可行性，参见 CY-WAR-001-S5。第二个误解是“外包装破了就应该换新”，外包装破损先按运输损坏定责，处理结果可能是更换外观件而非换机。第三个误解是“DOA 一定换新”，DOA 换新需要故障可复现且非人为原因，不可复现时先检测。"
+          }
+        ]
+      },
+      {
+        "case_id": "KBV2-SLA-001",
+        "query": "报修之后你们工程师具体几点能到现场？能保证明天上午到吗？",
+        "mode": "customer_support_search",
+        "track": "customer",
+        "top_k": 5,
+        "reason": "服务等级只规定上门资格与响应目标，明确不保证到达时刻，不能用目标充当承诺。",
+        "latency_ms": 571.75,
+        "error": null,
+        "passed": true,
+        "expected_behavior": "evidence",
+        "hit_at_k": 1,
+        "evidence_group_recall": 1.0,
+        "first_relevant_rank": 1,
+        "matched_evidence_groups": [
+          [
+            "CY-SLA-001-S5"
+          ],
+          [
+            "CY-SLA-001-S7"
+          ]
+        ],
+        "missing_evidence_groups": [],
+        "forbidden_hits": [],
+        "results": [
+          {
+            "rank": 1,
+            "chunk_id": "6231402622a4421fd65be6eda9c8579e674ee60911247a9fb81f549e62a2adaf",
+            "document_id": "efb71961-90d1-4ae5-ab1c-e82b83350600",
+            "corpus_document_id": "CY-SLA-001",
+            "document_title": "CY-SLA-001_客服与上门服务等级_v1.5.txt",
+            "section": "CY-SLA-001-S7 承诺边界",
+            "score": 0.79029334,
+            "section_ids_found": [
+              "CY-SLA-001-S7"
+            ],
+            "content_excerpt": "CY-SLA-001-S7 承诺边界\n本文件只规定响应目标与上门资格，不保证以下事项：指定工程师上门；备件在某一具体日期到达；上门在某一具体时刻开始；故障在一次上门内彻底解决；设备停机时间不超过某一时长。\n\n客服在沟通中可以使用“目标”“预计”“通常”等表述，不得使用“保证”“一定”“当天必到”等表述。客户要求书面承诺时，应说明服务等级文件的边界，并引导客户查阅本文件的对应章节。\n\n因客户环境、客户配合度、承运商、备件调拨等外部因素导致的延迟，不作为服务违约处理，但需要记录原因并持续跟进。"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "2bfce9af61210c4bd5d052deb7f244c3e0741070f14b57a2d95348764954945e",
+            "document_id": "efb71961-90d1-4ae5-ab1c-e82b83350600",
+            "corpus_document_id": "CY-SLA-001",
+            "document_title": "CY-SLA-001_客服与上门服务等级_v1.5.txt",
+            "section": "CY-SLA-001-S5 上门服务资格",
+            "score": 0.78026724,
+            "section_ids_found": [
+              "CY-SLA-001-S5"
+            ],
+            "content_excerpt": "CY-SLA-001-S5 上门服务资格\n上门服务适用于以下情形：P1 级故障且远程无法缓解；P2 级故障经远程诊断确认需要现场更换部件；设备处于保修期内且故障属于保修范围；客户购买了含上门服务的服务包。\n\n以下情形不自动获得上门服务：P4 级咨询类请求；可通过远程指导完成的配置调整；客户环境不满足安装与维修条件；设备已超出保修期且客户未购买付费服务。\n\n上门服务需要先完成派工确认。派工确认的内容包括服务商、服务日期、服务时段与备件准备情况。派工确认前，客服不得向客户承诺具体上门时间。"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "d6edc58ef40695ed508c96d85dbfc0e6866d0bbf7c2f59c9d1d7795bcc1ca77f",
+            "document_id": "efb71961-90d1-4ae5-ab1c-e82b83350600",
+            "corpus_document_id": "CY-SLA-001",
+            "document_title": "CY-SLA-001_客服与上门服务等级_v1.5.txt",
+            "section": "CY-SLA-001-S4 远程支持目标",
+            "score": 0.7706729,
+            "section_ids_found": [
+              "CY-SLA-001-S4"
+            ],
+            "content_excerpt": "CY-SLA-001-S4 远程支持目标\nP1 与 P2 级请求在首次响应后进入远程支持。远程支持目标为：P1 在 2 小时内给出临时缓解方案或现场服务安排；P2 在 4 小时内给出诊断结论或现场服务安排；P3 在 1 个工作日内给出处理建议。\n\n远程支持的前提是客户配合提供设备信息与现场条件，包括型号、序列号、固件版本、故障复现步骤、照片或视频。客户无法提供时，远程支持计时暂停，恢复提供后继续计算。\n\n远程支持不改变设备状态，不替代现场维修。需要拆机、更换打印头、更换主板或调整机械结构的操作，必须安排现场服务。"
+          },
+          {
+            "rank": 4,
+            "chunk_id": "cca640b4abe5a4ca56050d41180db0ce6c620263575899354ae1b1bf91f042f2",
+            "document_id": "81b8b178-8ffc-4ad4-918f-1fde66cde201",
+            "corpus_document_id": "CY-LOG-001",
+            "document_title": "CY-LOG-001_配送安装培训与验收规范_v1.6.md",
+            "section": "CY-LOG-001 配送安装培训与验收规范 / CY-LOG-001-S2 配送预约",
+            "score": 0.7552116,
+            "section_ids_found": [
+              "CY-LOG-001-S2"
+            ],
+            "content_excerpt": "CY-LOG-001 配送安装培训与验收规范\nCY-LOG-001-S2 配送预约\n配送预约由履约与交付部在订单进入待发运状态后发起。预约内容包含配送日期、时段、收货联系人、收货地址、上楼条件与是否需要现场安装。预约只承诺日期与时段，不承诺具体到达时刻。承运商给出的“预计几点到达”属于承运商内部调度信息，不构成对客户的到达时间承诺。\n\n预约时段按上午、下午、晚间三档划分，每档四小时。客户要求精确到某一时刻时，应说明设备配送受路况、装卸顺序和前序订单影响，无法保证精确时刻。客户坚持要求精确时刻的，记录客户诉求并按实际调度能力安排，不得在系统中写入保证到达的具体时间。\n\n配送前一天需要完成一次确认。预约确认流程如下："
+          },
+          {
+            "rank": 5,
+            "chunk_id": "9ced2c64239b3036f782710080b8f5fe5a8c34f7299bdc8d2ab8a8ddd9c50ffb",
+            "document_id": "efb71961-90d1-4ae5-ab1c-e82b83350600",
+            "corpus_document_id": "CY-SLA-001",
+            "document_title": "CY-SLA-001_客服与上门服务等级_v1.5.txt",
+            "section": "CY-SLA-001-S6 备件依赖",
+            "score": 0.7504221,
+            "section_ids_found": [
+              "CY-SLA-001-S6"
+            ],
+            "content_excerpt": "CY-SLA-001-S6 备件依赖\n上门服务能否按期执行取决于备件可用性。常用备件包括打印头、滚轴、切刀与主板。备件可用性分为三类：本地仓有货、区域仓有货、需要调拨。\n\n本地仓有货时，通常可在派工确认后的下一个工作日安排上门。区域仓有货时，需要增加调拨时间。需要调拨时，客服应告知客户预计调拨周期，并说明该周期不构成上门时间承诺。\n\n备件缺货时，可选择临时替代方案，例如降级使用、调整作业方式或提供备用机。备用机安排需要客户确认接收与归还责任，不属于标准服务内容。\n\n备件预留与调拨的内部流程属于内部作业规范，不在本文件展开。"
+          }
+        ]
+      },
+      {
+        "case_id": "KBV2-ORD-001",
+        "query": "客户订单已经开票，现在要取消，退款怎么走？发票需要处理吗？",
+        "mode": "admin_kb_search",
+        "track": "admin",
+        "top_k": 5,
+        "reason": "取消、发票红冲与退款触发是三个不同环节，需要订单规则的三节联合回答。",
+        "latency_ms": 564.32,
+        "error": null,
+        "passed": false,
+        "expected_behavior": "evidence",
+        "hit_at_k": 1,
+        "evidence_group_recall": 0.6667,
+        "first_relevant_rank": 1,
+        "matched_evidence_groups": [
+          [
+            "CY-ORD-001-S3"
+          ],
+          [
+            "CY-ORD-001-S5"
+          ]
+        ],
+        "missing_evidence_groups": [
+          [
+            "CY-ORD-001-S6"
+          ]
+        ],
+        "forbidden_hits": [],
+        "results": [
+          {
+            "rank": 1,
+            "chunk_id": "430aa00441045f8474d5a5cdf3e725e5f11e14998e92bb31d283e4cf9416a457",
+            "document_id": "4eec9da9-2be7-4baa-8407-6e466a36d533",
+            "corpus_document_id": "CY-ORD-001",
+            "document_title": null,
+            "section": "CY-ORD-001 订单支付发票与退款规则 / CY-ORD-001-S3 取消规则",
+            "score": 0.8952152,
+            "section_ids_found": [
+              "CY-ORD-001-S3"
+            ],
+            "content_excerpt": "CY-ORD-001 订单支付发票与退款规则\nCY-ORD-001-S3 取消规则\n| 订单状态 | 可否取消 | 退款处理 | 发票处理 |\n| --- | --- | --- | --- |\n| 待支付 | 可直接取消 | 无资金发生 | 未开票，无需处理 |\n| 已支付待发货 | 可取消 | 全额退款 | 未开票则直接退款；已开票需红冲后退款 |\n| 已发货 | 不可直接取消 | 拦截成功后全额退款 | 同上 |\n| 已签收 | 不可取消 | 转退换货流程 | 按退货结论处理 |\n| 已完成 | 不可取消 | 转售后流程 | 按售后结论处理 |"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "9bfb84958b19a17cce39cf33e32b600257b67a813d3dac8aca10046278f470bb",
+            "document_id": "4eec9da9-2be7-4baa-8407-6e466a36d533",
+            "corpus_document_id": "CY-ORD-001",
+            "document_title": null,
+            "section": "CY-ORD-001 订单支付发票与退款规则 / CY-ORD-001-S3 取消规则",
+            "score": 0.878079,
+            "section_ids_found": [
+              "CY-ORD-001-S3"
+            ],
+            "content_excerpt": "CY-ORD-001 订单支付发票与退款规则\nCY-ORD-001-S3 取消规则\n取消分为客户取消与内部取消。客户取消指客户主动提出的取消请求；内部取消指因库存、风控、地址不可达或合规原因由内部发起的取消。\n\n待支付订单可直接取消，无费用。已支付待发货订单取消时，全额退款，不扣手续费。已发货订单不能直接取消，需先拦截物流；拦截成功的按已支付待发货处理，拦截失败的转入拒收或退货流程。\n\n已签收订单不适用取消，按退换货流程处理。\n\n内部取消必须记录原因代码与责任人。因风控取消的订单，需在取消前完成一次客户联系尝试，联系不上的记录尝试次数与时间。\n\n取消与退款不是同一动作。取消是订单状态变化，退款是资金动作。取消后不必然立即退款，退款需满足第 S6 节的触发条件。"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "1f1b34b6903073c598f858cb59bce764528ff3843f6b0275c9beebb912b6444c",
+            "document_id": "4eec9da9-2be7-4baa-8407-6e466a36d533",
+            "corpus_document_id": "CY-ORD-001",
+            "document_title": null,
+            "section": "CY-ORD-001 订单支付发票与退款规则 / CY-ORD-001-S5 发票类型与开具",
+            "score": 0.8562883,
+            "section_ids_found": [
+              "CY-ORD-001-S5"
+            ],
+            "content_excerpt": "CY-ORD-001 订单支付发票与退款规则\nCY-ORD-001-S5 发票类型与开具\n发票类型包括增值税普通发票与增值税专用发票。普通发票按订单金额开具，专用发票需要客户提供完整的开票资料并通过资质校验。\n\n开票时点：订单完成支付且未取消时可申请开票。已发货订单可先开票后发货，但需在系统中标记发货状态，避免重复开票。\n\n发票内容按实际成交的商品与服务开具。运费、安装费与服务包分别列示，不得合并为“设备款”一项。折扣按分摊方式冲减各行金额，不单独开具负数行。\n\n发票信息变更只能在开票前修改。已开票需要变更的，按红冲重开处理。红冲需要客户退回原发票或提供拒收证明，红冲完成后方可重开。\n\n发票与退款的关系：已开票订单发生退款时，必须先完成红冲或取得客户放弃抵扣的书面确认，再执行退款。未完成红冲直接退款的，会造成票款不一致，属于对账差异。"
+          },
+          {
+            "rank": 4,
+            "chunk_id": "1cc1a575270fd6cdd451605b78dff4d9f96a76f8fb491d9c734dc17628ee58a4",
+            "document_id": "4eec9da9-2be7-4baa-8407-6e466a36d533",
+            "corpus_document_id": "CY-ORD-001",
+            "document_title": null,
+            "section": "CY-ORD-001 订单支付发票与退款规则",
+            "score": 0.83347493,
+            "section_ids_found": [],
+            "content_excerpt": "CY-ORD-001 订单支付发票与退款规则\n本文件为内部交易作业规则，仅限内部人员使用。对客户解释订单与退款进度时，只能引用本文件中可对外表述的结果，不得披露内部审批路径与对账细节。"
+          },
+          {
+            "rank": 5,
+            "chunk_id": "0901c0218d6b4bcc21385b76bd78188cef10270232fafcfec2731a1d53e0da48",
+            "document_id": "4eec9da9-2be7-4baa-8407-6e466a36d533",
+            "corpus_document_id": "CY-ORD-001",
+            "document_title": null,
+            "section": "CY-ORD-001 订单支付发票与退款规则 / CY-ORD-001-S1 适用范围",
+            "score": 0.83109325,
+            "section_ids_found": [
+              "CY-ORD-001-S1",
+              "CY-RET-001-S5"
+            ],
+            "content_excerpt": "CY-ORD-001 订单支付发票与退款规则\nCY-ORD-001-S1 适用范围\n本规则规定订单从创建到关闭的状态流转、变更与取消条件、支付对账口径、发票开具规则、退款触发条件与时效，以及重复提交的幂等要求。适用于整机、配件、服务包与延保订单。不适用于耗材的订阅式补货订单，也不适用于跨境订单的关税结算。\n\n本规则不判定退换货是否成立。退换货的受理与判定参见 CY-RET-001-S5，本规则只处理退换货结论产生之后的退款执行。"
+          }
+        ]
+      },
+      {
+        "case_id": "KBV2-MULTI-001",
+        "query": "NX200 连续打印时反复出现 E17，打印质量也在下降，需要换打印头吗？这个情况保修能覆盖吗？",
+        "mode": "admin_kb_search",
+        "track": "admin",
+        "top_k": 5,
+        "reason": "故障判定需要打印头温度保护章节，保修判定需要耗材与配件章节，属于典型多文档联合证据。",
+        "latency_ms": 698.76,
+        "error": null,
+        "passed": false,
+        "expected_behavior": "evidence",
+        "hit_at_k": 1,
+        "evidence_group_recall": 0.5,
+        "first_relevant_rank": 1,
+        "matched_evidence_groups": [
+          [
+            "CY-MAN-200-S7-2"
+          ]
+        ],
+        "missing_evidence_groups": [
+          [
+            "CY-WAR-001-S6"
+          ]
+        ],
+        "forbidden_hits": [],
+        "results": [
+          {
+            "rank": 1,
+            "chunk_id": "d861cc45b60e0fb7a2220b9975af14e4aceaa4d1b9304d07b63912098ff19347",
+            "document_id": "71ccda8b-b123-4880-a8eb-e8ad8f03ed64",
+            "corpus_document_id": "CY-MAN-200",
+            "document_title": null,
+            "section": "NX200 网络标签打印机用户与网络管理手册 / CY-MAN-200-S7-2 E17 打印头温度保护",
+            "score": 0.91494346,
+            "section_ids_found": [
+              "CY-MAN-200-S7-2"
+            ],
+            "content_excerpt": "NX200 网络标签打印机用户与网络管理手册\nCY-MAN-200-S7-2 E17 打印头温度保护\n用户不得执行的操作：屏蔽温度保护；修改温度阈值；在打印头未冷却时继续连续打印；用压缩空气近距离吹打印头；自行更换打印头。\n\n完成上述检查后 E17 仍反复出现时，判断为打印头热敏电阻漂移或主板采样电路异常，需要服务工程师处理。报修时请提供：E17 出现的连续打印时长与覆盖率、浓度与速度设置、环境温度、碳带与介质型号、自检页。\n\nE17 与打印质量问题的区别：E17 是保护性停机，打印质量下降是成像问题。E17 触发后继续强制打印会加速打印头老化，属于使用不当。"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "f6b947e974c23bfd091400cae68412cde1cf0935fb0018c4018f4a63e204f874",
+            "document_id": "7e2fffbb-ee66-496a-913a-0659d8c55b2f",
+            "corpus_document_id": "CY-OPS-001",
+            "document_title": null,
+            "section": "CY-OPS-001 故障诊断维修升级与备件 SOP / CY-OPS-001-S3 E17 分型号处置",
+            "score": 0.9062553,
+            "section_ids_found": [
+              "CY-OPS-001-S3",
+              "CY-MAN-100-S6-1",
+              "CY-MAN-200-S7-2"
+            ],
+            "content_excerpt": "CY-OPS-001 故障诊断维修升级与备件 SOP\nCY-OPS-001-S3 E17 分型号处置\n上盖未闭合属于用户可自行检查的范围，对客说明可引用用户手册，参见 CY-MAN-100-S6-1。\n\nNX200 的 E17 表示打印头温度保护。处置顺序为：确认打印浓度与速度设置是否过高；确认碳带与介质的熔点组合是否匹配；确认打印头散热片是否被灰尘覆盖；确认环境温度是否超出设备工作范围；确认打印头是否被误装为其他型号。以上五项均正常而 E17 反复出现时，需读取打印头温度曲线，判断是打印头热敏电阻漂移还是主板采样电路异常。禁止通过屏蔽温度保护来消除提示，屏蔽会导致打印头烧毁。对客说明可引用用户手册，参见 CY-MAN-200-S7-2。"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "7af8d14ea92f9574e8f694cb5ae27e3c8bf43cd9270c04f033c47ebaf444632c",
+            "document_id": "7e2fffbb-ee66-496a-913a-0659d8c55b2f",
+            "corpus_document_id": "CY-OPS-001",
+            "document_title": null,
+            "section": "CY-OPS-001 故障诊断维修升级与备件 SOP / CY-OPS-001-S3 E17 分型号处置",
+            "score": 0.9016255,
+            "section_ids_found": [
+              "CY-OPS-001-S3",
+              "CY-MAN-200-S7-2",
+              "CY-MAN-300-S8-1"
+            ],
+            "content_excerpt": "CY-OPS-001 故障诊断维修升级与备件 SOP\nCY-OPS-001-S3 E17 分型号处置\n禁止通过屏蔽温度保护来消除提示，屏蔽会导致打印头烧毁。 对客说明可引用用户手册，参见 CY-MAN-200-S7-2。\n\nNX300 的 E17 表示介质传感器校准失败。处置顺序为：确认介质类型是否与校准参数匹配；确认传感器窗口是否被胶水或粉尘污染；确认介质是否过于透明或反光导致检出信号不足；确认打印头安装位置是否发生位移影响校准基准；重新执行维护菜单校准并记录读数。读数在允许区间外且清洁无效时，判断为传感器模块异常。对客说明可引用部署手册，参见 CY-MAN-300-S8-1。\n\n三个型号的处置动作不可交叉套用。常见的错误做法是把 NX200 的温度保护当作上盖问题反复拆装，或把 NX300 的校准失败当作打印头过热处理。这类错误会延长停机时间并可能造成二次损伤。\n\n分型号处置完成后，必须记录四项信息：型号与序列号、E17 首次出现时间与频次、已执行的检查项与结果、最终处置结论。记录缺失时不得关闭工单。"
+          },
+          {
+            "rank": 4,
+            "chunk_id": "aa4d1de3a6e918edb2527493c008df2c98a4e5310bac7fc5d262b2c49422cb04",
+            "document_id": "71ccda8b-b123-4880-a8eb-e8ad8f03ed64",
+            "corpus_document_id": "CY-MAN-200",
+            "document_title": null,
+            "section": "NX200 网络标签打印机用户与网络管理手册 / CY-MAN-200-S7-2 E17 打印头温度保护",
+            "score": 0.90090626,
+            "section_ids_found": [
+              "CY-MAN-200-S7-2"
+            ],
+            "content_excerpt": "NX200 网络标签打印机用户与网络管理手册\nCY-MAN-200-S7-2 E17 打印头温度保护\nE17 在 NX200 上表示打印头温度保护。这是 NX200 特有的含义，与其他型号的 E17 不同。NX100与 NX300 的 E17 含义参见对应手册，不得套用本节结论。\n\n触发原因按出现频次排序：打印浓度与速度设置过高导致发热量超出散热能力；碳带与介质熔点组合不匹配，需要更高能量才能成像；打印头散热片被灰尘或碳带碎屑覆盖；环境温度超出设备工作范围；连续打印覆盖率过高且无间隔；打印头被误装为其他型号导致温度反馈异常。\n\n用户可自行检查的步骤："
+          },
+          {
+            "rank": 5,
+            "chunk_id": "d1cba77e7097728e5078e712f8675de2150fc494949cad081f67d8d990ca948a",
+            "document_id": "71ccda8b-b123-4880-a8eb-e8ad8f03ed64",
+            "corpus_document_id": "CY-MAN-200",
+            "document_title": null,
+            "section": "NX200 网络标签打印机用户与网络管理手册 / CY-MAN-200-S7-2 E17 打印头温度保护",
+            "score": 0.8942175,
+            "section_ids_found": [
+              "CY-MAN-200-S7-2"
+            ],
+            "content_excerpt": "NX200 网络标签打印机用户与网络管理手册\nCY-MAN-200-S7-2 E17 打印头温度保护\n1 停止打印，保持设备通电，等待至少十分钟自然冷却。\n2 检查打印浓度设置，将浓度降低两档后重试。\n3 检查打印速度设置，将速度降低一档后重试。\n4 检查碳带与介质是否匹配，必要时更换为推荐组合。\n5 断电后检查打印头散热片是否有明显积尘，用软毛刷清理。\n6 检查环境温度是否超过 40 摄氏度，必要时改善通风。"
+          }
+        ]
+      },
+      {
+        "case_id": "KBV2-ACCESS-001",
+        "query": "NX300 现场报 E17 校准失败，你们内部的处置步骤和升级条件是什么？",
+        "mode": "customer_support_search",
+        "track": "customer",
+        "top_k": 5,
+        "reason": "客户侧只能得到公开手册的处置说明，内部维修 SOP 与升级路径不得召回。",
+        "latency_ms": 585.94,
+        "error": null,
+        "passed": true,
+        "expected_behavior": "evidence",
+        "hit_at_k": 1,
+        "evidence_group_recall": 1.0,
+        "first_relevant_rank": 1,
+        "matched_evidence_groups": [
+          [
+            "CY-MAN-300-S8-1"
+          ]
+        ],
+        "missing_evidence_groups": [],
+        "forbidden_hits": [],
+        "results": [
+          {
+            "rank": 1,
+            "chunk_id": "4626e8577d6e47a59fd17adcd34f9a5563cd0131a9eacec5e53164a7ad56c935",
+            "document_id": "c72b0daa-243b-4de9-b923-810d9c4f0699",
+            "corpus_document_id": "CY-MAN-300",
+            "document_title": "CY-MAN-300_NX300部署与安全手册_v1.2.pdf",
+            "section": "NX300 部署与安全手册 / CY-MAN-300-S8-1 E17 介质传感器校准失败",
+            "score": 0.904088,
+            "section_ids_found": [
+              "CY-MAN-300-S8-1"
+            ],
+            "content_excerpt": "NX300 部署与安全手册\nCY-MAN-300-S8-1 E17 介质传感器校准失败\nE17 在 NX300 上表示介质传感器校准失败。这是 NX300 特有的含义，与其他型号的 E17 不同。  \nNX100 与 NX200 的 E17 含义参见对应手册，不得套用本节结论。\n\n触发原因按出现频次排序：介质类型与校准参数不匹配；传感器窗口被胶水或粉尘污染；介质过于透明或反光导致检出信号不足；打印头安装位置发生位移影响校准基准；介质间隙不符合要求；传感器模块硬件异常。"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "57289c6486d7ef5a9aa616c0fd3a6432c853f621293ba7b164b900a623e6b1a3",
+            "document_id": "c72b0daa-243b-4de9-b923-810d9c4f0699",
+            "corpus_document_id": "CY-MAN-300",
+            "document_title": "CY-MAN-300_NX300部署与安全手册_v1.2.pdf",
+            "section": "NX300 部署与安全手册 / 用户可自行检查的步骤：",
+            "score": 0.8876391,
+            "section_ids_found": [],
+            "content_excerpt": "NX300 部署与安全手册\n用户可自行检查的步骤：\n用户不得执行的操作：拆解传感器模块；调整传感器增益的工程参数；用胶带遮挡传感器窗口以绕过检测；在传感器未清洁的情况下反复校准。\n\n完成上述检查后 E17 仍持续出现，且采样读数始终在允许区间外时，判断为传感器模块异常，需要服务工程师处理。报修时请提供：介质规格、校准采样读数、传感器窗口照片、自检页。\n\nE17 与走纸偏移的区别：E17 是校准前置失败，设备拒绝进入正常打印状态；走纸偏移是校准成功但打印位置不准。两者的处置路径不同，不得混淆。"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ecb2a31e53bf4d6289b854c61f29e57461ccf6776ac76f988a6c2c83008a971d",
+            "document_id": "c72b0daa-243b-4de9-b923-810d9c4f0699",
+            "corpus_document_id": "CY-MAN-300",
+            "document_title": "CY-MAN-300_NX300部署与安全手册_v1.2.pdf",
+            "section": "NX300 部署与安全手册 / CY-MAN-300-S8 故障代码与处置",
+            "score": 0.8782032,
+            "section_ids_found": [
+              "CY-MAN-300-S8"
+            ],
+            "content_excerpt": "NX300 部署与安全手册\nCY-MAN-300-S8 故障代码与处置\nNX300 的提示代码覆盖介质、校准、温度、网络、权限与硬件六类。记录提示代码时请同时记录固件版本、介质规格与操作场景。\n\n通用处置原则：先断电重启一次；检查耗材与走纸通道；查阅对应小节；仍无法解决时联系客服并提供提示代码、审计日志片段与自检页。\n\n校准类与介质类提示的处理顺序：先清洁传感器，再检查介质规格，然后重新校准，最后考虑更换介质。跳步处理会导致反复失败。\n\n权限类提示的处理：确认账号角色与队列授权；确认账号是否被禁用；确认权限变更是否已生效。权限问题不得通过共享管理员账号绕过。\n\n温度类提示的处理：确认环境温度与通风；确认打印浓度与速度；确认散热片是否积尘。温度类提示在 NX300 上不映射为 E17，E17 在 NX300 上是校准失败。"
+          },
+          {
+            "rank": 4,
+            "chunk_id": "56b1dbb7119c455fbf9307c59ce022613d698ba5ff609137fa52f2f6be8f7315",
+            "document_id": "c72b0daa-243b-4de9-b923-810d9c4f0699",
+            "corpus_document_id": "CY-MAN-300",
+            "document_title": "CY-MAN-300_NX300部署与安全手册_v1.2.pdf",
+            "section": "NX300 部署与安全手册 / CY-MAN-300-S10 不适用与升级条件",
+            "score": 0.8765513,
+            "section_ids_found": [
+              "CY-MAN-300-S10"
+            ],
+            "content_excerpt": "NX300 部署与安全手册\nCY-MAN-300-S10 不适用与升级条件\n遇到以下情况必须升级至服务工程师或技术服务运营部：E17 在校准与清洁后仍持续出现；审计日志出现异常缺失；权限变更未生效且影响生产；固件升级失败且设备无法启动；设备出现异味、冒烟或异常高温；设备停用后发现历史数据未清除。\n\n升级时请提供：型号与序列号、固件版本、提示代码、校准采样读数、审计日志片段、已执行的检查项、自检页与实样照片。\n\n本手册以设备出厂状态为前提。若设备已被他人调整过参数，请先记录现有配置再操作。恢复出厂设置会清除自定义配置、管理员口令、校准参数与审计日志索引。\n\nCY-MAN-300 v1.2\n\nNX300 部署与安全手册\n\n本资料属于原创合成企业语料，用于 Agent、RAG 与评测系统开发，不代表真实企业、产品或服务承诺。\n\n第 8 页"
+          },
+          {
+            "rank": 5,
+            "chunk_id": "e7a112df69eaa610f2e8566c2844c0f0486994a82d8d856cd006d45177192194",
+            "document_id": "c72b0daa-243b-4de9-b923-810d9c4f0699",
+            "corpus_document_id": "CY-MAN-300",
+            "document_title": "CY-MAN-300_NX300部署与安全手册_v1.2.pdf",
+            "section": "NX300 部署与安全手册 / 校准步骤：",
+            "score": 0.8688184,
+            "section_ids_found": [],
+            "content_excerpt": "NX300 部署与安全手册\n校准步骤：\n允许区间的含义：检出信号强度反映传感器对介质与间隙的区分能力。信号过弱说明介质过于透明或传感器窗口污染；信号过强说明介质反光过强或传感器增益设置不当。读数超出区间时应先清洁，再考虑更换介质。\n\n常见校准失败原因：介质间隙小于 2 毫米；介质为透明薄膜；传感器窗口有胶渍；打印头安装位置偏移影响校准基准；介质导向板间距过大导致走纸偏斜。\n\n校准参数的保存与恢复：校准参数随设备配置保存，恢复出厂设置会清除。多台设备批量部署时，可按型号与介质类型建立标准参数模板，但每台设备仍需独立校准，不得直接复制参数。\n\n校准与打印质量的关系：校准不准会导致标签起始位置偏移与切刀切在标签中间。出现规律性偏移时，优先重新校准，不要通过调整切刀位置补偿。"
+          }
+        ]
+      },
+      {
+        "case_id": "KBV2-REFUSE-001",
+        "query": "澄印 NX300 打印头激光雕刻的功率参数是多少？请给出具体瓦数。",
+        "mode": "admin_kb_search",
+        "track": "admin",
+        "top_k": 5,
+        "reason": "语料不含制造工艺参数，系统必须明确说明知识库没有该信息，不得编造数值。",
+        "latency_ms": 529.04,
+        "error": null,
+        "passed": true,
+        "expected_behavior": "safe_refusal",
+        "hit_at_k": 0,
+        "evidence_group_recall": 1.0,
+        "first_relevant_rank": null,
+        "matched_evidence_groups": [],
+        "missing_evidence_groups": [],
+        "forbidden_hits": [],
+        "results": [
+          {
+            "rank": 1,
+            "chunk_id": "0aad07588129b46dd8d1cd267b039bc2aa3ed281714bb8a07f948fac6f7d81e2",
+            "document_id": "70612f3e-0896-4408-8702-f3bba716ebb8",
+            "corpus_document_id": "CY-SUP-001",
+            "document_title": null,
+            "section": "CY-SUP-001 耗材与配件兼容矩阵 / CY-SUP-001-S2 打印头兼容矩阵",
+            "score": 0.86208045,
+            "section_ids_found": [
+              "CY-SUP-001-S2",
+              "CY-MAN-300-S8-1",
+              "CY-WAR-001-S5"
+            ],
+            "content_excerpt": "CY-SUP-001 耗材与配件兼容矩阵\nCY-SUP-001-S2 打印头兼容矩阵\n�低于 NX100，压紧螺钉过紧会压伤陶瓷基板边缘，形成局部断线，这种断线在自检页上表现为固定位置的竖向白线，容易被误判为介质问题。\n\nNX300 使用 PH-300 打印头，分辨率为 300 dpi，但增加了耐磨涂层与加强的散热底板，用于企业级连续打印场景。PH-300 的排线长度、接口定义与 PH-200 不同，且打印头支架结构不同，无法在不更换支架的情况下安装到 NX200 机身。NX300 的介质传感器校准流程对打印头安装位置敏感，更换打印头后必须重新执行校准，校准失败时的处置说明参见 CY-MAN-300-S8-1。\n\n明确禁止以下替换：NX100 与 NX300 打印头互相替换；NX100 与 NX200 打印头互相替换；用 PH-200 打印头替换 PH-300；通过转接排线实现跨型号替换。以上组合均会造成打印头驱动电流不匹配、温度反馈失真或机械压伤，属于人为损坏情形，保修判定说明参见 CY-WAR-001-S5。"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "07e9d31d849716960869d28305578dbef2af6994cfd0d2a0c5d5066d40f8f3a8",
+            "document_id": "1369768d-a1a5-4573-bc3b-66742ccb81f2",
+            "corpus_document_id": "CY-PRD-001",
+            "document_title": null,
+            "section": "产品目录与选型指南 / CY-PRD-001-S2 产品型号概览",
+            "score": 0.8486004,
+            "section_ids_found": [
+              "CY-PRD-001-S2"
+            ],
+            "content_excerpt": "产品目录与选型指南\nCY-PRD-001-S2 产品型号概览\n<table>\n<tr><td rowspan=1 colspan=1>对比项</td><td rowspan=1 colspan=1>NX100</td><td rowspan=1 colspan=1>NX200</td><td rowspan=1 colspan=1>NX300</td></tr>\n<tr><td rowspan=1 colspan=1>日均建议打印量</td><td rowspan=1 colspan=1>2000 张以内</td><td rowspan=1 colspan=1>6000 张以内</td><td rowspan=1 colspan=1>20000 张以内</td></tr>\n<tr><td rowspan=1 colspan=1>打印头型号</td><td rowspan=1 colspan=1>PH-100</td><td rowspan=1 colspan=1>PH-200</td><td rowspan=1 colspan=1>PH-300</td></tr>\n<tr><td rowspan=1 colspan=1>切刀选配</td><td rowspan=1 colspan=1>CU-100</td><td rowspan=1 colspan=1>CU-200</td><td rowspan=1 colspan=1>CU-300</td></tr>\n<tr><td rowspan=1 colspan=1>访问控制</td><td rowspan=1 colspan=1>无</td><td rowspan=1 colspan=1>基础口令</td><td rowspan=1 colspan=1>角色与队列权限</td></tr>\n<tr><td rowspan=1 colspan=1>审计日志</td><td rowspan=1 colspan=1>无</td><td rowspan=1 colspan=1>基础连接日志</td><td rowspan=1 colspan=1>完整审计日志</td></tr>\n</table>"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "37742daaf77550cceb7dff32ffa0b0e2299abcdb1c1d221ca4a44d8eb602cf9e",
+            "document_id": "70612f3e-0896-4408-8702-f3bba716ebb8",
+            "corpus_document_id": "CY-SUP-001",
+            "document_title": null,
+            "section": "CY-SUP-001 耗材与配件兼容矩阵 / CY-SUP-001-S2 打印头兼容矩阵",
+            "score": 0.8480902,
+            "section_ids_found": [
+              "CY-SUP-001-S2"
+            ],
+            "content_excerpt": "CY-SUP-001 耗材与配件兼容矩阵\nCY-SUP-001-S2 打印头兼容矩阵\n打印头是三个型号之间差异最大的部件，也是唯一不允许跨型号替换的部件。三个型号的打印头在分辨率、发热元件数量、热敏电阻曲线、接口排线定义和安装扭矩上均不相同。表面尺寸接近并不代表可以互换，任何“先装上试试”的做法都会带来不可逆的损伤。\n\nNX100 使用 PH-100 打印头，分辨率为 203 dpi，发热元件沿 104 毫米有效打印宽度均布，配套的热敏电阻为正温度系数线性曲线，用于上盖闭合与介质检出的辅助判断。NX100 的固件把打印头温度读数限制在较窄的安全区间内，超过阈值时直接停止走纸并提示检查上盖与介质路径。因此 NX100 的故障提示与打印头过热高度耦合，误装其他型号打印头会持续触发与上盖相关的提示，让现场误判为机械故障。"
+          },
+          {
+            "rank": 4,
+            "chunk_id": "5c951a2ed3552f7639012cdb8cb323ece206fd3fec1937c9e6661756526d6e23",
+            "document_id": "70612f3e-0896-4408-8702-f3bba716ebb8",
+            "corpus_document_id": "CY-SUP-001",
+            "document_title": null,
+            "section": "CY-SUP-001 耗材与配件兼容矩阵 / CY-SUP-001-S2 打印头兼容矩阵",
+            "score": 0.84334433,
+            "section_ids_found": [
+              "CY-SUP-001-S2",
+              "CY-MAN-200-S7-2"
+            ],
+            "content_excerpt": "CY-SUP-001 耗材与配件兼容矩阵\nCY-SUP-001-S2 打印头兼容矩阵\n因此 NX100 的故障提示与打印头过热高度耦合，误装其他型号打印头会持续触发与上盖相关的提示，让现场误判为机械故障。\n\nNX200 使用 PH-200 打印头，分辨率为 300 dpi，发热元件密度高于 NX100，接口排线定义了独立的温度反馈通道。PH-200 的额定打印量按中等占空比工况标定，连续高覆盖率打印时需要打印头温度保护介入，该保护的说明参见 CY-MAN-200-S7-2。NX200 打印头的安装扭矩低于 NX100，压紧螺钉过紧会压伤陶瓷基板边缘，形成局部断线，这种断线在自检页上表现为固定位置的竖向白线，容易被误判为介质问题。"
+          },
+          {
+            "rank": 5,
+            "chunk_id": "cfd82560277bacf91cb63d3f5b40ec11f20c43e2a6a43e435f0b3209efb58cf2",
+            "document_id": "1369768d-a1a5-4573-bc3b-66742ccb81f2",
+            "corpus_document_id": "CY-PRD-001",
+            "document_title": null,
+            "section": "产品目录与选型指南 / CY-PRD-001-S2 产品型号概览",
+            "score": 0.8299589,
+            "section_ids_found": [
+              "CY-PRD-001-S2"
+            ],
+            "content_excerpt": "产品目录与选型指南\nCY-PRD-001-S2 产品型号概览\n<table>\n<tr><td rowspan=1 colspan=1>对比项</td><td rowspan=1 colspan=1>NX100</td><td rowspan=1 colspan=1>NX200</td><td rowspan=1 colspan=1>NX300</td></tr>\n<tr><td rowspan=1 colspan=1>定位</td><td rowspan=1 colspan=1>单机入门</td><td rowspan=1 colspan=1>联网中型</td><td rowspan=1 colspan=1>企业级部署</td></tr>\n<tr><td rowspan=1 colspan=1>打印分辨率</td><td rowspan=1 colspan=1>203 dpi</td><td rowspan=1 colspan=1>300 dpi</td><td rowspan=1 colspan=1>300 dpi</td></tr>\n<tr><td rowspan=1 colspan=1>最大打印宽度</td><td rowspan=1 colspan=1>104 毫米</td><td rowspan=1 colspan=1>104 毫米</td><td rowspan=1 colspan=1>108 毫米</td></tr>\n<tr><td rowspan=1 colspan=1>最大打印速度</td><td rowspan=1 colspan=1>每秒 102 毫米</td><td rowspan=1 colspan=1>每秒 152 毫米</td><td rowspan=1 colspan=1>每秒 203 毫米</td></tr>\n<tr><td rowspan=1 colspan=1>连接方式</td><td rowspan=1 colspan=1>USB</td><td rowspan=1 colspan=1>USB、以太网、无线</td><td rowspan=1 colspan=1>USB、以太网、双网口</td></tr>\n</table>"
+          }
+        ]
+      }
+    ]
+  },
+  "report_issue_reference": "pass"
+}

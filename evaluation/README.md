@@ -190,3 +190,64 @@ LANGSMITH_WORKSPACE_ID=
 - Experiment 表格：每个 Case 的 `tool_call`、`tool_result`、`final_answer`、`overall_pass` 和 `overall_score`；
 - 单个 Run：真实 Agent 输出的 `trace`、`outcome`、模型元数据和耗时；
 - 多 Trial：把 `--trials` 改为 3 后，同一 Example 会重复运行三次，可检查稳定性。
+
+## RAG 检索 Baseline
+
+RAG 检索评测与 Agent 端到端评测分开存放在 `evaluation/rag/`。当前 Dataset 包含
+11 道由公开知识库支持的开发题，覆盖型号差异、固件版本、缺少信息、网络副作用、
+安全优先、未知故障码和服务承诺边界。每道题都固定 Retrieval Query、Top-K 和稳定章节
+ID Ground Truth。`DEV-010` 依赖未公开的历史工单，因此不进入这套公开资料检索评测。
+
+这一层不调用聊天模型或 Agent，只执行真实 Embedding、已发布文档过滤和
+Elasticsearch 检索。当前指标包括：
+
+- `hit_at_5`：Top-5 是否至少出现一条正确证据；
+- `evidence_group_recall`：必要证据组的覆盖比例；
+- `reciprocal_rank`：第一个正确证据排名的倒数；
+- `retrieval_pass`：所有必要证据组是否都被覆盖。
+
+同步 Dataset 并运行一次真实 Baseline：
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.rag.langsmith_eval all --trials 1
+```
+
+LangSmith 中对应的 Dataset 为 `printer-rag-retrieval-v1`。生产活动索引的 Baseline
+Experiment 前缀为 `printer-rag-baseline-500-80`，其已发布快照记录为 `structured-v1`、
+chunk size 500、overlap 80。当前代码已经升级为 `structured-v2`，因此后续受控参数实验
+必须在隔离索引中分别重建 `v2:500/80` 和 `v2:300/50`，不能把生产 v1 Baseline 与
+v2 Candidate 当成只改变尺寸参数的严格 A/B 对比。
+
+## RAG 切块参数对比
+
+`rag/chunking_comparison.py` 会从同一份公开语料构建两个隔离 ES 索引，固定
+Embedding、维度、Top-K、Query 和 Grader，只改变 `chunk_size/overlap`：
+
+```powershell
+python -X utf8 -m evaluation.rag.chunking_comparison
+```
+
+同时把两个候选写入 LangSmith：
+
+```powershell
+python -X utf8 -m evaluation.rag.chunking_comparison --langsmith --trials 1
+```
+
+报告保存在 `evaluation/results/*-rag-chunking-comparison.json`，包含总体指标、逐 Case
+排名变化、Chunk 数量和 Chunk 语料指纹。若两组参数最终生成的 Chunk 完全相同，
+`effective_chunk_change` 会为 `false`；此时相同的 Pass Rate/MRR 不能证明两种参数效果
+相同，只能说明本次语料没有触发参数差异，应改用更长文档或更小的候选阈值继续实验。
+
+## 企业 Agent / RAG 正式评测 v1（准备阶段）
+
+新入口与人工确认说明见 [enterprise_v1/README.md](enterprise_v1/README.md)。
+当前 Task 1、Task 3–6 已实现离线契约、快照/预算/恢复、检索与 Agent 适配、评分器和 Judge；
+另已接通检索/冒烟入口、人工标注与校准接口、离线汇总和可选LangSmith映射。
+Task 2 的40题已获用户整包确认并冻结；已完成24条真实固定Query检索与3条额外冒烟，
+dev Baseline正式Trial已尝试72/264（70完成、2执行错误），其余192未运行，Judge尚未校准。
+20条真实回答已导出（12校准/8验证），实际人工标签0/20；阅读
+[人工标注起点](results/enterprise_v1/baseline-dev/human-review/START_HERE.md)。
+Task 9配对/anchor/原回归与分组资源报告已离线接线。
+使用 `python -m evaluation.enterprise_v1.cli validate`
+查看准备状态；`run --dry-run` 只做本地预算，不执行旧评测命令或重新建库。
+`report --root evaluation/results/enterprise_v1` 仅读取已保存结果，不重跑Agent。

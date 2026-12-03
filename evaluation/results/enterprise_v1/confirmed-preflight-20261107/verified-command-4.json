@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "freeze-strategies",
+    "--out",
+    "C:\\javapractice\\new\\evaluation\\results\\enterprise_v1\\confirmed-preflight-20261107\\blocked-strategy"
+  ],
+  "exit_code": 3,
+  "output": {
+    "status": "WAITING_JUDGE_FREEZE",
+    "error_type": "ValueError",
+    "detail": "WAITING_JUDGE_FREEZE"
+  }
+}

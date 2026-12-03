@@ -1,0 +1,95 @@
+{
+  "created_at": "2026-11-04T16:36:50+08:00",
+  "branch": "codex/rag-chunking-optimization",
+  "dirty_paths": [
+    " M evaluation/README.md",
+    "?? docs/superpowers/plans/2026-11-01-multi-format-document-parsing-chunking.md",
+    "?? docs/superpowers/plans/2026-11-04-chengyin-enterprise-knowledge-v2.md",
+    "?? docs/superpowers/specs/2026-11-01-multi-format-document-parsing-chunking-design.md",
+    "?? docs/superpowers/specs/2026-11-04-chengyin-enterprise-knowledge-v2-design.md",
+    "?? evaluation/langsmith_common.py",
+    "?? evaluation/rag/",
+    "?? evaluation/results/20261103-071649-rag-chunking-comparison.json",
+    "?? evaluation/results/20261103-071806-rag-chunking-comparison.json",
+    "?? evaluation/tests/test_rag_chunking_comparison.py",
+    "?? evaluation/tests/test_rag_retrieval_eval.py",
+    "?? tmp/"
+  ],
+  "service_status": [
+    {
+      "service": "checkpoint-postgres",
+      "name": "rag-demo-checkpoint-postgres",
+      "state": "running",
+      "health": "healthy",
+      "status": "Up 3 days (healthy)",
+      "image": "postgres:17-alpine"
+    },
+    {
+      "service": "elasticsearch",
+      "name": "rag-demo-elasticsearch",
+      "state": "running",
+      "health": "healthy",
+      "status": "Up 3 days (healthy)",
+      "image": "elasticsearch:8.11.3"
+    },
+    {
+      "service": "minio",
+      "name": "rag-demo-minio",
+      "state": "running",
+      "health": "healthy",
+      "status": "Up 3 days (healthy)",
+      "image": "quay.io/minio/minio:latest"
+    },
+    {
+      "service": "mysql",
+      "name": "rag-demo-mysql",
+      "state": "running",
+      "health": "healthy",
+      "status": "Up 3 days (healthy)",
+      "image": "mysql:8.4"
+    },
+    {
+      "service": "rabbitmq",
+      "name": "rag-demo-rabbitmq",
+      "state": "running",
+      "health": "healthy",
+      "status": "Up 3 days (healthy)",
+      "image": "rabbitmq:3.13-management"
+    }
+  ],
+  "docker_compose_exit_code": 0,
+  "parser_test_command": "python -m pytest tests/test_a1_pipeline.py tests/test_markdown_parser.py tests/test_text_parser.py tests/test_structured_chunker.py -q -p no:cacheprovider",
+  "parser_test_exit_code": 0,
+  "parser_test_summary": ".........................                                                [100%]",
+  "parser_test_file_substitution": {
+    "requested": [
+      "tests/test_document_parser.py",
+      "tests/test_markdown_parser.py",
+      "tests/test_text_parser.py",
+      "tests/test_structured_chunker.py"
+    ],
+    "missing": [
+      "tests/test_document_parser.py"
+    ],
+    "substitute": [
+      "tests/test_a1_pipeline.py",
+      "tests/test_markdown_parser.py",
+      "tests/test_text_parser.py",
+      "tests/test_structured_chunker.py"
+    ],
+    "rationale": "tests/test_document_parser.py does not exist in this checkout. tests/test_a1_pipeline.py imports app.rag.document_parser.parse_task_document directly, and tests/test_markdown_parser.py plus tests/test_text_parser.py cover the local Markdown/TXT parser classes registered in LOCAL_DOCUMENT_PARSERS.",
+    "discovery_command": "Get-ChildItem tests -File | Where-Object { $_.Name -match 'parser|chunk' } (rg is not installed on this host; PowerShell equivalent used)"
+  },
+  "app_files_read": [
+    "app/api/routes/documents_v2.py",
+    "app/rag/structured_chunker.py",
+    "app/api/routes/knowledge_bases.py"
+  ],
+  "spec_path": "docs/superpowers/specs/2026-11-04-chengyin-enterprise-knowledge-v2-design.md",
+  "plan_path": "docs/superpowers/plans/2026-11-04-chengyin-enterprise-knowledge-v2.md",
+  "python_version": "Python 3.12.5",
+  "notes": [
+    "No secrets, session cookies, CSRF tokens or .env contents are included in this report.",
+    "No git state, container, volume or application configuration was modified during preflight."
+  ]
+}

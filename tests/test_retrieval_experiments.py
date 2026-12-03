@@ -61,6 +61,99 @@ async def test_success_exposes_diagnostics_without_vectors():
 
 
 @pytest.mark.asyncio
+async def test_shared_document_title_does_not_hide_the_relevant_section():
+    service, search, _ = setup_service()
+    document_title = "退换货DOA与运输损坏规则"
+    active_scope = scope()
+    active_scope["titles"]["d"] = document_title
+    base = search.search.return_value[0]
+    search.search.return_value = [
+        {
+            **base,
+            "chunk_id": "s5",
+            "content": "xyz",
+            "initial_rank": 1,
+            "metadata": {"section_path": [document_title, "CY-RET-001-S5 三类流程判定对照"]},
+        },
+        {
+            **base,
+            "chunk_id": "s3",
+            "content": "xyz",
+            "initial_rank": 2,
+            "metadata": {"section_path": [document_title, "CY-RET-001-S3 运输损坏"]},
+        },
+    ]
+    report = await service.run(
+        "owner",
+        ExperimentRequest(
+            query="设备签收时外箱破损，应该走七日退货还是运输损坏流程？两者和 DOA 有什么区别？",
+            knowledge_base_id="kb",
+        ),
+        active_scope,
+    )
+
+    assert report["status"] == "SUCCESS"
+    damage, comparison = report["candidates"]
+    assert [damage["chunk_id"], comparison["chunk_id"]] == ["s3", "s5"]
+    assert damage["cosine_score"] == comparison["cosine_score"] == 1
+    assert damage["content_score"] == comparison["content_score"] == 0
+    assert damage["document_title"] == comparison["document_title"] == document_title
+    assert damage["section_title"] == "CY-RET-001-S3 运输损坏"
+    assert damage["document_title_score"] == pytest.approx(7 / 32)
+    assert damage["section_title_score"] == pytest.approx(4 / 32)
+    assert comparison["section_title_score"] == pytest.approx(2 / 32)
+    assert damage["title_score"] == pytest.approx(0.14375)
+    assert comparison["title_score"] == pytest.approx(0.09375)
+    assert report["scoring_version"] == "field-coverage-doc-section-v2"
+    assert report["title_profile"] == {
+        "document_share": 0.2,
+        "section_share": 0.8,
+        "missing_field_policy": "use_available_title",
+    }
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "section_path",
+    [
+        ["printer", "E17", "maintenance"],
+        ["printer", "E17", "maintenance", " "],
+        "printer / E17 / maintenance",
+        "printer\nE17\nmaintenance",
+    ],
+)
+async def test_section_coverage_uses_only_the_leaf_heading(section_path):
+    service, search, _ = setup_service()
+    search.search.return_value[0]["metadata"] = {"section_path": section_path}
+    report = await service.run(
+        "owner", ExperimentRequest(query="E17", knowledge_base_id="kb"), scope()
+    )
+    assert report["status"] == "SUCCESS"
+    row = report["candidates"][0]
+    assert row["section_title"] == "maintenance"
+    assert row["document_title_score"] == row["section_title_score"] == 0
+    assert row["title_score"] == row["token_score"] == 0
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("section_path", [None, [], "", ["打印机"], ["打印机.md"]])
+async def test_document_only_heading_is_not_fabricated_as_a_section(section_path):
+    service, search, _ = setup_service()
+    active_scope = scope()
+    active_scope["titles"]["d"] = "打印机.md"
+    search.search.return_value[0]["metadata"] = {"section_path": section_path}
+    report = await service.run(
+        "owner", ExperimentRequest(query="打印机", knowledge_base_id="kb"), active_scope
+    )
+    assert report["status"] == "SUCCESS"
+    row = report["candidates"][0]
+    assert row["section_title"] == ""
+    assert row["section_title_score"] == 0
+    assert row["title_score_source"] == "document"
+    assert row["title_score"] == 1
+
+
+@pytest.mark.asyncio
 async def test_failure_retained_and_idempotent_fallback_reuses_exact_candidates():
     service, search, embed = setup_service()
     rerank = AsyncMock()
@@ -75,6 +168,9 @@ async def test_failure_retained_and_idempotent_fallback_reuses_exact_candidates(
     assert child == again and child["mode"] == "vector"
     assert child["parent_experiment_id"] == report["experiment_id"]
     assert child["candidates"][0]["chunk_id"] == "c"
+    assert child["scoring_version"] == report["scoring_version"]
+    assert child["title_profile"] == report["title_profile"]
+    assert child["candidates"][0]["title_score_source"] == "document"
     assert (await service.store.get("owner", report["experiment_id"]))["report"][
         "status"
     ] == "FAILED"

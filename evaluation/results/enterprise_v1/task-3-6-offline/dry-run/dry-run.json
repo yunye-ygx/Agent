@@ -1,0 +1,36 @@
+{
+  "status": "DRY_RUN_ONLY",
+  "cases": 24,
+  "split": "dev",
+  "strategy": "control_5",
+  "trials_per_case": 3,
+  "planned_agent_trials": 72,
+  "formal_campaign_trials": 264,
+  "main_trials": 240,
+  "legacy_trials": 24,
+  "additional_calls": {
+    "live_smoke_trials": 3,
+    "control_anchor_trials": 6,
+    "calibration_judge_requests_per_version": 60,
+    "judge_format_repairs_max_per_request": 1
+  },
+  "max_target_model_requests_before_budget": 576,
+  "budget": {
+    "max_agent_trials": 300,
+    "max_judge_requests": 400,
+    "max_model_requests": 1500,
+    "max_wall_minutes": 120,
+    "concurrency": 1,
+    "max_model_rounds_per_trial": 8,
+    "max_tool_calls_per_trial": 12
+  },
+  "live_requests": 0,
+  "cost": null,
+  "cost_status": "unknown: no price/usage loaded",
+  "live_runner_status": "IMPLEMENTED_OFFLINE_TESTED_WAITING_GROUND_TRUTH",
+  "dataset_hash": "e2bbd63be4f9d8b35d8faeccb3d0e9a2ffddab824cff2804ff52f0609dd24169",
+  "accepted": 0,
+  "needs_revision": 0,
+  "pending": 40,
+  "dataset_status": "WAITING_GROUND_TRUTH_REVIEW"
+}

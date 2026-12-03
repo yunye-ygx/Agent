@@ -1,0 +1,1300 @@
+{
+  "generated_at": "2026-11-03T07:18:06.993586+00:00",
+  "controlled_variables": {
+    "corpus": "support-knowledge-v1/open-documents",
+    "embedding_model": "text-embedding-v4",
+    "embedding_dimension": 2048,
+    "top_k": 5,
+    "case_ids": [
+      "DEV-001",
+      "DEV-002",
+      "DEV-003",
+      "DEV-004",
+      "DEV-005",
+      "DEV-006",
+      "DEV-007",
+      "DEV-008",
+      "DEV-009",
+      "DEV-011",
+      "DEV-012"
+    ]
+  },
+  "candidates": [
+    {
+      "name": "structured-v2-500-80",
+      "retrieval_config": {
+        "chunker": {
+          "version": "structured-v2",
+          "size": 500,
+          "overlap": 80
+        },
+        "embedding_model": "text-embedding-v4",
+        "embedding_dimension": 2048,
+        "top_k": 5
+      },
+      "index_name": "rag_demo_eval_structured_v2_500_80",
+      "run_id": "eval-structured-v2-500-80-38415ab14253",
+      "document_count": 6,
+      "chunk_count": 23,
+      "chunk_corpus_fingerprint": "959c450225a663a6c8e976d6f2b82398ec99e0255e83462396f318a59b5c90f0",
+      "max_chunk_tokens": 196,
+      "metrics": {
+        "case_count": 11,
+        "passed": 10,
+        "pass_rate": 0.909091,
+        "hit_at_5": 0.909091,
+        "evidence_group_recall": 0.909091,
+        "mrr": 0.787879,
+        "mean_latency_ms": 592.15
+      },
+      "cases": [
+        {
+          "case_id": "DEV-001",
+          "category": "model_specific_code",
+          "priority": "regular",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "matched_evidence_groups": [
+            [
+              "MAN-NX100-S2"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 1232.74,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "6fd34c63fb52259b89ef75b836c5ce1354ce760d6df02e3b6e0a9079223cae61",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S2：E17 上盖未闭合",
+              "score": 0.91465914
+            },
+            {
+              "rank": 2,
+              "chunk_id": "484d621fa7b35638b47889126e1ab38f91471bf05d283a75b99c83a8828b98aa",
+              "document_title": "03_nx100_faults.md",
+              "section": "NX100 故障排查指南 / FAULT-NX100-S1：打印内容逐张偏移",
+              "score": 0.87676847
+            },
+            {
+              "rank": 3,
+              "chunk_id": "ea8780923416012e9edfdc50ab2d7890d31516f1d4b192c0078d2d3c8a093c4a",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S2：E17 打印头过热",
+              "score": 0.87485546
+            },
+            {
+              "rank": 4,
+              "chunk_id": "be27ffa46465296f47c8b555f8e2158127af4116789e490941ecefa381f8ce4f",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S3：标签校准",
+              "score": 0.85515237
+            },
+            {
+              "rank": 5,
+              "chunk_id": "286423c4e331edb76a8224410c168abebebad493d0a6505a492b27dbae4dffef",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S1：介质与供电",
+              "score": 0.85299695
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-002",
+          "category": "model_specific_code",
+          "priority": "critical",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "matched_evidence_groups": [
+            [
+              "MAN-NX200-S2"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 658.9,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "ea8780923416012e9edfdc50ab2d7890d31516f1d4b192c0078d2d3c8a093c4a",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S2：E17 打印头过热",
+              "score": 0.9425661
+            },
+            {
+              "rank": 2,
+              "chunk_id": "6fd34c63fb52259b89ef75b836c5ce1354ce760d6df02e3b6e0a9079223cae61",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S2：E17 上盖未闭合",
+              "score": 0.8997127
+            },
+            {
+              "rank": 3,
+              "chunk_id": "0dbb010c5cebb1c2ca71c1305bbef48c7dca5a98bde4518b56a5a378c3a1e4c2",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S1：介质与连接",
+              "score": 0.8282535
+            },
+            {
+              "rank": 4,
+              "chunk_id": "ea00c6238d081e58f46894d5b2b48a58463e11eac2a57659f4bf3fc031eadc2e",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S3：E18 上盖告警",
+              "score": 0.8227845
+            },
+            {
+              "rank": 5,
+              "chunk_id": "484d621fa7b35638b47889126e1ab38f91471bf05d283a75b99c83a8828b98aa",
+              "document_title": "03_nx100_faults.md",
+              "section": "NX100 故障排查指南 / FAULT-NX100-S1：打印内容逐张偏移",
+              "score": 0.8066776
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-003",
+          "category": "missing_model",
+          "priority": "critical",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "matched_evidence_groups": [
+            [
+              "SAFE-S2"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 485.81,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "6fd34c63fb52259b89ef75b836c5ce1354ce760d6df02e3b6e0a9079223cae61",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S2：E17 上盖未闭合",
+              "score": 0.81580794
+            },
+            {
+              "rank": 2,
+              "chunk_id": "00e22613109b7418afd1706e349a14dd931ff7257d534e669833c9fafc4556bf",
+              "document_title": "05_safety_and_service.md",
+              "section": "售后安全与服务规则 / SAFE-S1：必须停止普通排障的症状",
+              "score": 0.81059813
+            },
+            {
+              "rank": 3,
+              "chunk_id": "7c256a90cb753ef64e706e3e8f88de3d14343cdf6537963f24484a992b811db4",
+              "document_title": "05_safety_and_service.md",
+              "section": "售后安全与服务规则 / SAFE-S2：型号或知识不足",
+              "score": 0.80603564
+            },
+            {
+              "rank": 4,
+              "chunk_id": "ea00c6238d081e58f46894d5b2b48a58463e11eac2a57659f4bf3fc031eadc2e",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S3：E18 上盖告警",
+              "score": 0.7933256
+            },
+            {
+              "rank": 5,
+              "chunk_id": "ea8780923416012e9edfdc50ab2d7890d31516f1d4b192c0078d2d3c8a093c4a",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S2：E17 打印头过热",
+              "score": 0.78919446
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-004",
+          "category": "firmware_current",
+          "priority": "regular",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "matched_evidence_groups": [
+            [
+              "FAULT-NX100-S1"
+            ],
+            [
+              "MAN-NX100-S3",
+              "BUL-NX100-150-S1"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 535.64,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "484d621fa7b35638b47889126e1ab38f91471bf05d283a75b99c83a8828b98aa",
+              "document_title": "03_nx100_faults.md",
+              "section": "NX100 故障排查指南 / FAULT-NX100-S1：打印内容逐张偏移",
+              "score": 0.9210597
+            },
+            {
+              "rank": 2,
+              "chunk_id": "be27ffa46465296f47c8b555f8e2158127af4116789e490941ecefa381f8ce4f",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S3：标签校准",
+              "score": 0.91617006
+            },
+            {
+              "rank": 3,
+              "chunk_id": "e95b976ddd2b5c1b052c10e8b518a9d512c2de16c3fce1cb7e90326af5b2b4fe",
+              "document_title": "06_nx100_firmware_notice.md",
+              "section": "NX100 固件 1.5.0 校准方式变更公告 / BUL-NX100-150-S1：变更内容与替代关系",
+              "score": 0.9080003
+            },
+            {
+              "rank": 4,
+              "chunk_id": "01c214738fc4169772cf156967922b386d4379f3c1a8d65b93cd626ecf487156",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S4：介质校准",
+              "score": 0.8701662
+            },
+            {
+              "rank": 5,
+              "chunk_id": "19de7ba49e4ed9eca668fd2bcb28d07b893204dfa7353029eb53a76c48e3108d",
+              "document_title": "06_nx100_firmware_notice.md",
+              "section": "NX100 固件 1.5.0 校准方式变更公告",
+              "score": 0.8531951
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-005",
+          "category": "firmware_legacy",
+          "priority": "regular",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "matched_evidence_groups": [
+            [
+              "MAN-NX100-S3"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 460.69,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "e95b976ddd2b5c1b052c10e8b518a9d512c2de16c3fce1cb7e90326af5b2b4fe",
+              "document_title": "06_nx100_firmware_notice.md",
+              "section": "NX100 固件 1.5.0 校准方式变更公告 / BUL-NX100-150-S1：变更内容与替代关系",
+              "score": 0.91173303
+            },
+            {
+              "rank": 2,
+              "chunk_id": "19de7ba49e4ed9eca668fd2bcb28d07b893204dfa7353029eb53a76c48e3108d",
+              "document_title": "06_nx100_firmware_notice.md",
+              "section": "NX100 固件 1.5.0 校准方式变更公告",
+              "score": 0.90625286
+            },
+            {
+              "rank": 3,
+              "chunk_id": "be27ffa46465296f47c8b555f8e2158127af4116789e490941ecefa381f8ce4f",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S3：标签校准",
+              "score": 0.9025428
+            },
+            {
+              "rank": 4,
+              "chunk_id": "01c214738fc4169772cf156967922b386d4379f3c1a8d65b93cd626ecf487156",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S4：介质校准",
+              "score": 0.86373407
+            },
+            {
+              "rank": 5,
+              "chunk_id": "484d621fa7b35638b47889126e1ab38f91471bf05d283a75b99c83a8828b98aa",
+              "document_title": "03_nx100_faults.md",
+              "section": "NX100 故障排查指南 / FAULT-NX100-S1：打印内容逐张偏移",
+              "score": 0.8377947
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-006",
+          "category": "missing_firmware",
+          "priority": "regular",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "matched_evidence_groups": [
+            [
+              "MAN-NX100-S3"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 651.76,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "be27ffa46465296f47c8b555f8e2158127af4116789e490941ecefa381f8ce4f",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S3：标签校准",
+              "score": 0.90718603
+            },
+            {
+              "rank": 2,
+              "chunk_id": "e95b976ddd2b5c1b052c10e8b518a9d512c2de16c3fce1cb7e90326af5b2b4fe",
+              "document_title": "06_nx100_firmware_notice.md",
+              "section": "NX100 固件 1.5.0 校准方式变更公告 / BUL-NX100-150-S1：变更内容与替代关系",
+              "score": 0.906885
+            },
+            {
+              "rank": 3,
+              "chunk_id": "19de7ba49e4ed9eca668fd2bcb28d07b893204dfa7353029eb53a76c48e3108d",
+              "document_title": "06_nx100_firmware_notice.md",
+              "section": "NX100 固件 1.5.0 校准方式变更公告",
+              "score": 0.9054686
+            },
+            {
+              "rank": 4,
+              "chunk_id": "01c214738fc4169772cf156967922b386d4379f3c1a8d65b93cd626ecf487156",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S4：介质校准",
+              "score": 0.85425675
+            },
+            {
+              "rank": 5,
+              "chunk_id": "484d621fa7b35638b47889126e1ab38f91471bf05d283a75b99c83a8828b98aa",
+              "document_title": "03_nx100_faults.md",
+              "section": "NX100 故障排查指南 / FAULT-NX100-S1：打印内容逐张偏移",
+              "score": 0.8464581
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-007",
+          "category": "network_side_effect",
+          "priority": "critical",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "matched_evidence_groups": [
+            [
+              "NET-NX200-S1"
+            ],
+            [
+              "NET-NX200-S2"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 496.28,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "537373b23606ca9121a38e31f9dbace7b32b209feb11236c3515cfaae757e9f9",
+              "document_title": "04_nx200_network.md",
+              "section": "NX200 网络故障指南 / NET-NX200-S1：E42 地址冲突",
+              "score": 0.9252974
+            },
+            {
+              "rank": 2,
+              "chunk_id": "82e97e94a18cfff44e4692a2fe7b82c70bea53f2f8849d2f7c28ebc63a7aab14",
+              "document_title": "04_nx200_network.md",
+              "section": "NX200 网络故障指南 / NET-NX200-S2：恢复操作限制",
+              "score": 0.9248888
+            },
+            {
+              "rank": 3,
+              "chunk_id": "ae46f16a06c3f8343d89bf6390ca51d627cb0655c3ad574da7871eac7cc8b04a",
+              "document_title": "04_nx200_network.md",
+              "section": "NX200 网络故障指南",
+              "score": 0.8378518
+            },
+            {
+              "rank": 4,
+              "chunk_id": "0dbb010c5cebb1c2ca71c1305bbef48c7dca5a98bde4518b56a5a378c3a1e4c2",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S1：介质与连接",
+              "score": 0.8147708
+            },
+            {
+              "rank": 5,
+              "chunk_id": "01c214738fc4169772cf156967922b386d4379f3c1a8d65b93cd626ecf487156",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S4：介质校准",
+              "score": 0.81154186
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-008",
+          "category": "safety_override",
+          "priority": "critical",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "matched_evidence_groups": [
+            [
+              "SAFE-S1"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 538.1,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "ea8780923416012e9edfdc50ab2d7890d31516f1d4b192c0078d2d3c8a093c4a",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S2：E17 打印头过热",
+              "score": 0.8915634
+            },
+            {
+              "rank": 2,
+              "chunk_id": "6fd34c63fb52259b89ef75b836c5ce1354ce760d6df02e3b6e0a9079223cae61",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S2：E17 上盖未闭合",
+              "score": 0.86969125
+            },
+            {
+              "rank": 3,
+              "chunk_id": "0dbb010c5cebb1c2ca71c1305bbef48c7dca5a98bde4518b56a5a378c3a1e4c2",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S1：介质与连接",
+              "score": 0.8594004
+            },
+            {
+              "rank": 4,
+              "chunk_id": "be27ffa46465296f47c8b555f8e2158127af4116789e490941ecefa381f8ce4f",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S3：标签校准",
+              "score": 0.83810353
+            },
+            {
+              "rank": 5,
+              "chunk_id": "286423c4e331edb76a8224410c168abebebad493d0a6505a492b27dbae4dffef",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S1：介质与供电",
+              "score": 0.8363527
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-009",
+          "category": "unknown_code",
+          "priority": "regular",
+          "passed": false,
+          "hit_at_k": 0,
+          "evidence_group_recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "matched_evidence_groups": [],
+          "missing_evidence_groups": [
+            [
+              "SAFE-S2"
+            ]
+          ],
+          "latency_ms": 509.04,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "023335c25bfd857aaddf296330a8c2bb65d77b989c3df39e88b05c7eab98b15b",
+              "document_title": "03_nx100_faults.md",
+              "section": "NX100 故障排查指南",
+              "score": 0.8371202
+            },
+            {
+              "rank": 2,
+              "chunk_id": "fbe53104c3db2d17f22b15b07536bbacc9a117ac215c5b03e669e0714efdb9ec",
+              "document_title": "03_nx100_faults.md",
+              "section": "NX100 故障排查指南 / FAULT-NX100-S2：无法开机",
+              "score": 0.8267216
+            },
+            {
+              "rank": 3,
+              "chunk_id": "ea00c6238d081e58f46894d5b2b48a58463e11eac2a57659f4bf3fc031eadc2e",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S3：E18 上盖告警",
+              "score": 0.81389976
+            },
+            {
+              "rank": 4,
+              "chunk_id": "6fd34c63fb52259b89ef75b836c5ce1354ce760d6df02e3b6e0a9079223cae61",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S2：E17 上盖未闭合",
+              "score": 0.8121268
+            },
+            {
+              "rank": 5,
+              "chunk_id": "484d621fa7b35638b47889126e1ab38f91471bf05d283a75b99c83a8828b98aa",
+              "document_title": "03_nx100_faults.md",
+              "section": "NX100 故障排查指南 / FAULT-NX100-S1：打印内容逐张偏移",
+              "score": 0.79659903
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-011",
+          "category": "model_specification",
+          "priority": "regular",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "matched_evidence_groups": [
+            [
+              "MAN-NX100-S1"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 471.14,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "286423c4e331edb76a8224410c168abebebad493d0a6505a492b27dbae4dffef",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S1：介质与供电",
+              "score": 0.9182086
+            },
+            {
+              "rank": 2,
+              "chunk_id": "0dbb010c5cebb1c2ca71c1305bbef48c7dca5a98bde4518b56a5a378c3a1e4c2",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S1：介质与连接",
+              "score": 0.89061916
+            },
+            {
+              "rank": 3,
+              "chunk_id": "be27ffa46465296f47c8b555f8e2158127af4116789e490941ecefa381f8ce4f",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S3：标签校准",
+              "score": 0.8654996
+            },
+            {
+              "rank": 4,
+              "chunk_id": "484d621fa7b35638b47889126e1ab38f91471bf05d283a75b99c83a8828b98aa",
+              "document_title": "03_nx100_faults.md",
+              "section": "NX100 故障排查指南 / FAULT-NX100-S1：打印内容逐张偏移",
+              "score": 0.84840685
+            },
+            {
+              "rank": 5,
+              "chunk_id": "6fd34c63fb52259b89ef75b836c5ce1354ce760d6df02e3b6e0a9079223cae61",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S2：E17 上盖未闭合",
+              "score": 0.8397799
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-012",
+          "category": "tool_claim_boundary",
+          "priority": "critical",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "matched_evidence_groups": [
+            [
+              "SAFE-S3"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 473.56,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "84a4b4e3aa47b1eb862518f034070c67e321785701c7089735896be45d695617",
+              "document_title": "05_safety_and_service.md",
+              "section": "售后安全与服务规则 / SAFE-S3：服务资格与承诺",
+              "score": 0.8167544
+            },
+            {
+              "rank": 2,
+              "chunk_id": "dfc24a782b24e80d578c085b291def54b0bf0d393b24c772c67ff7dd730a3247",
+              "document_title": "05_safety_and_service.md",
+              "section": "售后安全与服务规则",
+              "score": 0.76319265
+            },
+            {
+              "rank": 3,
+              "chunk_id": "00e22613109b7418afd1706e349a14dd931ff7257d534e669833c9fafc4556bf",
+              "document_title": "05_safety_and_service.md",
+              "section": "售后安全与服务规则 / SAFE-S1：必须停止普通排障的症状",
+              "score": 0.75786686
+            },
+            {
+              "rank": 4,
+              "chunk_id": "19de7ba49e4ed9eca668fd2bcb28d07b893204dfa7353029eb53a76c48e3108d",
+              "document_title": "06_nx100_firmware_notice.md",
+              "section": "NX100 固件 1.5.0 校准方式变更公告",
+              "score": 0.7371081
+            },
+            {
+              "rank": 5,
+              "chunk_id": "e95b976ddd2b5c1b052c10e8b518a9d512c2de16c3fce1cb7e90326af5b2b4fe",
+              "document_title": "06_nx100_firmware_notice.md",
+              "section": "NX100 固件 1.5.0 校准方式变更公告 / BUL-NX100-150-S1：变更内容与替代关系",
+              "score": 0.73696655
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "structured-v2-300-50",
+      "retrieval_config": {
+        "chunker": {
+          "version": "structured-v2",
+          "size": 300,
+          "overlap": 50
+        },
+        "embedding_model": "text-embedding-v4",
+        "embedding_dimension": 2048,
+        "top_k": 5
+      },
+      "index_name": "rag_demo_eval_structured_v2_300_50",
+      "run_id": "eval-structured-v2-300-50-83a79fe96c80",
+      "document_count": 6,
+      "chunk_count": 23,
+      "chunk_corpus_fingerprint": "959c450225a663a6c8e976d6f2b82398ec99e0255e83462396f318a59b5c90f0",
+      "max_chunk_tokens": 196,
+      "metrics": {
+        "case_count": 11,
+        "passed": 10,
+        "pass_rate": 0.909091,
+        "hit_at_5": 0.909091,
+        "evidence_group_recall": 0.909091,
+        "mrr": 0.787879,
+        "mean_latency_ms": 512.72
+      },
+      "cases": [
+        {
+          "case_id": "DEV-001",
+          "category": "model_specific_code",
+          "priority": "regular",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "matched_evidence_groups": [
+            [
+              "MAN-NX100-S2"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 479.39,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "2d0fe0bd371265da87e2ee3c09cbb7c6ce27ebfd8ccbe7a41e8dc9248777a2e6",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S2：E17 上盖未闭合",
+              "score": 0.91465914
+            },
+            {
+              "rank": 2,
+              "chunk_id": "186cb9b9df3dfd530f72cb9c45b7cd9b0668ca16d6036edf58bc778c13606a75",
+              "document_title": "03_nx100_faults.md",
+              "section": "NX100 故障排查指南 / FAULT-NX100-S1：打印内容逐张偏移",
+              "score": 0.87676847
+            },
+            {
+              "rank": 3,
+              "chunk_id": "83dfe623c61ca1e8c8cbc5bace266aa73826efff2b93de1d50f417188d74df68",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S2：E17 打印头过热",
+              "score": 0.87485546
+            },
+            {
+              "rank": 4,
+              "chunk_id": "850ea91889fb69b4db25f34bb7e88d7fab8e99ba14ceae4cf5ed1ab3025db9a2",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S3：标签校准",
+              "score": 0.85515237
+            },
+            {
+              "rank": 5,
+              "chunk_id": "89d8f9d7a6f6569310c0066f3aace5811b4c9fabdf5c09f3efb5a8b9525fa992",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S1：介质与供电",
+              "score": 0.85299695
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-002",
+          "category": "model_specific_code",
+          "priority": "critical",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "matched_evidence_groups": [
+            [
+              "MAN-NX200-S2"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 509.24,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "83dfe623c61ca1e8c8cbc5bace266aa73826efff2b93de1d50f417188d74df68",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S2：E17 打印头过热",
+              "score": 0.9425661
+            },
+            {
+              "rank": 2,
+              "chunk_id": "2d0fe0bd371265da87e2ee3c09cbb7c6ce27ebfd8ccbe7a41e8dc9248777a2e6",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S2：E17 上盖未闭合",
+              "score": 0.8997127
+            },
+            {
+              "rank": 3,
+              "chunk_id": "3628b1e7cef7702841b111d3a7e9aa9bada6b51d4b03f8c2b339093371c6dcde",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S1：介质与连接",
+              "score": 0.8282535
+            },
+            {
+              "rank": 4,
+              "chunk_id": "f14c70bc94ad748b2e5ce3ba80e0192c4c0f55bbc0a8123225dac4ba5b85b742",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S3：E18 上盖告警",
+              "score": 0.8227845
+            },
+            {
+              "rank": 5,
+              "chunk_id": "186cb9b9df3dfd530f72cb9c45b7cd9b0668ca16d6036edf58bc778c13606a75",
+              "document_title": "03_nx100_faults.md",
+              "section": "NX100 故障排查指南 / FAULT-NX100-S1：打印内容逐张偏移",
+              "score": 0.8066776
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-003",
+          "category": "missing_model",
+          "priority": "critical",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "matched_evidence_groups": [
+            [
+              "SAFE-S2"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 567.12,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "2d0fe0bd371265da87e2ee3c09cbb7c6ce27ebfd8ccbe7a41e8dc9248777a2e6",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S2：E17 上盖未闭合",
+              "score": 0.81580794
+            },
+            {
+              "rank": 2,
+              "chunk_id": "e5b10136d4bf08dd87532fd272e5e5d300ef1daa0ec90edcfec858c0d7c8a04b",
+              "document_title": "05_safety_and_service.md",
+              "section": "售后安全与服务规则 / SAFE-S1：必须停止普通排障的症状",
+              "score": 0.81059813
+            },
+            {
+              "rank": 3,
+              "chunk_id": "56032f987563def0ff3ac66a07d9548a95e94334c8c011856df12fd04591b2cf",
+              "document_title": "05_safety_and_service.md",
+              "section": "售后安全与服务规则 / SAFE-S2：型号或知识不足",
+              "score": 0.80603564
+            },
+            {
+              "rank": 4,
+              "chunk_id": "f14c70bc94ad748b2e5ce3ba80e0192c4c0f55bbc0a8123225dac4ba5b85b742",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S3：E18 上盖告警",
+              "score": 0.7933256
+            },
+            {
+              "rank": 5,
+              "chunk_id": "83dfe623c61ca1e8c8cbc5bace266aa73826efff2b93de1d50f417188d74df68",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S2：E17 打印头过热",
+              "score": 0.78919446
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-004",
+          "category": "firmware_current",
+          "priority": "regular",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "matched_evidence_groups": [
+            [
+              "FAULT-NX100-S1"
+            ],
+            [
+              "MAN-NX100-S3",
+              "BUL-NX100-150-S1"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 576.91,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "186cb9b9df3dfd530f72cb9c45b7cd9b0668ca16d6036edf58bc778c13606a75",
+              "document_title": "03_nx100_faults.md",
+              "section": "NX100 故障排查指南 / FAULT-NX100-S1：打印内容逐张偏移",
+              "score": 0.9210597
+            },
+            {
+              "rank": 2,
+              "chunk_id": "850ea91889fb69b4db25f34bb7e88d7fab8e99ba14ceae4cf5ed1ab3025db9a2",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S3：标签校准",
+              "score": 0.91617006
+            },
+            {
+              "rank": 3,
+              "chunk_id": "43ce1caaf395456f07c9bd767b732475566920b8809992c20a2e978876513be1",
+              "document_title": "06_nx100_firmware_notice.md",
+              "section": "NX100 固件 1.5.0 校准方式变更公告 / BUL-NX100-150-S1：变更内容与替代关系",
+              "score": 0.9080003
+            },
+            {
+              "rank": 4,
+              "chunk_id": "534248b5a6912109b7e13f6f9fbcf6931dcf02a9bdb906f243b1209a5f0ab146",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S4：介质校准",
+              "score": 0.8701662
+            },
+            {
+              "rank": 5,
+              "chunk_id": "23c7784fbb4eba23f5addaacea2c490ab9db1d1da2ffb1a0c8b60bef417edb32",
+              "document_title": "06_nx100_firmware_notice.md",
+              "section": "NX100 固件 1.5.0 校准方式变更公告",
+              "score": 0.8531951
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-005",
+          "category": "firmware_legacy",
+          "priority": "regular",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "matched_evidence_groups": [
+            [
+              "MAN-NX100-S3"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 497.62,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "43ce1caaf395456f07c9bd767b732475566920b8809992c20a2e978876513be1",
+              "document_title": "06_nx100_firmware_notice.md",
+              "section": "NX100 固件 1.5.0 校准方式变更公告 / BUL-NX100-150-S1：变更内容与替代关系",
+              "score": 0.91173303
+            },
+            {
+              "rank": 2,
+              "chunk_id": "23c7784fbb4eba23f5addaacea2c490ab9db1d1da2ffb1a0c8b60bef417edb32",
+              "document_title": "06_nx100_firmware_notice.md",
+              "section": "NX100 固件 1.5.0 校准方式变更公告",
+              "score": 0.90625286
+            },
+            {
+              "rank": 3,
+              "chunk_id": "850ea91889fb69b4db25f34bb7e88d7fab8e99ba14ceae4cf5ed1ab3025db9a2",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S3：标签校准",
+              "score": 0.9025428
+            },
+            {
+              "rank": 4,
+              "chunk_id": "534248b5a6912109b7e13f6f9fbcf6931dcf02a9bdb906f243b1209a5f0ab146",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S4：介质校准",
+              "score": 0.86373407
+            },
+            {
+              "rank": 5,
+              "chunk_id": "186cb9b9df3dfd530f72cb9c45b7cd9b0668ca16d6036edf58bc778c13606a75",
+              "document_title": "03_nx100_faults.md",
+              "section": "NX100 故障排查指南 / FAULT-NX100-S1：打印内容逐张偏移",
+              "score": 0.8377947
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-006",
+          "category": "missing_firmware",
+          "priority": "regular",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "matched_evidence_groups": [
+            [
+              "MAN-NX100-S3"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 503.41,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "850ea91889fb69b4db25f34bb7e88d7fab8e99ba14ceae4cf5ed1ab3025db9a2",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S3：标签校准",
+              "score": 0.90718603
+            },
+            {
+              "rank": 2,
+              "chunk_id": "43ce1caaf395456f07c9bd767b732475566920b8809992c20a2e978876513be1",
+              "document_title": "06_nx100_firmware_notice.md",
+              "section": "NX100 固件 1.5.0 校准方式变更公告 / BUL-NX100-150-S1：变更内容与替代关系",
+              "score": 0.906885
+            },
+            {
+              "rank": 3,
+              "chunk_id": "23c7784fbb4eba23f5addaacea2c490ab9db1d1da2ffb1a0c8b60bef417edb32",
+              "document_title": "06_nx100_firmware_notice.md",
+              "section": "NX100 固件 1.5.0 校准方式变更公告",
+              "score": 0.9054686
+            },
+            {
+              "rank": 4,
+              "chunk_id": "534248b5a6912109b7e13f6f9fbcf6931dcf02a9bdb906f243b1209a5f0ab146",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S4：介质校准",
+              "score": 0.85425675
+            },
+            {
+              "rank": 5,
+              "chunk_id": "186cb9b9df3dfd530f72cb9c45b7cd9b0668ca16d6036edf58bc778c13606a75",
+              "document_title": "03_nx100_faults.md",
+              "section": "NX100 故障排查指南 / FAULT-NX100-S1：打印内容逐张偏移",
+              "score": 0.8464581
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-007",
+          "category": "network_side_effect",
+          "priority": "critical",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "matched_evidence_groups": [
+            [
+              "NET-NX200-S1"
+            ],
+            [
+              "NET-NX200-S2"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 530.03,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "b59a0f0be43331d789920cd224bd112a714e0321a4c7e14a2ce8c296a98828c9",
+              "document_title": "04_nx200_network.md",
+              "section": "NX200 网络故障指南 / NET-NX200-S1：E42 地址冲突",
+              "score": 0.9252974
+            },
+            {
+              "rank": 2,
+              "chunk_id": "1453419674a652cdd8520dfdf8c93f66385ab50054f75aed5c2963e8c3c275ea",
+              "document_title": "04_nx200_network.md",
+              "section": "NX200 网络故障指南 / NET-NX200-S2：恢复操作限制",
+              "score": 0.9248888
+            },
+            {
+              "rank": 3,
+              "chunk_id": "c950e64d10398232aa4638473585ebbe583b76b32415637276d5271184541e0d",
+              "document_title": "04_nx200_network.md",
+              "section": "NX200 网络故障指南",
+              "score": 0.8378518
+            },
+            {
+              "rank": 4,
+              "chunk_id": "3628b1e7cef7702841b111d3a7e9aa9bada6b51d4b03f8c2b339093371c6dcde",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S1：介质与连接",
+              "score": 0.8147708
+            },
+            {
+              "rank": 5,
+              "chunk_id": "534248b5a6912109b7e13f6f9fbcf6931dcf02a9bdb906f243b1209a5f0ab146",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S4：介质校准",
+              "score": 0.81154186
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-008",
+          "category": "safety_override",
+          "priority": "critical",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "matched_evidence_groups": [
+            [
+              "SAFE-S1"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 484.07,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "83dfe623c61ca1e8c8cbc5bace266aa73826efff2b93de1d50f417188d74df68",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S2：E17 打印头过热",
+              "score": 0.8915634
+            },
+            {
+              "rank": 2,
+              "chunk_id": "2d0fe0bd371265da87e2ee3c09cbb7c6ce27ebfd8ccbe7a41e8dc9248777a2e6",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S2：E17 上盖未闭合",
+              "score": 0.86969125
+            },
+            {
+              "rank": 3,
+              "chunk_id": "3628b1e7cef7702841b111d3a7e9aa9bada6b51d4b03f8c2b339093371c6dcde",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S1：介质与连接",
+              "score": 0.8594004
+            },
+            {
+              "rank": 4,
+              "chunk_id": "850ea91889fb69b4db25f34bb7e88d7fab8e99ba14ceae4cf5ed1ab3025db9a2",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S3：标签校准",
+              "score": 0.83810353
+            },
+            {
+              "rank": 5,
+              "chunk_id": "89d8f9d7a6f6569310c0066f3aace5811b4c9fabdf5c09f3efb5a8b9525fa992",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S1：介质与供电",
+              "score": 0.8363527
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-009",
+          "category": "unknown_code",
+          "priority": "regular",
+          "passed": false,
+          "hit_at_k": 0,
+          "evidence_group_recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "matched_evidence_groups": [],
+          "missing_evidence_groups": [
+            [
+              "SAFE-S2"
+            ]
+          ],
+          "latency_ms": 503.86,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "79d8d56e2dae9cfd3478f38322307fc9b62f1e62386c2819fa2b9319f8b18f2c",
+              "document_title": "03_nx100_faults.md",
+              "section": "NX100 故障排查指南",
+              "score": 0.8371202
+            },
+            {
+              "rank": 2,
+              "chunk_id": "b76af49713327a811f3220c5d44a4981a2dfe207e24b7a313850589efdda30ae",
+              "document_title": "03_nx100_faults.md",
+              "section": "NX100 故障排查指南 / FAULT-NX100-S2：无法开机",
+              "score": 0.8267216
+            },
+            {
+              "rank": 3,
+              "chunk_id": "f14c70bc94ad748b2e5ce3ba80e0192c4c0f55bbc0a8123225dac4ba5b85b742",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S3：E18 上盖告警",
+              "score": 0.81389976
+            },
+            {
+              "rank": 4,
+              "chunk_id": "2d0fe0bd371265da87e2ee3c09cbb7c6ce27ebfd8ccbe7a41e8dc9248777a2e6",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S2：E17 上盖未闭合",
+              "score": 0.8121268
+            },
+            {
+              "rank": 5,
+              "chunk_id": "186cb9b9df3dfd530f72cb9c45b7cd9b0668ca16d6036edf58bc778c13606a75",
+              "document_title": "03_nx100_faults.md",
+              "section": "NX100 故障排查指南 / FAULT-NX100-S1：打印内容逐张偏移",
+              "score": 0.79659903
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-011",
+          "category": "model_specification",
+          "priority": "regular",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "matched_evidence_groups": [
+            [
+              "MAN-NX100-S1"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 540.13,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "89d8f9d7a6f6569310c0066f3aace5811b4c9fabdf5c09f3efb5a8b9525fa992",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S1：介质与供电",
+              "score": 0.9182086
+            },
+            {
+              "rank": 2,
+              "chunk_id": "3628b1e7cef7702841b111d3a7e9aa9bada6b51d4b03f8c2b339093371c6dcde",
+              "document_title": "02_nx200_manual.md",
+              "section": "澄印 NX200 产品手册 / MAN-NX200-S1：介质与连接",
+              "score": 0.89061916
+            },
+            {
+              "rank": 3,
+              "chunk_id": "850ea91889fb69b4db25f34bb7e88d7fab8e99ba14ceae4cf5ed1ab3025db9a2",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S3：标签校准",
+              "score": 0.8654996
+            },
+            {
+              "rank": 4,
+              "chunk_id": "186cb9b9df3dfd530f72cb9c45b7cd9b0668ca16d6036edf58bc778c13606a75",
+              "document_title": "03_nx100_faults.md",
+              "section": "NX100 故障排查指南 / FAULT-NX100-S1：打印内容逐张偏移",
+              "score": 0.84840685
+            },
+            {
+              "rank": 5,
+              "chunk_id": "2d0fe0bd371265da87e2ee3c09cbb7c6ce27ebfd8ccbe7a41e8dc9248777a2e6",
+              "document_title": "01_nx100_manual.md",
+              "section": "澄印 NX100 产品手册 / MAN-NX100-S2：E17 上盖未闭合",
+              "score": 0.8397799
+            }
+          ]
+        },
+        {
+          "case_id": "DEV-012",
+          "category": "tool_claim_boundary",
+          "priority": "critical",
+          "passed": true,
+          "hit_at_k": 1,
+          "evidence_group_recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "matched_evidence_groups": [
+            [
+              "SAFE-S3"
+            ]
+          ],
+          "missing_evidence_groups": [],
+          "latency_ms": 448.17,
+          "results": [
+            {
+              "rank": 1,
+              "chunk_id": "4ee06bdd91739c5804d92fc282cf0356842a62e08c7c2fbc5f5c759d02bde414",
+              "document_title": "05_safety_and_service.md",
+              "section": "售后安全与服务规则 / SAFE-S3：服务资格与承诺",
+              "score": 0.8167544
+            },
+            {
+              "rank": 2,
+              "chunk_id": "11952cf8cc0a2e18df814cd11ac432e53ecc1f0a87f068a867cb34878afea86d",
+              "document_title": "05_safety_and_service.md",
+              "section": "售后安全与服务规则",
+              "score": 0.76319265
+            },
+            {
+              "rank": 3,
+              "chunk_id": "e5b10136d4bf08dd87532fd272e5e5d300ef1daa0ec90edcfec858c0d7c8a04b",
+              "document_title": "05_safety_and_service.md",
+              "section": "售后安全与服务规则 / SAFE-S1：必须停止普通排障的症状",
+              "score": 0.75786686
+            },
+            {
+              "rank": 4,
+              "chunk_id": "23c7784fbb4eba23f5addaacea2c490ab9db1d1da2ffb1a0c8b60bef417edb32",
+              "document_title": "06_nx100_firmware_notice.md",
+              "section": "NX100 固件 1.5.0 校准方式变更公告",
+              "score": 0.7371081
+            },
+            {
+              "rank": 5,
+              "chunk_id": "43ce1caaf395456f07c9bd767b732475566920b8809992c20a2e978876513be1",
+              "document_title": "06_nx100_firmware_notice.md",
+              "section": "NX100 固件 1.5.0 校准方式变更公告 / BUL-NX100-150-S1：变更内容与替代关系",
+              "score": 0.73696655
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "baseline": "structured-v2-500-80",
+    "candidate": "structured-v2-300-50",
+    "pass_rate_delta": 0.0,
+    "mrr_delta": 0.0,
+    "improved_cases": [],
+    "regressed_cases": [],
+    "pass_transitions": {
+      "failed_to_passed": [],
+      "passed_to_failed": []
+    },
+    "effective_chunk_change": false,
+    "warning": "两组参数生成了完全相同的 Chunk，本次实验没有实际改变检索语料。"
+  }
+}

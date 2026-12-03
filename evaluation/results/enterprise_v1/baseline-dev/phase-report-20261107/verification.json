@@ -1,0 +1,29 @@
+{
+  "status": "LIVE_BASELINE_AND_PACKET_VERIFIED",
+  "formal_slots": 72,
+  "completed": 70,
+  "execution_errors": 2,
+  "raw_records_unchanged": true,
+  "code_matches_203_passing_test_snapshot": true,
+  "frozen_dataset_verified": true,
+  "selection": {
+    "real_completed_answers": 20,
+    "distinct_dev_cases": 20,
+    "calibration": 12,
+    "validation": 8,
+    "category_coverage_per_group": 6,
+    "output_hashes_verified": true
+  },
+  "actual_human_labels": 0,
+  "pending_human_labels": 20,
+  "judge_calibrated": false,
+  "strategy_frozen": false,
+  "candidate_holdout_legacy_executed": false,
+  "campaign_closed": true,
+  "model_requests_attempted": 153,
+  "usage_observed": 151,
+  "embedding_service_reservations": 91,
+  "embedding_http_request_count": null,
+  "cost": null,
+  "note": "Neither empty labels nor Dataset confirmation has been treated as human answer judgments; no Agent replay for packet/report generation"
+}

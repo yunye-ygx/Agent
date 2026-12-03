@@ -93,10 +93,15 @@ async def get_model_configuration(
     return await session.get(ModelConfiguration, configuration_id)
 
 
-async def _clear_default_model_configuration(session: AsyncSession) -> None:
+def _model_group(provider_key: str):
+    return (ModelConfiguration.provider_key == "rerank" if provider_key == "rerank"
+            else ModelConfiguration.provider_key != "rerank")
+
+
+async def _clear_default_model_configuration(session: AsyncSession, provider_key: str) -> None:
     await session.execute(
         update(ModelConfiguration)
-        .where(ModelConfiguration.is_default.is_(True))
+        .where(ModelConfiguration.is_default.is_(True), _model_group(provider_key))
         .values(is_default=False)
     )
 
@@ -116,10 +121,10 @@ async def create_model_configuration(
     is_default: bool,
 ) -> ModelConfiguration:
     has_existing = (
-        await session.execute(select(ModelConfiguration.id).limit(1))
+        await session.execute(select(ModelConfiguration.id).where(_model_group(provider_key)).limit(1))
     ).scalar_one_or_none()
     if is_default or not has_existing:
-        await _clear_default_model_configuration(session)
+        await _clear_default_model_configuration(session, provider_key)
         is_default = True
     item = ModelConfiguration(
         provider_key=provider_key,
@@ -153,8 +158,10 @@ async def update_model_configuration(
     capabilities: list[str],
     is_default: bool,
 ) -> ModelConfiguration:
+    if (item.provider_key == "rerank") != (provider_key == "rerank"):
+        raise ValueError("不能更改模型配置的用途，请新增配置")
     if is_default:
-        await _clear_default_model_configuration(session)
+        await _clear_default_model_configuration(session, provider_key)
     elif item.is_default:
         is_default = True
     item.provider_key = provider_key
@@ -179,7 +186,7 @@ async def delete_model_configuration(session: AsyncSession, item: ModelConfigura
     if was_default:
         replacement = (
             await session.execute(
-                select(ModelConfiguration).order_by(ModelConfiguration.updated_at.desc()).limit(1)
+                select(ModelConfiguration).where(_model_group(item.provider_key)).order_by(ModelConfiguration.updated_at.desc()).limit(1)
             )
         ).scalar_one_or_none()
         if replacement:

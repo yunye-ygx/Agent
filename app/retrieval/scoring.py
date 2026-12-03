@@ -11,7 +11,9 @@ import unicodedata
 from app.retrieval.schemas import ExperimentRequest
 
 TOKENIZER_VERSION = "cjk-char-alnum-v1"
-SCORING_VERSION = "field-coverage-uniform-v1"
+SCORING_VERSION = "field-coverage-doc-section-v2"
+DOCUMENT_TITLE_SHARE = 0.2
+SECTION_TITLE_SHARE = 0.8
 _TOKEN = re.compile(r"[a-z0-9]+(?:[._-][a-z0-9]+)*|[\u3400-\u9fff]", re.IGNORECASE)
 
 
@@ -19,21 +21,44 @@ def tokenize(text: str) -> list[str]:
     return list(dict.fromkeys(_TOKEN.findall(unicodedata.normalize("NFKC", text).lower())))
 
 
-def token_scores(query_tokens, title, content, title_weight=2, content_weight=1):
+def token_scores(
+    query_tokens, section_title, content, title_weight=2, content_weight=1, *, document_title=""
+):
+    """Score document and owning-section titles independently, then combine them."""
     query = set(query_tokens)
-    title_tokens, content_tokens = tokenize(title), tokenize(content)
-    title_matches = sorted(query & set(title_tokens))
+    document_tokens = tokenize(document_title)
+    section_tokens = tokenize(section_title)
+    content_tokens = tokenize(content)
+    document_matches = sorted(query & set(document_tokens))
+    section_matches = sorted(query & set(section_tokens))
     content_matches = sorted(query & set(content_tokens))
-    title_score = len(title_matches) / len(query) if query else 0.0
+    document_score = len(document_matches) / len(query) if query else 0.0
+    section_score = len(section_matches) / len(query) if query else 0.0
+    if document_tokens and section_tokens:
+        title_score = DOCUMENT_TITLE_SHARE * document_score + SECTION_TITLE_SHARE * section_score
+        title_source = "document_and_section"
+    elif document_tokens:
+        title_score, title_source = document_score, "document"
+    elif section_tokens:
+        title_score, title_source = section_score, "section"
+    else:
+        title_score, title_source = 0.0, "none"
     content_score = len(content_matches) / len(query) if query else 0.0
     return {
+        "document_title_score": document_score,
+        "section_title_score": section_score,
         "title_score": title_score,
+        "title_score_source": title_source,
         "content_score": content_score,
         "token_score": (title_weight * title_score + content_weight * content_score)
         / (title_weight + content_weight),
-        "title_tokens": title_tokens,
+        "document_title_tokens": document_tokens,
+        "section_title_tokens": section_tokens,
+        "title_tokens": list(dict.fromkeys([*document_tokens, *section_tokens])),
         "content_tokens": content_tokens,
-        "title_matches": title_matches,
+        "document_title_matches": document_matches,
+        "section_title_matches": section_matches,
+        "title_matches": sorted(set(document_matches) | set(section_matches)),
         "content_matches": content_matches,
     }
 

@@ -1,0 +1,13 @@
+{
+  "configuration_sha256": "f76f1a29330d825dad0085b72ff2a0bc6ce89abcb15f2c642c1be4b01f07223b",
+  "started_at": 1794037460.0623286,
+  "budget": {
+    "max_agent_trials": 300,
+    "max_judge_requests": 400,
+    "max_model_requests": 1500,
+    "max_wall_minutes": 120,
+    "concurrency": 1,
+    "max_model_rounds_per_trial": 8,
+    "max_tool_calls_per_trial": 12
+  }
+}

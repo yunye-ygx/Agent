@@ -38,7 +38,9 @@
       setOptions(el('kb'), kbs.map((k) => [k.id, k.name]), '请选择知识库');
       if (kbs.some((k) => k.id === previous)) el('kb').value = previous;
       else if (kbs.length === 1) el('kb').value = kbs[0].id;
-      setOptions(el('rerank'), models.filter((m) => m.capabilities.includes('Rerank')).map((m) => [m.id, m.display_name]), '自动选择可用配置');
+      const rankers = models.filter((m) => m.capabilities.includes('Rerank'));
+      const defaultRanker = rankers.find((m) => m.is_default);
+      setOptions(el('rerank'), rankers.map((m) => [m.id, `${m.display_name}${m.is_default ? '（默认）' : ''}`]), defaultRanker ? `自动使用默认：${defaultRanker.display_name}` : '自动选择可用配置');
       await loadDocuments();
       if (!current) status(kbs.length ? '配置已读取，可以开始检索。' : '还没有知识库，请先上传文档并完成离线建库。');
     } catch (error) { status(error.message, true); }
@@ -69,6 +71,10 @@
     head.append(node('h2', report.status === 'SUCCESS' ? '检索执行完成' : '检索执行失败'));
     head.append(node('p', `${report.mode} · 候选 ${report.candidate_count} · 最终 ${report.result_count} · ${report.persisted ? '快照已保存' : '快照未保存'}`));
     head.append(node('p', `实验 ${report.experiment_id}`, 'muted'));
+    if (report.title_profile) {
+      const profile = report.title_profile;
+      head.append(node('p', `标题分 = 文档覆盖 × ${profile.document_share} + 当前章节覆盖 × ${profile.section_share}；缺少一种标题时仅使用现有标题。评分版本：${report.scoring_version}`, 'muted'));
+    }
     const actions = node('div', undefined, 'retrieval-actions');
     actions.append(button('导出诊断 JSON', () => {
       const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' }));
@@ -90,12 +96,12 @@
     const scroll = node('div', undefined, 'retrieval-table');
     const table = node('table');
     const header = node('tr');
-    ['初始排名', '标题', '初始 ES 分', '标题覆盖', '正文覆盖', '关键词分', 'Cosine', 'Rerank', '关键词贡献', '模型贡献', '最终分', '处理结果'].forEach((t) => header.append(node('th', t)));
+    ['初始排名', '标题路径', '初始 ES 分', '文档覆盖', '章节覆盖', '加权标题分', '正文覆盖', '关键词分', 'Cosine', 'Rerank', '关键词贡献', '模型贡献', '最终分', '处理结果'].forEach((t) => header.append(node('th', t)));
     const thead = node('thead'); thead.append(header); table.append(thead); const tbody = node('tbody');
     const reasons = { FINAL_SELECTED: '入选', BELOW_THRESHOLD: '低于阈值', OUTSIDE_TOP_N: '超出 Top N', NOT_SCORED: '评分未完成' };
     report.candidates.forEach((r) => {
       const tr = node('tr'); tr.dataset.selected = String(r.disposition === 'FINAL_SELECTED');
-      [r.initial_rank, r.title, score(r.initial_score), score(r.title_score), score(r.content_score), score(r.token_score), score(r.cosine_score), score(r.rerank_score), score(r.keyword_contribution), score(r.model_contribution), score(r.final_score), reasons[r.disposition] || r.disposition].forEach((v) => tr.append(node('td', v)));
+      [r.initial_rank, r.title, score(r.initial_score), score(r.document_title_score), score(r.section_title_score), score(r.title_score), score(r.content_score), score(r.token_score), score(r.cosine_score), score(r.rerank_score), score(r.keyword_contribution), score(r.model_contribution), score(r.final_score), reasons[r.disposition] || r.disposition].forEach((v) => tr.append(node('td', v)));
       tbody.append(tr);
     }); table.append(tbody); scroll.append(table); candidates.append(scroll);
     report.candidates.forEach((r) => {
